@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FiniteMemoryTargets.Challenge",
+  "solution_module": "FiniteMemoryTargets.Solution",
+  "theorem_names": [
+    "FiniteMemoryTargets.amplitudes_of_realization",
+    "FiniteMemoryTargets.stationary_memory_classification",
+    "FiniteMemoryTargets.albert_record_separation",
+    "FiniteMemoryTargets.complex_lift_least_twelve",
+    "FiniteMemoryTargets.cut_psd_rank_twelve",
+    "FiniteMemoryTargets.field_lift_ranges",
+    "FiniteMemoryTargets.spread_finrank_le_ten",
+    "FiniteMemoryTargets.word_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

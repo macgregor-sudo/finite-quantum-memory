@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: >-
+  If you use this Lean development, please cite it as below. It accompanies the
+  paper On Albert's theorem and the cone without amplitudes.
+title: On Albert's theorem and the cone without amplitudes — Lean 4 formalization
+type: software
+authors:
+  - family-names: MacGregor
+    given-names: Robert R.
+    orcid: https://orcid.org/0009-0003-1734-8054
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/macgregor-sudo/finite-quantum-memory

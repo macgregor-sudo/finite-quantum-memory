@@ -1,0 +1,33 @@
+name = "finite_quantum_memory"
+version = "0.1.0"
+homepage = "https://github.com/macgregor-sudo/finite-quantum-memory"
+description = "A completely positive (CP) realization of dimension d reproduces a function on words by a d by d density matrix and one CP map per letter. A minimal quasi-realization on a simple Euclidean Jordan algebra of rank at least two is Zariski dense when the units of its closed word monoid lying in G are Zariski dense in G. Units are operators lying, with their inverses, in the closure of positively rescaled word operators; G is the identity component of the determinant-one automorphism group of the cone of squares. A function with a Zariski-dense quasi-realization has no finite nonnegative realization. Each of its CP realizations of finite dimension d yields a faithful Jordan representation of size at most d. Albert's theorem therefore excludes a finite-dimensional CP realization in the Albert case. If such a function is normalized and stationary, with letter operators positive multiples of elements of G, its least CP dimension is the least representation size: n for real and complex Hermitian n by n matrices, 2n for quaternionic ones (n at least three), and 2^⌊m/2⌋ for spin factors of dimension m+1 (m at least two). A stationary nine-letter process on the Albert algebra has rational probabilities and Hankel blocks of complex psd rank at most twelve, with equality once both the past and future word lengths are sufficiently large. Twelve is the least size of a complex psd lift of that algebra's cone of squares. At each bond-dimension bound, locally purified states in CP, Kraus or periodic form, even with site- and length-dependent maps, fail on long marginals of this process, at total variation distance tending to one uniformly over the probability distributions they reproduce. The least real and quaternionic lift sizes lie in [14, 17] and [7, 9]. The README states the compared theorems in full."
+defaultTargets = ["FiniteMemory"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "albert_sequential_measurements"
+scope = "macgregor-sudo"
+git = "https://github.com/macgregor-sudo/albert-sequential-measurements.git"
+rev = "10e5ca8ce341a1cb3a812569d3081005a40007c8"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "FiniteMemory"
+srcDir = "src"
+globs = ["FiniteMemory.*"]
+
+[[lean_lib]]
+name = "FiniteMemoryTargets"
+srcDir = "src"
+roots = ["FiniteMemoryTargets.Challenge", "FiniteMemoryTargets.Solution"]
+globs = ["FiniteMemoryTargets.+"]
