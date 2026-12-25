@@ -17,7 +17,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {A : Type*} {p : WordLaw A} {d : ℕ}
 
 /-- The cone image of each reachable compression has the sign detected by the
-model's readout on the Jordan unit. -/
+quasi-realization's readout on the Jordan unit. -/
 theorem compressed_positiveCone_sign (hJ : J.IsSimple) (b : Basis ι ℝ E)
     (L : LinearModel p E) (dense : L.DenseWordUnitsIn b J.coneGroup)
     {C : CPRealization p d} (T : CompressedRealization C L) :
@@ -71,7 +71,8 @@ theorem compressed_positiveCone_sign (hJ : J.IsSimple) (b : Basis ι ℝ E)
     rw [← T.readout_eq]
     exact neg_pos.mp hh
 
-/-- The signed cone of a finite realization agrees with the image in every block
+/-- The image of the reachable psd cone of a CP realization is the cone of squares or its negative,
+and agrees with the image in every block
 presentation of its compressed intertwining semigroup. -/
 theorem realization_corner_cone_image (hJ : J.IsSimple) (b : Basis ι ℝ E) (L : LinearModel p E)
     (minimal : L.Minimal) (dense : L.DenseWordUnitsIn b J.coneGroup) (C : CPRealization p d) :

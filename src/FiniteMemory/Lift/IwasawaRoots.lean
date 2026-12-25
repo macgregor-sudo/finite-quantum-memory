@@ -4,7 +4,8 @@ public import FiniteMemory.Albert.SlotGeneration
 public import FiniteMemory.Jordan.FrameRoots
 public import FiniteMemory.Jordan.NativeSlots
 
-/-! The three standard positive root operators in octonionic slot coordinates. -/
+/-! The three standard positive root operators in the coordinates given by the octonionic upper
+off-diagonal entries. -/
 
 @[expose] public section
 noncomputable section

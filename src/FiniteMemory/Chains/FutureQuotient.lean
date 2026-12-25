@@ -145,8 +145,8 @@ theorem futureLinearCombination_ker_le
   have hyy := LinearMap.mem_ker.mp (hsub (Submodule.mem_top (x := y)))
   exact LinearMap.mem_ker.mpr ((tracePairing_self_eq_zero y).mp hyy)
 
-/-- A single surjective linear quotient sends each future effect of the exact
-nine-letter trajectory to its Albert future effect. -/
+/-- A single surjective linear quotient sends each future effect of a two-sided
+normalized LPS reproducing the nine-letter process to its Albert future effect. -/
 noncomputable def futureQuotient (R : TwoSidedChoiData NineLetter d) (hR : R ∈ twoSidedSet nineLetterLaw d) :
     LinearMap.range (futureLinearCombination R hR) →ₗ[ℝ] Albert :=
   ((LinearMap.ker (futureLinearCombination R hR)).liftQ nativeFutureLinearCombination

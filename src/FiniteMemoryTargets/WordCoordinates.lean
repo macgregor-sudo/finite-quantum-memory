@@ -2,7 +2,7 @@ module
 
 public import FiniteMemoryTargets.ConeCoordinates
 
-/-! Finite word closures, both directions of invertible updates, and polynomial density
+/-! The closed word monoid, its units in both directions, and polynomial density
 commute with passing to the coefficient matrices. -/
 
 @[expose] public section

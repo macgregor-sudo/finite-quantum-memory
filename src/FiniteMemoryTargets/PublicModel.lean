@@ -4,8 +4,8 @@ public import FiniteMemoryTargets.PublicJordan
 public import FiniteMemoryTargets.ReadModel
 public import FiniteMemoryTargets.WordCoordinates
 
-/-! Translation of the Challenge function on words used by `amplitudes_of_realization`, `stationary_memory_classification` and
-`albert_record_separation`. -/
+/-! Translation of the function on words of the statement interface, used by
+`amplitudes_of_realization`, `stationary_memory_classification` and `albert_record_separation`. -/
 
 @[expose] public section
 noncomputable section

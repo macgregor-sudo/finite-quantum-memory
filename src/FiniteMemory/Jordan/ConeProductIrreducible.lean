@@ -4,7 +4,7 @@ public import FiniteMemory.Jordan.ConeCorrespondence
 public import FiniteMemory.Stationary.SymmetricConeCorrespondence
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-/-! A simple Euclidean Jordan algebra has an irreducible open square cone. -/
+/-! A simple Euclidean Jordan algebra has an irreducible open cone of squares. -/
 
 @[expose] public section
 noncomputable section

@@ -5,7 +5,7 @@ public import FiniteMemory.Jordan.FrameRoots
 public import AlbertDerivationDimension
 
 /-! The explicit root actions and the dimensions of the derivations on the
-Albert frame, expressed on its trace Hilbert carrier. -/
+Albert frame, in the Albert algebra with its trace inner product. -/
 
 @[expose] public section
 noncomputable section
@@ -43,7 +43,8 @@ theorem restricted_root_action {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (
       exact standardFrame.raise_from_target_slot hij hik hjk hz hy
     · exact standardFrame.raise_reverse i j z
 
-/-- The frame root has the restricted weight on its ordered slot. -/
+/-- The frame root has the restricted weight on the off-diagonal Peirce space of its ordered
+pair. -/
 theorem restricted_root_weight {i j : Fin 3} (hij : i ≠ j)
     {z : Glennie.Albert} (hz : z ∈ standardFrame.slot i j) :
     standardFrame.HasSlotRootWeight i j z :=

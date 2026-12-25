@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Lift.SlicePivots
 public import FiniteMemory.Lift.Identity
 
-/-! The dimensions, identity, literal trace and dual effects of the projected lift. -/
+/-! The dimensions, identity, trace and dual factors of the psd lift. -/
 
 @[expose] public section
 noncomputable section
@@ -38,7 +38,7 @@ theorem twelve_dual_factor_literal_trace (q : Albert) (hq : IsPositive q) :
   refine ⟨Q,hQ,fun X => ?_⟩
   rw [hermitian_product_trace_real hQ.isHermitian (twelveSlice_hermitian X.val X.prop), hpair X]
 
-/-- The exact dimensional and trace assertions of the size-twelve projected lift. -/
+/-- The exact dimensional and trace assertions of the size-twelve psd lift. -/
 theorem twelveProjectedCone_certificate :
     Module.finrank ℝ twelveSlice = 48 ∧
       Module.finrank ℝ (LinearMap.ker twelveProjection) = 21 ∧

@@ -63,7 +63,7 @@ theorem biWordCP_singleton_dominated (hR : R ∈ twoSidedSet p d) (s : ℤ) (a :
     rw [← biWordCP_singleton hR.1 s b]
     exact (biWordCP R hR.1 s [b]).positive ((hR.1.1 s).1))
 
-/-- Every particular word branch at the end of an interval is dominated by
+/-- The state that the map of a particular word gives at the end of an interval is dominated by
 the unread state at that end. -/
 theorem biWordCP_dominated (hR : R ∈ twoSidedSet p d) (s : ℤ) (w : List A) :
     (R.1 (s+(w.length:ℤ)) - biWordCP R hR.1 s w (R.1 s)).PosSemidef := by

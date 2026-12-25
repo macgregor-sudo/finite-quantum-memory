@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Tools.AlbertCompatibleBase
 public import FiniteMemory.Jordan.NativeComplexSimple
 
-/-! Every nonzero restricted root is the restriction of an ordinary root. -/
+/-! Every nonzero restricted root is the restriction of an absolute root, that is, of a root of the
+complexified Lie algebra. -/
 
 public section
 noncomputable section
@@ -58,8 +59,8 @@ variable {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra]
   (hι : ∀ a, (ι a : 𝔤C) = 1 ⊗ₜ[ℝ] standardFrame.diagonalLieMap a)
 
 include hι in
-/-- Every nonzero restricted root of the split frame lifts to an ordinary root
-of a containing splitting Cartan, with equality on the entire real split plane. -/
+/-- Every nonzero restricted root of the split plane, the span of the `H_a`, lifts to an absolute
+root of a containing splitting Cartan, with equality on the entire real split plane. -/
 theorem exists_complexAbsoluteRoot_restricting (ij : RootIndex) :
     ∃ α : H.root, ∀ a, (α : H → ℂ) (ι a) =
       (restrictedRootFamilyWeight (some ij) a : ℂ) := by
@@ -96,7 +97,7 @@ theorem exists_complexAbsoluteRoot_restricting (ij : RootIndex) :
 
 include hι in
 /-- A nonzero real weight with a nonzero joint eigenspace is the full restriction
-of an ordinary root of any containing splitting Cartan. -/
+of an absolute root of any containing splitting Cartan. -/
 theorem exists_complexAbsoluteRoot_of_restrictedWeightSpace_ne_bot
     (β : SplitDiagonal 3 →ₗ[ℝ] ℝ) (hβ : β ≠ 0)
     (hspace : standardFrame.restrictedWeightSpace β ≠ ⊥) :

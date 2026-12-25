@@ -4,7 +4,8 @@ public import FiniteMemory.Albert.WindowInstrument
 public import SuppliedEmbeddingStateTransport
 public import SubalgebraCoordsAndLine
 
-/-! A supplied unital Hermitian embedding gives one CP realization for all starts. -/
+/-! A supplied unital Jordan representation by Hermitian matrices gives one CP realization for all
+starts. -/
 
 @[expose] public section
 noncomputable section
@@ -82,8 +83,8 @@ private def subalgebraOutcome (hB : ∀ j (o : (F j).Outcome),
     (F j).atom o ∈ B.carrier) (a : MenuLetter F) : B.carrier :=
   ⟨(F a.1).element a.2, outcome_in_subalgebra B _ _ (hB a.1 a.2)⟩
 
-/-- With a supplied embedding, the prescribed dimension and the affine start come
-from that embedding. The two weighted conventions use the same update operators. -/
+/-- With a supplied representation, the prescribed dimension and the affine start come
+from that representation. The two weighted conventions use the same update operators. -/
 theorem subalgebra_unsharp_cp_model (ι : SuppliedHermitianEmbedding B d)
     (hB : ∀ j (o : (F j).Outcome), (F j).atom o ∈ B.carrier)
     (π : Fin m → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) :

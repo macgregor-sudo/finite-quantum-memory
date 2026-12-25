@@ -6,12 +6,13 @@ public import Bridge.Matrix
 
 /-!
 Step 9 of the proof of Theorem 6.9, part 2: from a psd factorization of size `d` of the square Hankel
-block `(n, n)`, gauged psd factors for all words of length at most `n`, with bounded traces.
+block `(n, n)`, normalized psd factors for all words of length at most `n`, with bounded traces.
 
 Normalization: `P = ∑_{|y| = n} R_y + ε I` (positive definite), `S = √P`, `A_x = S Q_x S`, `B_y = S⁻¹ R_y S⁻¹`.
 Then `tr(A_x B_y) = tr(Q_x R_y)`, `tr A_x = rec(x) + ε tr Q_x` and `∑_y tr B_y ≤ d`. Shorter words
 get the prefix sums `A^n_u = ∑_{|w| = n - |u|} A_{wu}` and suffix sums `B^n_v = ∑ B_{vw}`. The
-printed proof compresses to the range of `∑_y R_y`; the shift by `ε` avoids the compression.
+printed proof writes `A_u`, `B_v` for the factors `Q_x`, `R_y` and compresses to the range of
+`Σ = ∑_v B_v`; the shift by `ε` avoids the compression.
 -/
 
 @[expose] public section
@@ -95,7 +96,7 @@ theorem listExt_trace_le {n d : ℕ} {Q : (Fin n → Letter) → Mat d} (hQ : �
       (Finset.mem_univ _)
   · simpa using Finset.sum_nonneg fun u _ => reTr_nonneg (hQ u)
 
-/-- Gauged factors at the Hankel block `(n, n)`, for all words of length at most `n`. -/
+/-- Normalized factors at the Hankel block `(n, n)`, for all words of length at most `n`. -/
 theorem gauged_factors (d n : ℕ) (h : HasPSDFactorization (cutTable n n) d) :
     ∃ A B : List Letter → Mat d, (∀ u, (A u).PosSemidef) ∧ (∀ v, (B v).PosSemidef) ∧
       (∀ u v, u.length ≤ n → v.length ≤ n → pair (A u) (B v) = record (u ++ v)) ∧

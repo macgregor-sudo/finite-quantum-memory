@@ -110,7 +110,8 @@ private theorem exists_extension_of_commuting_eigenvector {H : LieSubalgebra ℝ
   rw [map_add, map_smul, reducedAdjointLinear_apply, reducedAdjointLinear_apply, hZ]
   exact W.add_mem (hH (hAdj _ hA)) (W.smul_mem a (W.smul_mem s hWZ))
 
-/-- A Cartan subalgebra containing the split diagonal has a trace-skew summand of frame-fixed derivations. -/
+/-- A Cartan subalgebra containing the span of the `H_a` has a trace-skew summand
+of frame-fixed derivations. -/
 theorem exists_traceAdjointStable_Cartan_containing_split (hJ : J.IsSimple) :
     ∃ H : LieSubalgebra ℝ 𝔤, H.IsCartanSubalgebra ∧ F.splitCartan ≤ H ∧
       (∀ X ∈ H, ∀ Y ∈ H, ⁅X, Y⁆ = 0) ∧ (∀ X ∈ H, J.reducedAdjoint X ∈ H) ∧

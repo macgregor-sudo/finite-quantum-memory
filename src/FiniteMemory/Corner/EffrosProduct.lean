@@ -48,7 +48,7 @@ private theorem polarized_defect (P : MatrixMap d) (f : ComplexMatrix d →ₗ[�
     exact (congrArg (F X Y + ·) hsub).trans hsum
   exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
 
-/-- The two relations from Choi–Effros used to make the projected product associative. -/
+/-- The two relations of Choi and Effros used to make the Choi–Effros product associative. -/
 theorem IsCP.effros_defect {P : MatrixMap d} (hP : IsCP P) (hPP : P * P = P) (h1 : P 1 = 1)
     {X Y : ComplexMatrix d} (hX : P X = X) (hY : P Y = Y) (Z : ComplexMatrix d) :
     P (P (X * Y) * Z) = P (X * Y * Z) ∧ P (Z * P (X * Y)) = P (Z * (X * Y)) := by

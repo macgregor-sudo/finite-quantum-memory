@@ -5,7 +5,7 @@ public import FiniteMemory.Twelve.Defs
 /-!
 Step 1 of Theorem 6.9 restricts each complex psd lift of the Albert cone to matrices supported on
 the range of a maximal-support psd element. On this sub-slice each atom `q` has a psd factor `B_q`
-with `Tr(B_q X) = ⟨q, χ X⟩`. The restricted lift has the same size and projected cone.
+with `Tr(B_q X) = ⟨q, χ X⟩`. The restricted lift has the same size and image cone.
 
 The printed proof compresses to this support and applies the bipolar theorem to a closed dual cone.
 Here a psd element `X₀` of the original slice with least kernel supplies the support. Its kernel lies
@@ -99,7 +99,8 @@ theorem dot_swap (X : Matrix n n ℂ) (x y : n → ℂ) :
   rw [eq_comm, star_dotProduct, star_star, star_mulVec, conjTranspose_conjTranspose,
     ← dotProduct_mulVec]
 
-/-- The pointed cone of matrices whose real quadratic form is nonnegative on a set of vectors. -/
+/-- The convex cone, containing `0`, of matrices whose real quadratic form is nonnegative on a set
+of vectors. -/
 def testCone (T : Set (n → ℂ)) : PointedCone ℝ (Matrix n n ℂ) where
   carrier := {X | ∀ w ∈ T, 0 ≤ (star w ⬝ᵥ X *ᵥ w).re}
   add_mem' {X Y} hX hY w hw := by

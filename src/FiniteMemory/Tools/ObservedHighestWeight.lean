@@ -30,7 +30,7 @@ variable {L V : Type*} [LieRing L] [LieAlgebra ℝ L] [AddCommGroup V] [Module �
 
 set_option maxHeartbeats 650000 in
 /-- On the compatible positive chamber, the restricted highest weight of the irreducible
-complexified model is attained and bounds every real eigenvalue of the model operator. -/
+complexified module is attained and bounds every real eigenvalue of the operator on `V`. -/
 theorem highestRestriction_bounds_and_attains
     (base : (IsKilling.rootSystem H).Base) (ι : E →ₗ[ℝ] H) (a : E →ₗ[ℝ] L)
     (hι : ∀ e, (ι e : ℂ ⊗[ℝ] L) = 1 ⊗ₜ[ℝ] a e)

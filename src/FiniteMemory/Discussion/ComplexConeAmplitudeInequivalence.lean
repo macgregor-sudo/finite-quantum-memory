@@ -17,7 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {J : EuclideanJordanData E} {n : ℕ} (C : HermitianMatrixCoordinates J.product ℂ n)
 
 /-- The standard and conjugate defining representations are inequivalent as complex
-representations of the real reduced Lie algebra of the cone. -/
+representations of the reduced structure Lie algebra (the Lie algebra of the group `G`) of the
+cone. -/
 theorem complexAmplitudeActions_inequivalent (hJ : J.IsSimple) (hn : 2 ≤ n) :
     ¬ ∃ e : (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ), ∀ Z : J.reducedStructureLie, ∀ x : Fin n → ℂ,
       e (C.standardAmplitudeAction hJ (by omega) Z x) =

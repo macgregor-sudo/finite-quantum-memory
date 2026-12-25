@@ -14,8 +14,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (J : EuclideanJordanData E)
 variable {A ι : Type*} [Fintype ι] [DecidableEq ι] {p : WordLaw A} (L : LinearModel p E)
 
-/-- Every finite realization is at least as large as the rank of the Jordan algebra (the largest
-number of perfectly distinguishable states). The realization and the function need no
+/-- Every CP realization of a function with a minimal Zariski-dense quasi-realization on a simple
+algebra of rank at least two has size at least that rank (the largest
+number of perfectly distinguishable states). The CP realization and the function need no
 stationarity or normalization hypothesis. -/
 theorem capacity_le_finiteRealization {d : ℕ} (hJ : J.IsSimple) (hr : 2 ≤ J.rank)
     (b : Basis ι ℝ E) (hdense : L.DenseWordUnitsIn b J.coneGroup) (hm : L.Minimal)

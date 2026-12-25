@@ -28,8 +28,8 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensio
 local notation "Op" => (V →L[ℝ] V)
 local instance : CompleteSpace Op := FiniteDimensional.completeSpace ℝ _
 
-/-- The embedded Lie group on the model-operator subgroup, with its ambient Lie
-algebra as the model space. -/
+/-- The embedded Lie group structure on the closed group `G` of operators on `V`, with its ambient
+Lie algebra as the model space. -/
 noncomputable def Tools.operatorSubgroupEmbeddedData (G : Subgroup Opˣ) (hG : IsClosed (G : Set Opˣ)) :
     EmbeddedLieSubgroupData 𝓘(ℝ, Op) G (operatorSubgroupLie G).toSubmodule := by
   let : FiniteDimensional ℝ (LeftInvariantDerivation 𝓘(ℝ, Op) Opˣ) :=
@@ -43,7 +43,7 @@ variable {d : ℕ} {U : MatrixMap d} {hU : IsCP U} {hUU : U * U = U}
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
-/-- Zariski-dense projected units give the trace-zero Lie action on the reachable
+/-- Zariski-dense projected units give the traceless Lie action on the reachable
 quotient and smooth representations of its single simply connected covering group.
 The derivatives of those group representations are exactly the block actions in the quotient. -/
 theorem exists_tracelessLieAction_with_integrations (C : BlockCorner U hU hUU)

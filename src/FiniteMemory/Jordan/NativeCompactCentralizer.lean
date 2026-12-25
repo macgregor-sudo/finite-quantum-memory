@@ -4,7 +4,7 @@ public import FiniteMemory.Jordan.NativeRoots
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
-/-! The frame-fixed derivations are compact skew matrices on the first octonion slot. -/
+/-! The frame-fixed derivations are compact skew matrices on the first off-diagonal Peirce space. -/
 
 public section
 noncomputable section
@@ -139,7 +139,8 @@ private theorem upperEntries_injective : Function.Injective upperEntries := by
     change A.val j i = 0 at he
     linarith
 
-/-- The first-slot action identifies the compact centralizer part with `so(8, ℝ)`. -/
+/-- The action on the first off-diagonal Peirce space identifies the compact centralizer part with
+`so(8, ℝ)`. -/
 def frameFixedOrthogonalEquiv : frameFixedLie ≃ₗ⁅ℝ⁆ LieAlgebra.Orthogonal.so (Fin 8) ℝ := by
   have hinj : Function.Injective frameFixedOrthogonalHom := by
     intro D A h

@@ -6,7 +6,7 @@ public import JordanConeUnitInterior
 public import PositiveBilinearNull
 public import Mathlib.Analysis.Convex.Topology
 
-/-! The square cone and the canonical trace pairing are dual to one another. -/
+/-! The cone of squares is its own dual for the trace form. -/
 
 @[expose] public section
 noncomputable section

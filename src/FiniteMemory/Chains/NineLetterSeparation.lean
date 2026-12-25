@@ -14,7 +14,7 @@ namespace FiniteMemory.Chains
 
 open AlbertSequential FiniteMemory.Albert
 
-/-- The joint random-setting marginal from any starting state. -/
+/-- The joint random-setting marginal from any start state. -/
 def nineLetterDistributionFrom (ρ : AlbertDensity) (L : ℕ) : Distribution (Word NineLetter L) :=
   albertDistribution nineLetterMap (fun a _ hx => nineLetterMap_positive a hx) nineLetterMap_trace_sum L ρ
 
@@ -27,7 +27,7 @@ theorem nineLetterDistribution_tracial (L : ℕ) :
   funext w
   rfl
 
-/-- Exact bounded LPS in CP form fail at some horizon from every start. -/
+/-- From every start, some marginal has no LPS in CP form with bond dimensions at most `d`. -/
 theorem nineLetter_exists_nonfitting_horizon_from {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity) :
     ∃ L, 1 ≤ L ∧ ¬ ChainFits (nineLetterDistributionFrom ρ L).mass d := by
   by_contra! h
@@ -51,8 +51,9 @@ private theorem chainFits_weaken {A : Type*} {L d e : ℕ} {p : Word A L → ℝ
   obtain ⟨D, C, hD, hC⟩ := h
   exact ⟨D, C, hD.trans hde, hC⟩
 
-/-- Exact comparisons by LPS in CP form and in Kraus form share the same bond-dimension bound.
-For a periodic LPS the equivalent bound in CP form is squared. -/
+/-- For every `d` and every start, from some length on no LPS in CP form or Kraus form with bond
+dimension at most `d` reproduces the marginal, nor does a periodic one, for which the length for
+`d²` is used. -/
 theorem nineLetter_eventually_no_chain_or_lps {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity) :
     ∃ k, 1 ≤ k ∧ ∀ L, k ≤ L →
       ¬ ChainFits (nineLetterDistributionFrom ρ L).mass d ∧
@@ -71,7 +72,7 @@ theorem nineLetter_eventually_no_chain_or_lps {d : ℕ} (hd : 0 < d) (ρ : Alber
   · exact hx (P.chainFits_sq hD hP)
 
 /-- The puri-rank of the nine-letter process from any state
-tends to infinity along the positive horizons. -/
+tends to infinity along the positive lengths. -/
 theorem nineLetter_leastBond_tendsto_from (ρ : AlbertDensity) :
     Tendsto (fun n : ℕ => leastBond (L := n+1) (Nat.succ_pos n)
       (nineLetterDistributionFrom ρ (n+1)).mass (nineLetterDistributionFrom ρ (n+1)).nonnegative)
@@ -94,7 +95,7 @@ theorem nineLetter_leastBond_tendsto :
   simpa only [nineLetterDistribution_tracial] using h
 
 /-- The exact uniform total-variation bound on the concrete process. The block
-length and its positive attained gap work for every state and every horizon. -/
+length and its positive attained gap work for every state and every length. -/
 theorem nineLetter_uniform_variation {d : ℕ} (hd : 0 < d) :
     ∃ k, 1 ≤ k ∧ (∀ ρ, ¬ ChainFits (nineLetterDistributionFrom ρ k).mass d) ∧
       ∃ δ, 0 < δ ∧ δ ≤ 1 ∧
@@ -106,7 +107,7 @@ theorem nineLetter_uniform_variation {d : ℕ} (hd : 0 < d) :
     nineLetterMap_trace_sum continuous_nineLetterMap hd (nineLetter_exists_nonfitting_horizon_from hd)
 
 /-- With a fixed bond-dimension bound, total variation tends to one even when the LPS and
-starting state are chosen separately at each horizon. -/
+start state are chosen separately at each length. -/
 theorem nineLetter_variation_tendsto_one {d : ℕ} (hd : 0 < d)
     (ρ : ℕ → AlbertDensity) (q : ∀ L, Distribution (Word NineLetter L))
     (hq : ∀ L, ChainFits (q L).mass d) :

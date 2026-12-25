@@ -13,7 +13,7 @@ namespace FiniteMemory.Tools
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- The determinant of the real endomorphism exponential is the exponential of its trace.
-The matrix identity is `Matrix.det_exp` from Tau Ceti. -/
+The matrix identity is `Matrix.det_exp` from TauCeti. -/
 theorem det_expEnd (X : Module.End ℝ V) :
     LinearMap.det (expEnd X) = Real.exp (LinearMap.trace ℝ V X) := by
   let b := Module.finBasis ℝ V

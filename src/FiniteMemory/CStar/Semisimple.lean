@@ -9,7 +9,7 @@ public import TauCeti.RingTheory.Semisimple.Star
 public section
 namespace FiniteMemory
 
-/-- Pinned Tau Ceti's proper-star radical theorem and Mathlib's Wedderburn–Artin theorem
+/-- Pinned TauCeti's proper-star radical theorem and Mathlib's Wedderburn–Artin theorem
 give the underlying matrix blocks. Star compatibility and order are separate conclusions. -/
 theorem exists_matrix_blocks_of_proper_star (A : Type*) [Ring A] [StarRing A]
     [IsProperStar A] [Algebra ℂ A] [FiniteDimensional ℂ A] :

@@ -43,7 +43,7 @@ private def gramBilinear : ComplexMatrix d →ₗ[ℝ] ComplexMatrix d →ₗ[�
   map_add' X Y := by ext Z : 1; change (X+Y)ᴴ * Z = _; rw [conjTranspose_add, Matrix.add_mul]; rfl
   map_smul' r X := by ext Z : 1; change (r • X)ᴴ * Z = _; rw [conjTranspose_smul, star_trivial, Matrix.smul_mul]; rfl
 
-/-- The PSD cone in any real basis of the full complex matrix space is a polynomial image. -/
+/-- The psd cone in any real basis of the full complex matrix space is a polynomial image. -/
 theorem isSemialgebraic_psd (b : Basis ι ℝ (ComplexMatrix d)) :
     IsSemialgebraic (b.equivFun '' {X | X.PosSemidef}) := by
   obtain ⟨p,hp⟩ := coordinate_quadratic_polynomial b b gramBilinear

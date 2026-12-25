@@ -7,8 +7,9 @@ The exterior model `Δ = ∧^even ℂ⁵`, `Δ' = ∧^odd ℂ⁵` of the half-sp
 `(e, f) · s = e ∧ s + ι_f s` for `(e, f) ∈ ℂ⁵ ⊕ ℂ⁵`, in explicit coordinates:
 spinor index 0 is `∧⁰`, 1–10 are `e_ij` (i<j, lexicographic), 11+k is the 4-form `±e_{[5]∖k}` with
 `e_k ∧ (·) = e₀₁₂₃₄`; vector indices 0–4 are `e`, 5–9 are `f`.
-The quadratic map is `θ(s) = (−ι_g β, s₀γ − β∧β/2)`, written `xTheta s = xBF s s`, and
-`θ(s) · s = 0` is a polynomial identity.
+Write `s = s₀ + β + γ` with `β` the 2-form and `γ` the 4-form component, and `g ∈ ℂ⁵` for the
+coordinate vector of `γ`. The quadratic map is `θ(s) = (−ι_g β, s₀γ − β∧β/2)`, written
+`xTheta s = xBF s s`, and `θ(s) · s = 0` is a polynomial identity.
 
 Chart lemmas at points with `s₀ ≠ 0`: with `δ = s₀γ − β∧β/2`, an annihilating vector `n` satisfies
 `f ∧ δ = 0`, so `Ann(s)` lies on a line when `δ ≠ 0` and is five-dimensional when `δ = 0`, and
@@ -644,7 +645,8 @@ theorem chart_le_one {s : Spinor} (hs : s 0 ≠ 0) (hd : dpart s ≠ 0) : finran
     rw [mul_smul, ← h1, smul_smul, inv_mul_cancel₀ hs, one_smul]
   exact (Submodule.finrank_mono hle).trans ((finrank_span_le_card ({_} : Set SpinVec)).trans (by simp))
 
-/-- The two properties of a spinor established chart by chart. -/
+/-- The two properties of a spinor established chart by chart: `θ(s) = 0` implies `dim Ann(s) = 5`,
+and `dim Ann(s) ≥ 2` implies `θ(s) = 0`. -/
 def CoreProp (s : Spinor) : Prop :=
   (xTheta s = 0 → finrank ℂ (xAnn s) = 5) ∧ (2 ≤ finrank ℂ (xAnn s) → xTheta s = 0)
 

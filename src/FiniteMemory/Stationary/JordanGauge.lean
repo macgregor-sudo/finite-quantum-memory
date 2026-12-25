@@ -79,7 +79,7 @@ theorem embedding_adjoint_congruence (hJ : J.IsSimple) (g : (End ℝ E)ˣ)
 
 variable {A : Type*} {p : WordLaw A} {L : LinearModel p E}
 
-/-- Invertible representatives of the cone actions with the positive letter scalars. -/
+/-- Invertible representatives of the cone actions with the nonnegative letter scalars. -/
 structure JordanCongruenceLetters (L : LinearModel p E) where
   action : A → (End ℝ E)ˣ
   scale : A → ℝ
@@ -90,8 +90,8 @@ structure JordanCongruenceLetters (L : LinearModel p E) where
 
 variable [Fintype A]
 
-/-- A unital Jordan embedding realizes the function in its given ambient dimension once
-the letter congruences and the common interior sign of the fixed data have been obtained. -/
+/-- A Jordan representation gives a CP realization of the function of dimension equal to its size
+once the letter congruences and the common interior sign of the fixed data have been obtained. -/
 theorem exists_cpRealization_of_embedding (hJ : J.IsSimple) (C : JordanCongruenceLetters ι L)
     {u : E} (hu : u ∈ J.interiorCone) (hstart : L.start ∈ J.cone)
     (hread : ∀ x, L.readout x = J.traceForm u x)

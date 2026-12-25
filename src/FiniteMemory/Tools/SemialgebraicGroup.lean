@@ -88,7 +88,7 @@ section IntrinsicTopology
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [PreconnectedSpace G]
 
-/-- Sign-cell argument for a preconnected matrix group represented by analytic joins.
+/-- Sign-cell argument for a preconnected matrix group whose elements are joined by analytic paths.
 The Lie group instance of this criterion comes from generation by one-parameter subgroups. -/
 theorem le_semialgebraicSubgroup_of_dense_analyticJoins (ρ : G →* (Matrix ι ι ℝ)ˣ)
     (hρ : Continuous ρ)

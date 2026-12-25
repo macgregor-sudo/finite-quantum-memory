@@ -156,7 +156,7 @@ theorem withStandardEnds_weight (hL : 0 < L) (w : Word A L) : C.withStandardEnds
     rfl
 
 /-- Exact diagonal purification with external bond dimensions one and the
-original interior bond dimensions at every horizon of at least one site. -/
+original interior bond dimensions at every length of at least one site. -/
 theorem exists_standardEnds_diagonal [Fintype A] [DecidableEq A] (hL : 0 < L)
     {p : Word A L → ℝ} (hC : C.Reproduces p) :
     ∃ P : OpenLPS A D.withStandardEnds, P.HasStandardEnds ∧

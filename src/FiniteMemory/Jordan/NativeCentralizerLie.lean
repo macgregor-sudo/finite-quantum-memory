@@ -97,7 +97,8 @@ theorem diagonalLieMap_half_coefficients (a : SplitDiagonal 3) :
   norm_num
   rfl
 
-/-- The split diagonal centralizer in the Albert algebra has its compact and split factors. -/
+/-- The centralizer of the split plane (the span of the `H_a`) in the Albert algebra has its compact
+and split factors. -/
 def frameDiagonalCentralizerEquiv : (𝔪 × 𝔞) ≃ₗ⁅ℝ⁆ standardFrame.frameDiagonalCentralizer := by
   refine LieEquiv.ofBijective centralizerLieSum ⟨?_, ?_⟩
   · rintro ⟨D, A⟩ ⟨D', A'⟩ h

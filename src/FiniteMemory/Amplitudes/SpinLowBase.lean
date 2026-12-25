@@ -66,7 +66,8 @@ theorem exists_spinHeight_base :
   refine ⟨k,Nat.pos_of_ne_zero (fun h => (spinHeight_root_integer_ne_zero α).2 ?_),hk⟩
   simpa [h] using hk
 
-/-- Exterior extremal line in the ordinary positive base selected by the regular spin height. -/
+/-- Exterior extremal line in the absolute positive base selected by the regular spin height.
+Here "absolute" means of the complexified Lie algebra, not restricted. -/
 theorem spinPlus_ordinary_highest (hn : 0 < n) (b : (IsKilling.rootSystem 𝔥(n)).Base)
     (hb : ∀ α ∈ posRoots (IsKilling.rootSystem 𝔥(n)) b,
       ∃ k : ℕ, 0 < k ∧ (α : 𝔥(n) → ℂ) (spinHeightCartan n) = k)
@@ -96,7 +97,7 @@ theorem spinPlus_ordinary_highest (hn : 0 < n) (b : (IsKilling.rootSystem 𝔥(n
     have e := IsKilling.lie_eq_smul_of_mem_rootSpace hX (spinHeightCartan n)
     simpa [he] using e
 
-/-- Exterior extremal line in the ordinary positive base selected by the regular spin height. -/
+/-- Exterior extremal line in the absolute positive base selected by the regular spin height. -/
 theorem spinMinus_ordinary_highest (hn : 0 < n) (b : (IsKilling.rootSystem 𝔥(n)).Base)
     (hb : ∀ α ∈ posRoots (IsKilling.rootSystem 𝔥(n)) b,
       ∃ k : ℕ, 0 < k ∧ (α : 𝔥(n) → ℂ) (spinHeightCartan n) = k)
@@ -126,7 +127,8 @@ theorem spinMinus_ordinary_highest (hn : 0 < n) (b : (IsKilling.rootSystem 𝔥(
     have e := IsKilling.lie_eq_smul_of_mem_rootSpace hX (spinHeightCartan n)
     simpa [he] using e
 
-/-- Every ordinary irreducible at boost half in ranks two and three is one of
+/-- Every irreducible module whose highest weight has value 1/2 on the boost is, in ranks two and
+three, one of
 the two exterior half-spin modules for the same orthogonal Lie algebra. -/
 theorem low_ordinary_halfSpin_classification (hn : n = 2 ∨ n = 3)
     (b : (IsKilling.rootSystem 𝔥(n)).Base)

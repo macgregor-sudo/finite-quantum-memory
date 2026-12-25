@@ -46,12 +46,13 @@ def amplitudeActionOf (hJ : J.IsSimple) (hn : 0 < n) (f : M →ₐ[ℝ] M) :
     rw [map_sub, map_mul, map_mul, map_sub, Matrix.toLin'_mul, Matrix.toLin'_mul]
     rfl
 
-/-- The standard complex defining representation of the real reduced Lie algebra. -/
+/-- The standard complex defining representation of the reduced structure Lie algebra
+(the Lie algebra of the group `G` of the cone). -/
 def standardAmplitudeAction (hJ : J.IsSimple) (hn : 0 < n) :
     J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V :=
   C.amplitudeActionOf hJ hn (AlgHom.id ℝ M)
 
-/-- The conjugate complex defining representation of the real reduced Lie algebra. -/
+/-- The conjugate complex defining representation of the reduced structure Lie algebra. -/
 def conjugateAmplitudeAction (hJ : J.IsSimple) (hn : 0 < n) :
     J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V :=
   C.amplitudeActionOf hJ hn (conjugateAmplitudeMatrix n).toAlgHom

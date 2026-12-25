@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Jordan.SpectralProjectors
 public import FiniteMemory.Jordan.NativeRepresentation
 
-/-! Restricting a spectrally bounded action to its invariant nonzero-weight
+/-! Restricting an action that satisfies the half-weight bound to its invariant nonzero-weight
 submodule produces a unital Jordan representation. -/
 
 @[expose] public section
@@ -81,7 +81,7 @@ namespace FiniteMemory.Jordan.Native
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 /-- A bound on every real traceless element `H_a` and one attained nonzero
-diagonal eigenvalue exclude the Albert reduced structure action. -/
+diagonal eigenvalue exclude an action of the reduced structure Lie algebra of the Albert algebra. -/
 theorem no_boundedSpectralAction_of_attainment (s : data.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V)
     (hs : standardFrame.SpectralUpperBound s) (a : Fin 3 → ℝ) (ha : ∑ i, a i = 0)
     {μ : ℂ} (hμ : μ ≠ 0) (he : (s (standardFrame.diagonalElement a ha)).HasEigenvalue μ) : False := by

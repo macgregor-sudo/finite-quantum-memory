@@ -138,7 +138,7 @@ theorem exists_blockOrderLift_of_dense_units (C : BlockCorner U hU hUU)
     exact (congrArg (C.quotient S hF) (Subtype.ext he.symm)).trans hq
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Zariski-dense projected units give the trace-zero block Lie action on the
+/-- Zariski-dense projected units give the traceless block Lie action on the
 reachable quotient. The common factorial power removes the finite block permutations. -/
 theorem exists_tracelessLieAction (C : BlockCorner U hU hUU)
     (S : IntertwiningSemigroup D) (hF : U ∈ S.fiber)

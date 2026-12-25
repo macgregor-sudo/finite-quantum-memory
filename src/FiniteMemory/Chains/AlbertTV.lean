@@ -85,7 +85,7 @@ theorem continuous_albertDistribution (T : A → Module.End ℝ Albert)
   exact h
 
 /-- Conditioning the positive normalized Albert process at any positive prefix
-gives the same letter maps from a normalized state, boundary included. -/
+gives the same letter operators from a normalized state, boundary included. -/
 theorem stableNextBlock_albertDistribution (T : A → Module.End ℝ Albert)
     (hT : ∀ a x, IsPositive x → IsPositive (T a x))
     (htrace : ∀ x, ∑ a, albertTrace (T a x) = albertTrace x) :
@@ -142,10 +142,10 @@ theorem stableNextBlock_albertDistribution (T : A → Module.End ℝ Albert)
     Jordan.Native.nativeTrace (wordMap T (List.ofFn v) Y) / p
   ring
 
-/-- If every start has some horizon at which the bond-dimension bound `d` fails,
+/-- If every start has some length at which the bond-dimension bound `d` fails,
 compactness gives one block length for all starts and a positive attained total variation
 gap. Repeating the
-block estimate bounds total variation at any horizon. -/
+block estimate bounds total variation at any length. -/
 theorem uniformAlbertVariationOf_chainExclusion [Nonempty A]
     (T : A → Module.End ℝ Albert) (hT : ∀ a x, IsPositive x → IsPositive (T a x))
     (htrace : ∀ x, ∑ a, albertTrace (T a x) = albertTrace x)

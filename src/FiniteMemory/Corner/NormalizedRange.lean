@@ -14,7 +14,7 @@ open scoped ComplexOrder Matrix.Norms.L2Operator
 
 variable {d : ℕ} {U : MatrixMap d}
 
-/-- The congruence normalization is a complete order equivalence of the ranges. -/
+/-- The congruence normalization is a complete order isomorphism of the ranges. -/
 def rangeEquiv (N : NormalizedProjection U) (hUU : U * U = U) :
     U.toLinearMap.range ≃ₗ[ℂ] N.withUnit.toLinearMap.range := by
   let R := U.toLinearMap.range

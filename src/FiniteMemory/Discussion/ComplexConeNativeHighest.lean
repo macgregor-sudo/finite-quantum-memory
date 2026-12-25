@@ -36,7 +36,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "SL" => SpecialLinear.sl (Fin n) ℂ
 
-/-- The complexified reduced Lie algebra of the complex Hermitian cone. -/
+/-- The complexified reduced structure Lie algebra of the complex Hermitian cone (the complexified
+Lie algebra of its group `G`). -/
 def complexConeLieComplexification (hJ : J.IsSimple) (hn : 0 < n) :
     (ℂ ⊗[ℝ] J.reducedStructureLie) ≃ₗ⁅ℂ⁆ (SL × SL) :=
   (complexifyLieEquiv (C.complexReducedLieEquiv hJ hn).symm).trans
@@ -80,7 +81,7 @@ local notation "I" => Fin (r + 2)
 local notation "SL" => SpecialLinear.sl I ℂ
 local notation "T" => specialLinearDiagonalCartan (r+1) ℂ
 
-/-- The real trace-zero list representing the adjacent simple coroot. -/
+/-- The real traceless list representing the adjacent simple coroot. -/
 def adjacentRealCoroot (i : Fin (r+1)) : I → ℝ :=
   Pi.single i.castSucc 1 - Pi.single i.succ 1
 

@@ -58,8 +58,8 @@ theorem gaugedLetter_apply (T : A → RectCPMap m n) {B : Square m} (hB : B.PosS
     simp [gaugedLetter, h, (finiteSpectralSupport hB).root_hermitian,
       (finiteSpectralSupport (backwardEffect_positive T hB)).inverse_hermitian]
 
-/-- Each gauged branch carries a conjugated state to the conjugate of the original
-branch output, even when either backward effect is singular. -/
+/-- Each site map after conjugation by the normalizing matrices carries a conjugated state to the
+conjugate of the original output, even when either backward effect is singular. -/
 theorem gaugedLetter_intertwines (T : A → RectCPMap m n) {B : Square m} (hB : B.PosSemidef)
     (τ : Square m) (hτ : τ.PosSemidef) (a₀ a : A) (X : Square n) :
     let S := finiteSpectralSupport hB
@@ -100,7 +100,8 @@ theorem gaugedLetter_intertwines (T : A → RectCPMap m n) {B : Square m} (hB : 
       simp only [Matrix.mul_assoc]
     _ = _ := by rw [hk, hkc]; simp only [Matrix.mul_assoc]
 
-/-- The corrected branches are jointly trace preserving on the entire input matrix space. -/
+/-- The corrected maps of the letters are jointly trace preserving on the entire input matrix
+space. -/
 theorem gaugedLetter_trace_sum (T : A → RectCPMap m n) {B : Square m} (hB : B.PosSemidef)
     (τ : Square m) (hτ : τ.PosSemidef) (htrace : Matrix.trace τ = 1) (a₀ : A) (X : Square n) :
     (∑ a, Matrix.trace (gaugedLetter T hB τ hτ a₀ a X)) = Matrix.trace X := by

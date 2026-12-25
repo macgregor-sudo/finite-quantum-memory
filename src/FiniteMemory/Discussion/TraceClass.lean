@@ -111,8 +111,8 @@ theorem law_normalized [Fintype A] (h : M.Normalized) : M.law.Normalized := by
 
 end HilbertKrausModel
 
-/-- The definition of arbitrary Hilbert-space realization, preserving chronological
-word evaluation and allowing unnormalized letter maps. -/
+/-- The definition of a CP realization on an arbitrary Hilbert space, applying the letters in the
+order of the word and allowing unnormalized letter maps. -/
 structure HilbertCPRealization (p : WordLaw A) (b : HilbertBasis ι ℂ H) where
   model : HilbertKrausModel A b
   realizes : ∀ w, model.law w = p w

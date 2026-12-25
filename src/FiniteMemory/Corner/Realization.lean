@@ -12,7 +12,8 @@ namespace FiniteMemory
 
 open scoped ComplexOrder Matrix.Norms.L2Operator
 
-/-- A density matrix and fixed completely positive letters realizing every word weight. -/
+/-- A density matrix and fixed completely positive letter maps that give the value `p w` of every
+word. -/
 structure CPRealization {A : Type*} (p : WordLaw A) (d : ℕ) where
   start : ComplexMatrix d
   start_psd : start.PosSemidef

@@ -60,7 +60,8 @@ theorem isClosed_biWord (p : WordLaw A) (s : ℤ) (w : List A) :
     IsClosed {R : TwoSidedChoiData A d | streamProbability (windowStream R s) w = p w} := by
   exact isClosed_eq ((continuous_streamProbability w).comp (continuous_windowStream s)) continuous_const
 
-/-- Exact stationary-process trajectories carry a state at every integer position. -/
+/-- The two-sided normalized LPS of bond dimension `d` that reproduce `p` at every position. Each
+carries a state at every integer position. -/
 def twoSidedSet (p : WordLaw A) (d : ℕ) : Set (TwoSidedChoiData A d) :=
   {R | IsNormalizedFiniteCPModel R ∧
     ∀ s : ℤ, biFlow R s ∧ ∀ w, streamProbability (windowStream R s) w = p w}
@@ -122,8 +123,8 @@ theorem centerStream_normalized (p : WordLaw A) (hp : p.Stationary)
     ((mapsTo_stationaryStreamSet p hp).iterate _) hR
   exact ⟨fun s => (hX s).1.1 (), fun s a => hR.1.2.1 _ a, fun s => hR.1.2.2 _⟩
 
-/-- Extend an exact one-sided stationary realization to all integer positions using
-the compact intersection of the realizations within each finite past segment. -/
+/-- Extend a one-sided normalized LPS of a stationary function on words to all integer positions,
+by a compact intersection over the finite past segments. -/
 theorem twoSidedSet_nonempty (p : WordLaw A) (hp : p.Stationary)
     (hne : (stationaryStreamSet p d).Nonempty) : (twoSidedSet p d).Nonempty := by
   obtain ⟨R, hR⟩ := hne
@@ -180,8 +181,9 @@ theorem mapsTo_twoSidedSet (p : WordLaw A) :
   rw [he]
   exact (hR.2 (s+1)).2 w
 
-/-- On the stationary process the bounded finite comparison assumption gives an exact
-recurrent two-sided normalized Choi trajectory. The rank of its state at
+/-- If a one-sided normalized LPS of bond dimension `d` reproduces a stationary function on words,
+then a recurrent two-sided normalized LPS of bond dimension `d` reproduces it. The rank of its state
+at
 position zero is maximal in a minimal subsystem of the six-step shift. -/
 theorem exists_recurrentTwoSided_of_stream (p : WordLaw A) (hs : p.Stationary)
     (hstream : (stationaryStreamSet p d).Nonempty) :

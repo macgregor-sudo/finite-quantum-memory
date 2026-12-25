@@ -126,9 +126,9 @@ private theorem eq_smul_one_of_commutes_with_embedding [Nontrivial V]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 850000 in
-/-- A unital Hermitian Jordan embedding acting irreducibly on its carrier determines
-a compatible trace-zero Lie action. Its normalization on the traceless multiplications
-recovers the given Jordan embedding. -/
+/-- A Jordan representation acting irreducibly on its space determines
+a compatible traceless Lie action. Its normalization on the traceless multiplications
+recovers the given Jordan representation. -/
 theorem exists_compatibleAction_of_irreducibleEmbedding [Nontrivial V] (hJ : J.IsSimple)
     (φ : E →ₗ[ℝ] End ℂ V) (hφ : J.PreservesJordanProduct φ) (hUnit : φ J.unit = 1)
     (hHerm : ∀ x, star (φ x) = φ x)

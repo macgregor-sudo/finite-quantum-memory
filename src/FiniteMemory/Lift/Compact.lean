@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Lift.CompactRows
 public import Mathlib.Data.Matrix.Block
 
-/-! The twelve-level unitary lift of the oriented-plane related-triple action. -/
+/-! The unitary lift, of size twelve, of the oriented-plane related-triple action. -/
 
 @[expose] public section
 noncomputable section
@@ -223,7 +223,7 @@ theorem compactLiftTwelve_comp (g h : PlaneTriality) :
   rw [compactLiftTwelve,compactLiftMatrix_comp,reindex_mul]
   rfl
 
-/-- The unitary is a lift on the same indexed size-twelve slice as the static certificate. -/
+/-- The unitary is a lift on the same slice as the psd lift of `twelveProjectedCone_certificate`. -/
 theorem compactLiftTwelve_intertwines (g : PlaneTriality) (X : twelveSlice) :
     ∃ Y : twelveSlice, Y.val = compactLiftTwelve g * X.val * (compactLiftTwelve g)ᴴ ∧
       twelveProjection Y = (planeTrialityNative g).linearEquiv (twelveProjection X) := by

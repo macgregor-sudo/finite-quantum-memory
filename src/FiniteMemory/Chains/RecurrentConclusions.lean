@@ -58,7 +58,7 @@ theorem exists_recurrent_supportProjection_limit {A : Type*} [Fintype A] {d : �
   have hproj : Continuous (fun V : Rect d (R.1 0).rank => V*Vᴴ) := by fun_prop
   exact ⟨R, hR, m, J, K, hm, hret, (hproj.tendsto K).comp hJK, hK, hKRec, hJ⟩
 
-/-- Every branch carries the whole source support corner into the future
+/-- The map of every letter or word carries the whole source support corner into the future
 support corner, with no positivity restriction on the source matrix. -/
 theorem branch_preserves_supportCorners {d r s : ℕ} {σ τ : Square d}
     (K : Rect d r) (J : Rect d s) (hK : Kᴴ * K = 1) (hJ : Jᴴ * J = 1)
@@ -82,7 +82,7 @@ theorem branch_preserves_supportCorners {d r s : ℕ} {σ τ : Square d}
     _ = Matrix.trace ((Q*Y*Q)*T X) := by simp only [Matrix.mul_assoc]
     _ = _ := he
 
-/-- The integer-indexed normalized trajectory has exact support-corner invariance
+/-- A two-sided normalized LPS has exact support-corner invariance
 for every word at every position. -/
 theorem biWordCP_preserves_supportCorners {A : Type*} [Fintype A] {d : ℕ} {p : WordLaw A}
     (R : TwoSidedChoiData A d) (hR : R ∈ twoSidedSet p d) (s : ℤ) (w : List A)

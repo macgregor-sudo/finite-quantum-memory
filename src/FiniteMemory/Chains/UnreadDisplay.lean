@@ -2,8 +2,9 @@ module
 
 public import FiniteMemory.Chains.UnreadChannel
 
-/-! The unread update of the nine-letter process is `(1/3) ∑_s (5/6 + (1/6) P_s)`,
-where `P_s` projects orthogonally onto the span of frame `s`. The inner product on
+/-! The unread update of the nine-letter process (setting and outcome both discarded) is
+`(1/3) ∑_s (5/6 + (1/6) P_s)`, where `P_s` projects orthogonally onto the span of frame `s`. The
+inner product on
 the Albert coordinates of the dependency is the trace form (`Native.traceForm_eq_inner`). -/
 
 @[expose] public section

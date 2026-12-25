@@ -34,8 +34,8 @@ theorem mixedMenu_disclosure_leastBond_tendsto (ρ : AlbertDensity) (outcome : M
     (mixedMenu_leastBond_tendsto hm F G hGen γ θ hγ hθ hSum ρ)
 
 include hm hGen in
-/-- At a constant positive recording rate, the process of the mixed set of settings has no finite
-CP realization. -/
+/-- At a constant positive recording rate, the process of the set of unsharp and ideal
+settings together has no finite CP realization. -/
 theorem mixedMenu_disclosure_noFixedCP (ρ : AlbertDensity) (outcome : MixedMenuLetter F G → O)
     (q : ℝ) (hq : 0 < q) (h₁ : q ≤ 1) :
     ∀ d, ¬ Nonempty (CPRealization

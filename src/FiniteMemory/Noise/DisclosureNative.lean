@@ -15,7 +15,8 @@ open Chains AlbertSequential
 
 variable {A O : Type*} {L : ℕ}
 
-/-- A homogeneous linear letter system gives the same word action under either chronology convention. -/
+/-- A homogeneous linear letter system gives the same word action by either of the two recursive
+definitions. -/
 theorem runLinearWord_constant {V R : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
     (T : A → Module.End R V) (x : V) (n : ℕ) (hn : n ≤ L) (w : Word A n) :
     runLinearWord (V := fun _ => V) x (fun _ => T) n hn w = wordMap T (List.ofFn w) x := by
@@ -110,7 +111,7 @@ theorem fixedRealization_chainFits {p : WordLaw A} {d : ℕ} (C : CPRealization 
   rw [hword]
   exact C.realizes _
 
-/-- Positive recording rates at every horizon transfer divergence of the puri-rank. -/
+/-- Positive recording rates at every length transfer divergence of the puri-rank. -/
 theorem disclose_leastBond_tendsto [Fintype A] [Fintype O] (f : A → O)
     (P : ∀ n, Distribution (Word A n)) (q : ∀ n, Fin n → ℝ)
     (h₀ : ∀ n t, 0 ≤ q n t) (h₁ : ∀ n t, q n t ≤ 1) (hq : ∀ n t, 0 < q n t)

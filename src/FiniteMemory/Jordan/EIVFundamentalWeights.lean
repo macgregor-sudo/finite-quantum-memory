@@ -28,11 +28,12 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] [Finite ι] {P : RootPairing ι K M N}
   [P.IsRootSystem] [P.IsCrystallographic]
 
-/-- The simple root as a functional on the ordinary coroot space. -/
+/-- The simple root as a functional on the absolute coroot space, that is, the coroot space of the
+complexified Lie algebra, not of the restricted roots. -/
 def ordinarySimpleFunctional (b : P.Base) (numbering : Fin 6 ≃ b.support) (i : Fin 6) :
     Dual K N := P.toLinearMap (P.root (numbering i : b.support))
 
-/-- The ordinary fundamental weight in the specified numbering, dual to its simple coroot. -/
+/-- The absolute fundamental weight in the specified numbering, dual to its simple coroot. -/
 def ordinaryFundamentalWeight (b : P.Base) (numbering : Fin 6 ≃ b.support) (i : Fin 6) :
     Dual K N := by
   classical
@@ -103,7 +104,7 @@ def rightRestrictedFundamental (α γ : W) : W := (1 / 3 : K) • α + (2 / 3 : 
 variable {ι M N : Type*} [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   [Finite ι] {P : RootPairing ι K M N} [P.IsRootSystem] [P.IsCrystallographic]
 
-/-- Restrict each ordinary fundamental weight of the marked E₆ base. The two
+/-- Restrict each absolute fundamental weight of the marked E₆ base. The two
 coefficients are in restricted fundamental coordinates for the simple pair `α, γ`. -/
 theorem restrict_ordinaryFundamentalWeight (b : P.Base) (numbering : Fin 6 ≃ b.support)
     (hCartan : ∀ i j, b.cartanMatrix (numbering i) (numbering j) = CartanMatrix.E 6 i j)

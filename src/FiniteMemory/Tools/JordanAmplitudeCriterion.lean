@@ -46,7 +46,7 @@ theorem finiteRealization_iff_halfWeightAmplitude_le {d : ℕ} :
   · rintro ⟨m, hm, ⟨A⟩⟩
     exact ⟨m, hm, A.embedding F hiota hchamber hr hJ⟩
 
-/-- At the least half-weight dimension a realization can be chosen both normalized
+/-- At the least half-weight dimension a CP realization can be chosen both normalized
 and stationary. -/
 theorem least_finiteRealization_of_least_halfWeightAmplitude {d : ℕ}
     (hmin : IsLeast {m | Nonempty (HalfWeightAmplitude base iota (by omega) m)} d) :

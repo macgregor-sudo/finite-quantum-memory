@@ -13,7 +13,8 @@ open AlbertSequential AlbertSequential.NativeAnalysis FiniteMemory.Albert
 
 variable {A : Type*}
 
-/-- Native quadratic letter maps with trace-preserving and unital unread update. -/
+/-- Positive letter operators on the Albert algebra, self-adjoint for the trace form, whose sum is
+trace preserving and unital. That sum is the unread update (setting and outcome both discarded). -/
 structure AlbertLetterSystem (A : Type*) [Fintype A] where
   letter : A → Module.End ℝ Albert
   positive : ∀ a x, IsPositive x → IsPositive (letter a x)
@@ -118,7 +119,7 @@ theorem reverse_scalar_word (u : List A) (c : ℝ)
 
 end AlbertLetterSystem
 
-/-- Concatenate `n` copies of the same finite chronological word. -/
+/-- Concatenate `n` copies of the same finite word. -/
 def wordRepeat (w : List A) (n : ℕ) : List A := (List.replicate n w).flatten
 
 theorem wordRepeat_length (w : List A) (n : ℕ) : (wordRepeat w n).length = n*w.length := by
@@ -136,8 +137,9 @@ theorem wordMap_wordRepeat {V : Type*} [Monoid V] (T : A → V) (w : List A) (n 
     change wordMap T (w ++ wordRepeat w n) = _
     rw [wordMap_append, ih, pow_succ]
 
-/-- A scalar six-letter word turns the tracial trajectory of a
-spanning system into one closed semigroup of padded CP lifts. -/
+/-- Suppose a six-letter word acts as a positive scalar and a one-sided normalized LPS reproduces
+the process from `e/3` of a spanning system. Then there is one closed semigroup of CP lifts,
+obtained by padding, that is, by inserting copies of that word. -/
 theorem exists_recurrentSemigroup_of_albertLetters [Fintype A] (M : AlbertLetterSystem A)
     (hReach : Submodule.span ℝ (Set.range M.prefixState) = ⊤)
     (w₀ : List A) (hw₀ : w₀.length = 6) (c : ℝ) (hc : 0 < c)

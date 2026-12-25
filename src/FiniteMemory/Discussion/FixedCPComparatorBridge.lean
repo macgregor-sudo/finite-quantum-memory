@@ -15,7 +15,7 @@ namespace FiniteMemory.Discussion
 variable {A : Type*} [Fintype A] {d : ℕ} {p : WordLaw A}
 
 /-- A normalized CP realization given by Choi matrices supplies a normalized CP realization
-with the same initial state and word probabilities. -/
+with the same start state and word probabilities. -/
 def fixedCPRealization (R : FixedCPData A d) (hR : IsNormalizedFiniteCPModel R) :
     CPRealization (fixedCPWordLaw R hR) d where
   start := R.1 ()
@@ -35,7 +35,7 @@ theorem fixedCPRealization_normalized (R : FixedCPData A d) (hR : IsNormalizedFi
     Complex.re_sum, happly] using h
 
 /-- Encode any CP realization in Choi coordinates without changing any letter or its
-initial state. Normalization is inherited when it is assumed (`fixedCPDataOf_normalized`). -/
+start state. Normalization is inherited when it is assumed (`fixedCPDataOf_normalized`). -/
 def fixedCPDataOf (C : CPRealization p d) : FixedCPData A d :=
   linearCPModelToChoi ((fun _ => C.start), fun _ a => (C.letter a).toLinearMap)
 

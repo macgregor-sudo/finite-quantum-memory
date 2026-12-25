@@ -15,7 +15,7 @@ namespace FiniteMemory.Albert
 open AlbertSequential AlbertSequential.NativeAnalysis FiniteMemory.Jordan FiniteMemory.Tools
 open scoped BigOperators
 
-/-- Left multiplication by the scaled trace-zero part of an atom. -/
+/-- Left multiplication by the scaled traceless part of an atom. -/
 def centeredMultiplication (p : Albert) (t : ℝ) : Module.End ℝ Glennie.Albert :=
   Native.data.product.product (t • (Native.coordinateEquiv p - (1 / 3 : ℝ) • Native.data.unit))
 
@@ -142,7 +142,7 @@ private theorem native_frame_through_atom (p : Albert) (hp : IsAtom p) :
   change g.linearEquiv.symm (diagAtom 0) = p
   rw [← hg, LinearEquiv.symm_apply_apply]
 
-/-- The yes branch is the positive norm scale times the centered exponential. -/
+/-- The map of the outcome "yes" is the positive norm scale times the centered exponential. -/
 theorem binaryFilter_yes_exponential (p : Albert) (hp : IsAtom p) (r : ℝ) (hr : 1 < r)
     (x : Albert) :
     Native.coordinateEquiv (binaryFilter r p true x) =
@@ -160,7 +160,7 @@ theorem centeredMultiplication_neg (p : Albert) (t : ℝ) :
     centeredMultiplication p (-t) = -centeredMultiplication p t := by
   simp only [centeredMultiplication, neg_smul, map_neg]
 
-/-- The no branch uses the inverse of exactly the same centered exponential. -/
+/-- The map of the outcome "no" uses the inverse of exactly the same centered exponential. -/
 theorem binaryFilter_no_exponential (p : Albert) (hp : IsAtom p) (r : ℝ) (hr : 1 < r)
     (x : Albert) :
     Native.coordinateEquiv (binaryFilter r p false x) =
@@ -183,7 +183,8 @@ theorem binaryFilter_no_exponential (p : Albert) (hp : IsAtom p) (r : ℝ) (hr :
     ← coe_expEndUnit, expEndUnit_neg] at h
   exact h
 
-/-- At strict sharpness a complete-frame outcome has a centered exponential with scale
+/-- At a sharpness strictly between 0 and 1 a complete-frame outcome has a centered exponential with
+scale
 parameter `log (frameHigh η / frameLow η)` and scalar factor given by the two-thirds
 power of the outcome element's cubic norm. -/
 theorem frameFilter_exponential (F : NativeJordanFrame) (η : ℝ) (hη₀ : 0 < η) (hη₁ : η < 1)

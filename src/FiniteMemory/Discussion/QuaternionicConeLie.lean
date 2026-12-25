@@ -66,7 +66,8 @@ private theorem inner_lift_in_quaternionic_range (y z : E) :
       Matrix.smul_mul,Matrix.mul_smul,add_mul,mul_add,smul_add,smul_smul,Matrix.mul_assoc]
     module
 
-/-- A reduced Jordan infinitesimal action lifts to a quaternionic complex-traceless generator. -/
+/-- An element of the reduced structure Lie algebra (the Lie algebra of `G`) lifts to a
+quaternionic complex-traceless generator. -/
 theorem exists_quaternionic_infinitesimal_lift (hJ : J.IsSimple) (Z : End ℝ E)
     (hZ : Z ∈ J.reducedStructureLie) :
     ∃ B : M, B ∈ S ∧ B.trace = 0 ∧ ∀ x, congruenceTangent B ((ι).map x) = (ι).map (Z x) := by
@@ -108,7 +109,7 @@ theorem exp_exists_quaternionic_unit {B : M} (hB : B ∈ S) :
     quaternionicBlockRepresentation_injective n (by rw [map_mul,hV,hW,map_one,hmul'])⟩
   exact ⟨U,hV⟩
 
-/-- The exponential of a traceless quaternionic generator is a literal quaternionic SL matrix. -/
+/-- The exponential of a traceless quaternionic generator is a quaternionic SL matrix. -/
 theorem exp_exists_quaternionicSL {B : M} (hB : B ∈ S) (ht : B.trace = 0) :
     ∃ V : quaternionicSL n, (quaternionicAmplitude n V).val = exp B := by
   obtain ⟨V,hV⟩ := exp_exists_quaternionic_unit hB

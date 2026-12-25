@@ -2,17 +2,15 @@ version: v0.4
 project:
   name: On Albert's theorem and the cone without amplitudes
   description: |-
-    A completely positive (CP) realization of dimension d reproduces a function on words by a d by d density matrix and one CP map per letter. A minimal quasi-realization on a simple Euclidean Jordan algebra of rank at least two is Zariski dense when the units of its closed word monoid lying in G are Zariski dense in G. Units are operators lying, with their inverses, in the closure of positively rescaled word operators; G is the identity component of the determinant-one automorphism group of the cone of squares.
+    A completely positive (CP) realization of dimension d reproduces a nonnegative function p on finite-alphabet words with p(∅)=1, by a d×d density matrix and one CP map per letter; a quasi-realization uses a real start vector, linear letter operators and linear readout. Let J be a simple Euclidean Jordan algebra of rank at least two and G the identity component of the determinant-one automorphism group of its cone of squares. A minimal quasi-realization on J is Zariski dense when the units in G of its closed word monoid are Zariski dense in G; units lie, with their inverses, in the closure of positively rescaled word operators.
 
-    A function with a Zariski-dense quasi-realization has no finite nonnegative realization. Each of its CP realizations of finite dimension d yields a faithful Jordan representation of size at most d. Albert's theorem therefore excludes a finite-dimensional CP realization in the Albert case. If such a function is normalized and stationary, with letter operators positive multiples of elements of G, its least CP dimension is the least representation size: n for real and complex Hermitian n by n matrices, 2n for quaternionic ones (n at least three), and 2^⌊m/2⌋ for spin factors of dimension m+1 (m at least two).
+    A function with such a quasi-realization has no finite nonnegative realization. Each d-dimensional CP realization yields a faithful unital Jordan representation of J by complex Hermitian matrices of size at most d, so none exists for the Albert algebra. If p is normalized and stationary, with letter operators positive multiples of elements of G, the least d is the least representation size: for n×n Hermitian matrices with n≥3, n over the reals or complexes and 2n over the quaternions; for spin factors of dimension m+1 with m≥2, 2^⌊m/2⌋.
 
-    A stationary nine-letter process on the Albert algebra has rational probabilities and Hankel blocks of complex psd rank at most twelve, with equality once both the past and future word lengths are sufficiently large. Twelve is the least size of a complex psd lift of that algebra's cone of squares. At each bond-dimension bound, locally purified states in CP, Kraus or periodic form, even with site- and length-dependent maps, fail on long marginals of this process, at total variation distance tending to one uniformly over the probability distributions they reproduce. The least real and quaternionic lift sizes lie in [14, 17] and [7, 9]. The README states the compared theorems in full.
+    A stationary nine-letter process on the Albert algebra has rational probabilities, normalized states dense in the state space, and Hankel blocks of complex positive semidefinite (psd) rank at most twelve, with equality for long pasts and futures. The Albert cone's least complex psd lift has size twelve; least real and quaternionic sizes lie in [14, 17] and [7, 9]. Site-dependent locally purified states of bounded bond dimension, in CP, Kraus or periodic form, fail on long marginals, at total variation distance tending uniformly to one. A real subspace of octonion pairs with a complex structure preserving its intersections with octonionic lines has dimension at most ten.
   authors:
-    - name: Robert R. MacGregor
-      orcid: https://orcid.org/0009-0003-1734-8054
+    - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
   responsible_maintainers:
-    - name: Robert R. MacGregor
-      orcid: https://orcid.org/0009-0003-1734-8054
+    - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
   license: Apache-2.0
 classification:
   arxiv: [quant-ph, math.RA, math.RT, math.PR, math.OC]
@@ -22,8 +20,9 @@ sources:
     title: On Albert's theorem and the cone without amplitudes
     authors: [Robert R. MacGregor]
     relationship: formalizes
+    id: https://hexagonmath.org/abs/2612.01008v2
     location: Theorems 4.8, 4.11, 5.1, 6.4 and 6.9, Propositions 5.4 and 7.1, Lemmas 6.7 and 6.8, and the other results indexed in docs/PAPER-COVERAGE.tsv
-    note: The Lean development accompanies the paper of the same title. The README and the statement index give the scope of the formalization.
+    note: Version 2, 24 December 2026. The Lean development accompanies this paper. The README and the paper statement index give the scope of the formalization.
   - type: paper
     title: On sequential ideal measurements in the exceptional Jordan algebra
     authors: [Robert R. MacGregor]
@@ -78,7 +77,7 @@ sources:
     relationship: background
     id: https://www.i-repository.net/contents/osakacu/sugaku/DB-M-013-01-01.pdf
     location: J. Math. Osaka City Univ. Ser. A 13 (1962), final classification tables, type E IV row
-    note: Type EIV restricted-root information used in the discussion. The library constructs a compatible base and proves the restrictions in its own coordinates.
+    note: Type E IV restricted-root information used in the README. The library constructs a compatible base and proves the restrictions in its own coordinates.
   - type: paper
     title: On bicompact semigroups
     authors: [K. Numakura]
@@ -99,21 +98,56 @@ sources:
     relationship: background
     id: https://doi.org/10.1016/0022-1236(77)90052-0
     location: Theorem 3.1
-    note: The modified product on the range of a CP projection. The Lean proof constructs the finite-dimensional block coordinates and proves the product and order properties.
+    note: The Choi–Effros product on the range of a unital CP projection; the paper's twisted Choi–Effros product extends it to idempotents that need not be unital. The Lean proof constructs the finite-dimensional block coordinates and proves the product and order properties.
   - type: paper
     title: 'Quantum learning of classical stochastic processes: The completely positive realization problem'
     authors: [A. Monràs, A. Winter]
     relationship: background
     id: https://arxiv.org/pdf/1412.3634v1
-    location: §2, Theorem 6 and Lemma 7, and §3, equations (14)–(15)
-    note: Distinction between psd factorizations and completely positive realizations, and the polyhedral-cone description of nonnegative realizations.
+    location: §2, Theorem 6 and Lemma 7, §3, equations (14)–(15), and §4, Theorem 9
+    note: Distinction between psd factorizations and completely positive realizations, and the polyhedral-cone description of nonnegative realizations. Theorem 9 is one source of Lemma 2.2, the quotient onto a minimal quasi-realization.
+  - type: paper
+    title: Identifiability of hidden Markov information sources and their minimum degrees of freedom
+    authors: [H. Ito, S.-I. Amari, K. Kobayashi]
+    relationship: background
+    id: https://doi.org/10.1109/18.119690
+    location: §II, Theorem 1, pp. 325–326
+    note: Source of Lemma 2.2, the quotient onto a minimal quasi-realization, proved as FiniteMemory.LinearModel.exists_reachable_quotient.
+  - type: paper
+    title: 'The state equation: causal cone rank and minimal physical memory'
+    authors: [M. V. Churilov]
+    relationship: background
+    id: https://doi.org/10.5281/zenodo.23918697
+    location: Definition 3, equation (17), Theorems 4 and 6, and Proposition 9
+    note: For a quantum realization of a stochastic process, one quotient map on the reachable span intertwines every letter update with its shift.
+  - type: paper
+    title: Intervention-relative predictive memory
+    authors: [A. Dumas]
+    relationship: background
+    id: https://doi.org/10.5281/zenodo.23038919
+    location: §16.2, equations (95a–d), and §19, items 11–12
+    note: Points out, for a conditional probability table, that the updates must be compatible across cuts.
+  - type: paper
+    title: Memory cost of quantum protocols
+    authors: [A. Bisio, G. M. D'Ariano, P. Perinotti, M. Sedlák]
+    relationship: background
+    id: https://arxiv.org/abs/1112.3853v1
+    location: Theorem 3 and equation (24), p. 6
+    note: With classical storage free, a three-step quantum strategy for which the minimum quantum dimensions at the two cuts cannot be attained together.
+  - type: paper
+    title: Hidden Markov realization, quantum realization and convex polyhedral invariant synthesis are undecidable
+    authors: [S. Douglas, N. Mghirbi]
+    relationship: background
+    id: https://doi.org/10.5281/zenodo.25500668
+    location: Proposition 8.3, Lemma 10.4 and Corollary 10.5 (v1.1.0)
+    note: Processes with unbounded psd rank across cuts that are exponentially separated in total variation from generators of every fixed quantum dimension.
   - type: paper
     title: Quantum theory in finite dimension cannot explain every general process with finite memory
     authors: [M. Fanizza, J. Lumbreras, A. Winter]
     relationship: background
     id: https://doi.org/10.1007/s00220-023-04913-4
     location: Published §2.4, Theorems 3–4 (arXiv v2, Theorems 7–8)
-    note: Their exclusions use non-semialgebraic unique stable cones. The Albert example has a cone with a size-twelve projected psd lift and also excludes site- and length-dependent locally purified states of bounded bond dimension.
+    note: Their exclusions use non-semialgebraic unique stable cones. The Albert example has a cone with a size-twelve psd lift and also excludes site- and length-dependent locally purified states of bounded bond dimension.
   - type: paper
     title: Spectral properties of matrices which have invariant cones
     authors: [J. S. Vandergraft]
@@ -149,77 +183,139 @@ sources:
     id: https://arxiv.org/abs/2608.02724v1
     location: §II.C, p. 4, before Eq. (12)
     note: Source for the periodic locally purified state of a probability distribution.
+  - type: paper
+    title: On linear sections of the spinor tenfold II
+    authors: [Y. Liu, L. Manivel]
+    relationship: background
+    id: https://arxiv.org/abs/2504.21056v1
+    location: p. 5, paragraph before equation (3) and equation (3); p. 9, proof of Lemma 4.1; p. 35, proof of Proposition 6.11
+    note: Cited in the printed proof of Theorem 6.9, step 5, for facts (i) and (ii) about the half-spin module. The Lean proof computes them in an exterior-algebra model.
+  - type: paper
+    title: On linear sections of the spinor tenfold. I
+    authors: [A. G. Kuznetsov]
+    relationship: background
+    id: https://arxiv.org/abs/1801.00037v2
+    location: Theorem 3.17, p. 11
+    note: Bound on linear spaces of pure spinors cited in the printed proof of Theorem 6.9, step 5, for fact (iii). The Lean proof uses a lemma on linear spaces of decomposable 2-vectors instead. Published in Izv. Math. 82 (2018), no. 4, 694–751.
+  - type: book
+    title: The Algebraic Theory of Spinors
+    authors: [C. Chevalley]
+    relationship: background
+    location: Columbia University Press, New York, 1954, Chapter III, pp. 70–71
+    note: Model of the half-spin module used in the printed proof of Theorem 6.9, step 5. The Lean proof uses a Clifford-module argument for the bound it needs.
+  - type: paper
+    title: Two problems on Cartan domains
+    authors: [W. Yin]
+    relationship: background
+    id: https://arxiv.org/abs/math/0603205v1
+    location: §1, pp. 2–3
+    note: Source of the real size-17 slice cited in the printed proof of Proposition 7.1. The Lean proof uses an explicit slice built like the size-twelve lift. Published in J. China Univ. Sci. Tech. 16 (1986), 130–146.
+  - type: paper
+    title: On the Choi–Effros multiplication
+    authors: [B. Prunaru]
+    relationship: background
+    id: https://arxiv.org/abs/1304.6664v2
+    location: Theorem 1, p. 1
+    note: Restatement of the projection-range theorem of Choi and Effros.
+  - type: paper
+    title: Quaternionic quantum dynamics on complex Hilbert spaces
+    authors: [M. A. Graydon]
+    relationship: background
+    id: https://arxiv.org/abs/1103.3547v1
+    location: §II.C, equation (7)
+    note: Complex form of quaternionic matrices used in the printed proof of Proposition 7.1. The Lean proof pulls lifts back instead. Published in Found. Phys. 43 (2013), 656–664.
 related_formalizations:
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1
+    relationship: supersedes
+    note: Version 1.0.0 of this package, commit cfa30b0baf15776a75eb6007e1189391b1891b56, tag v1.0.0, registry version 1. It accompanied version 1 of the paper, and its files gave the package version as 0.1.0. The present version 1.0.1 has the same Lean code, dependency pins and toolchain. Only comments, documentation and package metadata were revised, to follow version 2 of the paper.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=1
     relationship: builds-on
-    note: Albert Sequential Measurements at 10e5ca8ce341a1cb3a812569d3081005a40007c8 provides the compact Albert algebra, atom results, the strong form of Albert's theorem, and the Peirce triangle coordinates (the Peirce chart and its coefficient algebra) used in the classification. The statement interface independently expresses its Cayley–Dickson and Hermitian coordinate conventions.
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+    note: Albert Sequential Measurements at 10e5ca8ce341a1cb3a812569d3081005a40007c8 provides the compact Albert algebra, atom results, the strong form of Albert's theorem, and the coordinates by the three off-diagonal Peirce spaces (the Peirce chart and its coefficient algebra) used in the classification. The statement interface independently expresses its Cayley–Dickson and Hermitian coordinate conventions. Registry version 1 is the version for this pinned commit. Version 2 of the entry, https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2, is for package version 3.0.1, which is not used here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1
     relationship: builds-on
     note: Compact Albert Recognition supplies the compact Albert source adapted within the pinned sequential-measurements dependency.
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-08-29-000018-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000018&version=1
     relationship: builds-on
-    note: Composition Algebras supplies code adapted within the pinned sequential-measurements dependency.
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+    note: Composition Algebras, by Bryan Ehrlich (https://github.com/ehrlich-b/composition-algebras, Apache-2.0), supplies code adapted within the pinned sequential-measurements dependency.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-09-13-000001&version=1
     relationship: other
     note: Split Albert Frame Triples studies invariants of ordered frames over the split form, and provides context for the use of frames in functions on words over the compact Albert algebra.
-  - id: PALOMAR-2026-10-29-000034
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000034&version=1
     relationship: other
-    note: Tight 39-point Codes studies systems of complementary Albert frames. The nine-letter process uses three specified rational frames.
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+    note: Tight 39-point Codes studies thirteen frames of the Albert algebra with constant trace products across frames. The nine-letter process uses three specified rational frames.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1
     relationship: other
     note: Cartan Cubic Planes studies Albert frame geometry via the cubic, complementing the present use of frames as tests.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1
+    relationship: other
+    note: quaternionic-mub-bound, AI-generated work of the author on mutually unbiased bases in quaternionic dimension three. Cited for context only. No code is used.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1
+    relationship: other
+    note: projective-face-lattices, later AI-generated work of the author on the faces of a convex body. Cited for context only. No code is used.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1
+    relationship: other
+    note: cartan-cubic-rigidity, later AI-generated work of the author on rigidity of Cartan cubics. Cited for context only. No code is used.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1
+    relationship: other
+    note: entangled-quantum-loops, later AI-generated work of the author on tests of entangled quantum loops. Cited for context only. No code is used.
   - id: https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886
     relationship: builds-on
-    note: Seven AI-generated PaperLib files by Google DeepMind supply semialgebraic selection and generic analyticity in the regular-point step of Theorem 6.9, with supporting o-minimality results. The files retain their upstream namespaces and declarations. THIRD_PARTY_NOTICES.md lists the Apache-2.0 source files and the changes to module paths and imports.
+    note: Seven AI-generated PaperLib files by Google DeepMind supply semialgebraic choice and generic analyticity in the regular-point step of Theorem 6.9, with supporting o-minimality results. The files retain their upstream namespaces and declarations. THIRD_PARTY_NOTICES.md lists the Apache-2.0 source files and the changes to module paths and imports.
   - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
     relationship: builds-on
     note: The dependency supplies Lie subgroup and exponential machinery, complete reducibility, highest weights, and spin representations. The project imports it as a package.
 automation:
   methods:
     - method: agent
+      models: [Claude Fable 5.2, Claude Opus 5.5, GPT Astra 6.2, GPT Sol 6.2, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon]
       note: Except for attributed material, AI generated the text, mathematics, proofs and Lean code under Robert R. MacGregor’s direction. The work has not been understood without AI interpretation.
+    - method: agent
+      models: [Claude Opus 5.6]
+      note: Revised comments and documents for this version; no Lean code.
     - method: other
       tool_setup: Lean 4.36.0 and dependencies pinned in lake-manifest.json
-      note: Lean checks the proofs, and Comparator checks statements and permitted axioms.
+      note: Lean checks the proofs, and the program Comparator checks that the statement proved is the one in `Challenge.lean`, that the proof uses only the permitted axioms, and that the Lean kernel accepts it.
 review:
   status: agent-reviewed
   notes: The work has had AI review only and no human review.
 status:
-  scope: Eight declarations selected in comparator.json. The README states them in full and links further results to their declarations in Lean. docs/PAPER-COVERAGE.tsv maps the numbered statements of the paper.
+  scope: Eight declarations selected in comparator.json. The README states them in full and links further results to their declarations in Lean. docs/PAPER-COVERAGE.tsv maps the 40 numbered results of the paper, and three unnumbered passages, to declarations.
   permitted_axioms: [propext, Quot.sound, Classical.choice]
-  challenge_placeholders: The Mathlib-only Challenge intentionally leaves theorem proofs as placeholders. The Solution uses separate proof-side definitions and proves the eight compared declarations. Use a separate import of the Challenge to produce a sorryAx negative control for the proof-side axiom check.
+  challenge_placeholders: The Mathlib-only Challenge intentionally leaves theorem proofs as placeholders. The Solution uses separate proof-side definitions and proves the eight compared declarations. Use a separate import of the Challenge for a check that is meant to fail; there the proof-side axiom check finds sorryAx.
   main_results:
-    - name: FiniteMemoryTargets.amplitudes_of_realization
+    - declaration: FiniteMemoryTargets.amplitudes_of_realization
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.stationary_memory_classification
+    - declaration: FiniteMemoryTargets.stationary_memory_classification
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.albert_record_separation
+    - declaration: FiniteMemoryTargets.albert_record_separation
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.complex_lift_least_twelve
+    - declaration: FiniteMemoryTargets.complex_lift_least_twelve
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.cut_psd_rank_twelve
+    - declaration: FiniteMemoryTargets.cut_psd_rank_twelve
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.field_lift_ranges
+    - declaration: FiniteMemoryTargets.field_lift_ranges
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.spread_finrank_le_ten
+    - declaration: FiniteMemoryTargets.spread_finrank_le_ten
       comparator_config: comparator.json
-    - name: FiniteMemoryTargets.word_density
+    - declaration: FiniteMemoryTargets.word_density
       comparator_config: comparator.json
   supporting_results:
-    - Theorem 4.8 on minimal-rank idempotents, block congruence lifts and the half-weight bound for the associated Lie algebra homomorphism. Proposition 4.9 on the sharp upper bound for the eigenvalues of the block operators s_k(H_a) for traceless a.
+    - Theorem 4.8 on minimal-rank idempotents, block congruence lifts and the half-weight bound for the associated Lie algebra homomorphism. Proposition 4.9 on the upper bound for the eigenvalues of the block operators s_k(H_a) for traceless a, attained in some block.
     - Proposition 5.4 gives Zariski-dense normalized stationary processes for spanning sets of atoms and proves existence for every simple Euclidean Jordan algebra of rank at least two.
-    - The internal direct Peirce decomposition, invariant-subspace dichotomy under Zariski density, and nilpotence on the Albert algebra of actions of the elements H_a that satisfy the half-weight bound.
-    - The simple Jordan classification, least representation sizes, rank as the largest number of perfectly distinguishable states, type EIV weight restrictions, and ordinary family and low-rank spin representation results.
-    - Rational nine-letter frames, normalization and stationarity, the unread update as an average of frame projections and identities, and strict contraction of nonzero traceless vectors in the norm of the Jordan trace form.
-    - The 48-dimensional size-twelve projected lift of the whole Albert cone, dual factors, deep Hankel rank 27, and exclusion of CP intertwiners on the projected slice for Zariski-dense quasi-realizations on the Albert algebra.
+    - The internal direct Peirce decomposition, the fact that under Zariski density a letter-invariant subspace is zero or everything, and nilpotence on the Albert algebra of actions of the elements H_a that satisfy the half-weight bound.
+    - The simple Jordan classification, least representation sizes, rank as the largest number of perfectly distinguishable states, type E IV weight restrictions, and ordinary family and low-rank spin representation results.
+    - Rational nine-letter frames, normalization and stationarity, the unread update (setting and outcome both discarded) as an average of frame projections and identities, and strict contraction of nonzero traceless vectors in the norm of the Jordan trace form.
+    - The 48-dimensional size-twelve psd lift of the whole Albert cone, dual factors (the psd matrices that represent the positive functionals on the cone), ordinary rank 27 of Hankel blocks with long past and future, and exclusion of CP intertwiners on the projected slice for Zariski-dense quasi-realizations on the Albert algebra.
     - The steps of the proof of Theorem 6.9 as separate theorems in FiniteMemory.Twelve (dual factors, a regular point, the Hessian identity, the rank-one bound, the half-spin facts, the row inequalities, codimension two, the case analysis and the passage from Hankel blocks to lifts), with their real versions, and explicit real and quaternionic lifts of sizes 17 and 9.
-    - Site-dependent locally purified states from every state, recurrence and finite-block gap amplification, normalized purifications of the length-four marginal, and general sets of unsharp settings with optional ideal settings.
-    - Nonnegative realizations with unrecorded settings, exact total variation from complete erasure with independent flagged disclosure and a common starting state, preservation of exact puri-ranks (least bond dimensions of LPS in CP form) at positive disclosure rates, and joint frame readouts.
+    - Site-dependent locally purified states from every state, recurrence, the passage from a positive total variation distance on one block of letters to a bound that tends to one, normalized purifications of the length-four marginal, and general sets of unsharp settings with optional ideal settings.
+    - Nonnegative realizations with unrecorded settings, exact total variation distance between the process with settings unrecorded and the one in which each setting is recorded independently at random with a tag, from the same start state, preservation of exact puri-ranks (least bond dimensions of LPS in CP form) when every recording probability is positive, and one measurement that gives the outcomes of all three frames.
     - Equivariant actions on the size-twelve lift for the oriented-plane stabilizer and solvable triangular subgroup with dilations, LPS with end bond dimensions one, and general cone and group results.
   scope_notes:
     - The Lean code is Apache-2.0. The accompanying paper is CC BY 4.0.
-    - The stationary converse assumes a Zariski-dense quasi-realization, both consistency equations and the positive-multiple cone-group assumption on every letter operator.
+    - The stationary converse assumes a Zariski-dense quasi-realization, normalization and stationarity, and that every letter operator is a positive multiple of an element of G.
     - Complex psd rank is at most twelve at every Hankel block, including an empty past or future. The rank is twelve when both word lengths are sufficiently large. The proof gives no value of the threshold. The comparison in Theorem 6.4(5) is against locally purified states of bounded bond dimension in CP, Kraus and periodic form for the whole marginal.
-    - The length threshold and total variation constants depend on the bound on the bond dimension. The total variation estimate is for probability distributions.
+    - The length threshold and the constants in the bound on the total variation distance depend on the bound on the bond dimension. The bound on the total variation distance is for probability distributions.
+    - The compared factors of Hankel blocks are stated for each block. The paper chooses one family of factors for words of every length, which the library gives through the factors of the trace form on the whole cone.
+    - Not formalized are the general statement after the proof of Lemma 6.18 and the unnumbered results of Section 7 of the paper on the total variation gap for Hankel blocks, real and quaternionic Hankel ranks, settings from a tight code, depolarized updates, and real and quaternionic CP realizations.
     - The proof of Theorem 6.9 differs from the printed one in several steps; the README and docs/PAPER-COVERAGE.tsv describe each difference.
     - Satake’s equivariant embeddings give the comparison for compatible actions in Section 3 of the paper.

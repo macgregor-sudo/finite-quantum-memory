@@ -21,7 +21,7 @@ local notation "E" => Glennie.Albert
 local notation "J" => Native.data
 local notation "L" => Native.data.product.product
 
-/-- Transport updates to the carrier normed by the Jordan trace form, `‖x‖² = tr(x ∘ x)`. -/
+/-- Transport updates to the Albert algebra with its trace inner product, `‖x‖² = tr(x ∘ x)`. -/
 def liftNativeEnd (T : End ℝ Albert) : End ℝ E :=
   Native.coordinateEquiv.toLinearMap.comp (T.comp Native.coordinateEquiv.symm.toLinearMap)
 
@@ -30,8 +30,8 @@ def liftNativeEnd (T : End ℝ Albert) : End ℝ E :=
   change Native.coordinateEquiv (T (Native.coordinateEquiv.symm (Native.coordinateEquiv x))) = _
   rw [Native.coordinateEquiv.symm_apply_apply]
 
-/-- The unread joint map of a recorded set of settings, on the carrier normed by the Jordan trace
-form. -/
+/-- The unread update (setting and outcome both discarded) of a recorded set of settings, on the
+Albert algebra with its trace inner product. -/
 def unreadMenuHilbert {m : ℕ} (F : Fin m → UnsharpSetting) (π : Fin m → ℝ) :
     End ℝ E := liftNativeEnd (∑ a, recordedMenuLetter F π a)
 
@@ -93,8 +93,8 @@ private theorem frameDiagonalProjection_symmetric (F : NativeJordanFrame) (x y :
       simpa only [one_smul, one_mul] using tracePairing_sum_smul_right z f (fun _ => 1),
     quadraticMapLinear_apply, quadraticMap_self_adjoint]
 
-/-- Each strict setting has unread map equal to a strict convex combination of
-the identity and its orthogonal block projection. -/
+/-- Each unsharp setting has unread update equal to a convex combination, with positive weight on
+the projection, of the identity and its orthogonal block projection. -/
 theorem settingChannel_eq_projection (s : UnsharpSetting) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧
       ∀ x : Albert, settingChannel s x = (1 - c) • x + c • settingProjection s x := by
@@ -374,9 +374,9 @@ private theorem scalar_of_commutes_all (x : E) (h : ∀ y : E, Commute (L x) (L 
   unfold EuclideanJordanData.Frame.diagonal
   simp_rw [hh _ i, ← Finset.smul_sum, F.sum_eq_unit]
 
-/-- For a generating collection of strictly unsharp binary or frame settings with positive setting
+/-- For a generating collection of unsharp binary or frame settings with positive setting
 probabilities summing to one, the averaged unread update strictly contracts every nonzero
-trace-zero vector in the norm `‖x‖² = tr(x ∘ x)` of the Jordan trace form. -/
+traceless vector in the norm `‖x‖² = tr(x ∘ x)` of the Jordan trace form. -/
 theorem unreadMenuHilbert_norm_lt {m : ℕ} (F : Fin m → UnsharpSetting)
     (hgen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
     (π : Fin m → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1)

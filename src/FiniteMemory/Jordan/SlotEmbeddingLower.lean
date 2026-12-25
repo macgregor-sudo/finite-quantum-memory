@@ -2,9 +2,9 @@ module
 
 public import FiniteMemory.Jordan.SpinLower
 
-/-! A Peirce slot with at least three real directions forces a Hermitian
-embedding to use at least two dimensions per frame atom. This gives the
-quaternionic lower bound from its concrete four-dimensional slots. -/
+/-! An off-diagonal Peirce space with at least three real directions forces a faithful Jordan
+representation to use at least two dimensions per frame atom. This gives the
+quaternionic lower bound from its concrete four-dimensional Peirce spaces. -/
 
 @[expose] public section
 noncomputable section

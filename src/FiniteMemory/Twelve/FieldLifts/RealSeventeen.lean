@@ -3,17 +3,17 @@ module
 public import FiniteMemory.Twelve.Defs
 
 /-!
-Proposition 7.1, real upper bound: a real symmetric psd lift of the compact Albert cone of size
+Proposition 7.1, real upper bound: a real symmetric psd lift of the Albert cone of size
 `17`.
 
 The construction follows `FiniteMemory/Lift/WholeCone.lean`; the printed proof cites Yin's slice.
-For an atom `p = xx*` with pivot `x = (a, u, v)` (`a` real) and an atom `q = yy*` with
+For an atom `p = xx*` with `x = (a, u, v)` (`a` real) and an atom `q = yy*` with
 `y = (w, z, t)` (`t` real), the trace pairing is `|a w + ū z + t v̄|²`
 (`FiniteMemory.Lift.dyad_pairing_eq_norm`). Put
 `Λ(a,u,v) = (a | coords ū | coords v̄) ∈ ℝ^{1×17}` and
 `Γ(w,z,t) = (coords w ; (coords (e_r z))_{r<8} ; t I₈) ∈ ℝ^{17×8}`,
 so `Λ Γ = coords (a w + ū z + t v̄)` and `⟨xx*, yy*⟩ = Λ Γ Γᵀ Λᵀ`. The slice is the real span of
-the `Γ Γᵀ`, and the projection is read off from the pairings with the column dyads.
+the `Γ Γᵀ`, and the projection is read off from the pairings with the elements `xx*`.
 
 The first section is a generic construction, reused by the quaternionic size-nine lift.
 -/
@@ -46,8 +46,9 @@ theorem positive_of_atom_pairing (x : Albert)
   rw [tracePairing_comm]
   exact mul_nonneg (hw i) (h _ (hp i))
 
-/-- Generic construction: generators indexed by right pivots, a real-linear pairing with the left
-pivots reproducing the trace pairing, and a cone predicate `P` containing nonnegative
+/-- Generic construction: generators indexed by the vectors `y = (w, z, t)` with `t` real, a
+real-linear pairing with the vectors `x = (a, u, v)`, `a` real, that reproduces the trace pairing of
+`xx*` and `yy*`, and a cone predicate `P` containing nonnegative
 combinations of generators and pairing nonnegatively, give a projection of the span of the
 generators whose image of `P` is the Albert cone. -/
 theorem exists_projection {M : Type*} [AddCommGroup M] [Module ℝ M]

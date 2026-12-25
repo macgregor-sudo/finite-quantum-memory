@@ -8,7 +8,7 @@ open scoped BigOperators ComplexOrder Matrix Matrix.Norms.L2Operator
 
 namespace FiniteMemory.Chains
 
-/-- The branch adjoint compressed to the support at its initial position. -/
+/-- The adjoint of a CP map, compressed to the support at its initial position. -/
 noncomputable def cutAdjoint {d r : ℕ} (K : Rect d r) (T : RectCPMap d d) : RectCPMap r d :=
   (RectCPMap.congruence Kᴴ).comp T.algebraicAdjoint
 

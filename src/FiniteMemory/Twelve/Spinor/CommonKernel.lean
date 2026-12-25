@@ -9,7 +9,8 @@ that the proof uses.
 
 If `A = A' ⊕ ⟨a⟩` is totally isotropic of dimension at most `4`, choose `b ⊥ A'` with `(a, b) = 1`
 and a non-isotropic `c ⊥ A + ⟨b⟩` (it exists, or `(A + ⟨b⟩)^⊥ + ⟨a⟩` would be a totally isotropic
-space of dimension `≥ 6`). Then `J = c^♭ ∘ b` maps the common kernel `K(A)` injectively into
+space of dimension `≥ 6`). Let `c^♭` be the action
+of `c` from `Δ'` to `Δ`. Then `J = c^♭ ∘ b` maps the common kernel `K(A)` injectively into
 `K(A')` with `J(K(A)) ∩ K(A) = 0`, since `a · J x = −2 c · x`. Hence `2 dim K(A) ≤ dim K(A')`,
 and `dim K(A) ≤ 2^(4 − dim A)`. This replaces the printed appeal to Witt's theorem and
 Chevalley's exterior model.

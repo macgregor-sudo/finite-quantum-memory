@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Jordan.FrameLie
 
 /-! In a simple Euclidean Jordan algebra, the operator trace of left
-multiplication is the dimension-to-rank multiple of the spectral trace. -/
+multiplication is the dimension-to-rank multiple of the trace of the algebra. -/
 
 @[expose] public section
 noncomputable section

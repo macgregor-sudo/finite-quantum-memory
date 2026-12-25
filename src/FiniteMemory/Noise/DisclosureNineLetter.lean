@@ -24,7 +24,8 @@ theorem nineLetter_disclosure_leastBond_tendsto (ρ : AlbertDensity) (f : NineLe
   disclose_leastBond_tendsto f (nineLetterDistributionFrom ρ) q h₀ h₁ hq
     (nineLetter_leastBond_tendsto_from ρ)
 
-/-- For a positive fixed rate, no finite CP realization reproduces the tagged nine-letter process. -/
+/-- For a positive fixed rate, no finite CP realization reproduces the nine-letter process in which
+the full letter is recorded at that rate and otherwise only its image under `f`. -/
 theorem nineLetter_disclosure_noFixedCP (ρ : AlbertDensity) (f : NineLetter → O)
     (q : ℝ) (hq : 0 < q) (h₁ : q ≤ 1) :
     ∀ d, ¬ Nonempty (CPRealization (constantDisclosureLaw nineLetterMap

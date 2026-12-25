@@ -4,13 +4,14 @@ public import FiniteMemory.Twelve.Cuts.Limit
 public import FiniteMemory.Twelve.WordDensity
 
 /-!
-Step 9 of the proof of Theorem 6.9, part 4: limit factors for all words give a projected complex
+Step 9 of the proof of Theorem 6.9, part 4: limit factors for all words give a complex
 psd lift of the Albert cone of the same size.
 
 Given psd `A_u, B_v` of size `d` with `tr(A_u B_v) = rec(uv)` and `tr A_u ≤ rec(u)`
 (`limit_factors`), take the slice `S = span_ℝ {A_u}`. The observation map
-`ι x = (v ↦ tr(T_v x))` on the Albert algebra is injective (the nine-letter realization is
-minimal) and `ι(T_u e/3) = (v ↦ tr(A_u B_v))`, so `χ = ι⁻¹ ∘ τ` with `τ X = (v ↦ tr(X B_v))` is
+`ι x = (v ↦ tr(T_v x))` on the Albert algebra is injective (the quasi-realization of the
+nine-letter process is minimal) and `ι(T_u e/3) = (v ↦ tr(A_u B_v))`, so
+`χ = ι⁻¹ ∘ τ` with `τ X = (v ↦ tr(X B_v))` is
 a linear projection `S → Alb`. Psd slice elements land in the cone: by word reversal their
 observations are pairings with the normalized reachable states, which are dense in the state space
 (Lemma 6.8), so nonnegative observations give positivity by self-duality. Conversely, the
@@ -144,7 +145,7 @@ theorem obs_word {d : ℕ} {A B : List FiniteMemoryTargets.Letter → FiniteMemo
   change _ = pair (A u) (B v)
   rw [hAB, Psi.record_eq_trace, FiniteMemory.wordMap_append, mul_apply_eq_comp]
 
-/-- A projected complex psd lift from limit factors. -/
+/-- A complex psd lift from limit factors. -/
 theorem lift_of_factors (d : ℕ) (A B : List FiniteMemoryTargets.Letter → FiniteMemoryTargets.Mat d)
     (hA : ∀ u, (A u).PosSemidef) (hB : ∀ v, (B v).PosSemidef)
     (hAB : ∀ u v, pair (A u) (B v) = FiniteMemoryTargets.record (u ++ v))
@@ -219,7 +220,7 @@ theorem lift_of_factors (d : ℕ) (A B : List FiniteMemoryTargets.Letter → Fin
       refine ⟨0, Matrix.PosSemidef.zero, ?_⟩
       rw [map_zero, hy0, jordanMul_zero_left]
 
-/-- If every square Hankel block has a psd factorization of size `d`, the Albert cone has a projected
+/-- If every square Hankel block has a psd factorization of size `d`, the Albert cone has a
 complex psd lift of size `d`. -/
 theorem lift_of_cuts (d : ℕ) (h : ∀ n, HasPSDFactorization (cutTable n n) d) :
     Nonempty (ComplexPsdLift d) := by

@@ -283,7 +283,7 @@ instance : Group OctRelatedTriple :=
 
 end NativeTriality
 
-/-- Spin triality on all three slots respects composition in the group. -/
+/-- Spin triality on all three components respects composition in the group. -/
 @[expose] def nativeSpinTrialityHom : NativeSpinEight →* OctRelatedTriple where
   toFun := nativeSpinTriality
   map_one' := by
@@ -473,7 +473,7 @@ private theorem no_native_triality_conj (g : OctRelatedTriple) : g.A ≠ octConj
   have hr := congrArg (fun x : Glennie.Octonion => x.1.re) hzero
   norm_num [octScalar] at hr
 
-/-- Every multiplication-related triple is proper on its vector slot. -/
+/-- Every multiplication-related triple is proper on its vector component. -/
 theorem nativeTriality_det_A (g : OctRelatedTriple) : LinearEquiv.det g.A = 1 := by
   let Q := octonionCliffordForm
   let a : QuadraticMap.orthogonalGroup Q :=
@@ -513,7 +513,7 @@ theorem nativeTriality_det_A (g : OctRelatedTriple) : LinearEquiv.det g.A = 1 :=
     change octConj (g.A.symm (g.A x)) = octConj x
     rw [LinearEquiv.symm_apply_apply]
 
-/-- The first half-spin slot of a related triple also has determinant one. -/
+/-- The third component of a related triple, a half-spin action, also has determinant one. -/
 theorem nativeTriality_det_C (g : OctRelatedTriple) : LinearEquiv.det g.C = 1 := by
   let t : OctRelatedTriple :=
     { A := g.C
@@ -529,7 +529,7 @@ theorem nativeTriality_det_C (g : OctRelatedTriple) : LinearEquiv.det g.C = 1 :=
         simpa only [octConj_conj] using g.cross01 x (octConj y) }
   exact nativeTriality_det_A t
 
-/-- The second half-spin slot of a related triple also has determinant one. -/
+/-- The second component of a related triple, a half-spin action, also has determinant one. -/
 theorem nativeTriality_det_B (g : OctRelatedTriple) : LinearEquiv.det g.B = 1 :=
   nativeTriality_det_C g.swap12
 

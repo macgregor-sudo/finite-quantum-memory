@@ -4,8 +4,8 @@ public import FiniteMemory.Jordan.SpectralInvariant
 public import FiniteMemory.Jordan.DiagonalWeights
 
 /-! The joint frame eigenvalues give the projector identities on the ranges
-of the split slot diagonals. The equal-eigenvalue case is killed by every
-slot diagonal. -/
+of the operators `s(H_a)` with `a = e_i - e_j`. The equal-eigenvalue case is killed by every
+one of these operators. -/
 
 @[expose] public section
 noncomputable section

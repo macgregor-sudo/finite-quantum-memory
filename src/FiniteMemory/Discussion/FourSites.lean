@@ -52,7 +52,7 @@ noncomputable def fourSiteFourth (d : NineLetter) : RectCPMap 1 9 :=
   RectCPMap.measurePrepare 1 Matrix.PosSemidef.one
     (basisDensity (nineLetterIndex d)) (basisDensity_psd _)
 
-/-- LPS in CP form from one size-12 factorization at the middle position. -/
+/-- LPS in CP form from one factorization of size twelve at the middle position. -/
 noncomputable def fourSiteChain (Q R : Word NineLetter 2 → Square 12)
     (hQ : ∀ w, (Q w).PosSemidef) (hR : ∀ w, (R w).PosSemidef) :
     PositiveEndChain NineLetter fourSiteBonds where
@@ -147,8 +147,8 @@ theorem fourSiteChain_weight (Q R : Word NineLetter 2 → Square 12)
     Matrix.trace_mul_comm]
   simp [Matrix.trace]
 
-/-- The tracial nine-letter process at four sites has a normalized LPS in CP form with bond
-dimensions 1, 9, 12, 9, 1. -/
+/-- The nine-letter process from the maximally mixed state `e/3` has at four sites a normalized
+LPS in CP form with bond dimensions 1, 9, 12, 9, 1. -/
 theorem nineLetter_fourSite_normalized :
     ∃ C : PositiveEndChain NineLetter fourSiteBonds,
       C.IsNormalized ∧ C.Reproduces (nineLetterDistribution 4).mass := by

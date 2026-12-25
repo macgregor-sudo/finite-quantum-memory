@@ -2,8 +2,8 @@ module
 
 public import FiniteMemory.Jordan.SpectralFrame
 
-/-! The sum of the ranges of the split slot diagonals is invariant under
-the full reduced structure action. The zero-weight space need not be chosen. -/
+/-! The sum of the ranges of the operators `s(H_a)` with `a = e_i - e_j` is invariant under
+the full reduced structure Lie algebra. The zero-weight space need not be chosen. -/
 
 @[expose] public section
 noncomputable section

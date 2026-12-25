@@ -124,11 +124,11 @@ def psiR : Matrix (Fin 3) (Fin 3) ℝ →* Module.End ℝ Albert where
   map_one' := by rw [map_one, psi_one]
   map_mul' A B := by rw [map_mul, psi_mul]
 
-/-- `1 + c` for the letters `(0,1)` and `(1,1)`. -/
+/-- `1 + c` for the letter `(0,1)`; the next definition, `P11`, is `1 + c` for `(1,1)`. -/
 def P01 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 2, 0; 0, 0, 1]
 def P11 : Matrix (Fin 3) (Fin 3) ℝ :=
   !![59/50, 15/50, 12/50; 15/50, 75/50, 20/50; 12/50, 20/50, 66/50]
-/-- Their inverses `1 - c/2`. -/
+/-- The inverse `1 - c/2` of `P01`; the next definition, `Q11`, is that of `P11`. -/
 def Q01 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 1/2, 0; 0, 0, 1]
 def Q11 : Matrix (Fin 3) (Fin 3) ℝ :=
   !![91/100, -15/100, -12/100; -15/100, 75/100, -20/100; -12/100, -20/100, 84/100]
@@ -186,7 +186,8 @@ theorem nineLetterMap_11 : nineLetterMap (1, 1) = (1 / 18 : ℝ) • psiR P11 :=
   rw [nineLetterMap_apply, ← window_P11, quadraticMap_window]
   rfl
 
-/-! ## Transport to the Hilbert carrier and the normalized units -/
+/-! ## Transport to the Albert algebra with its trace inner product, and the letters rescaled to
+determinant one -/
 
 open FiniteMemory.Chains FiniteMemory.Tools FiniteMemory.Jordan
 
@@ -204,7 +205,7 @@ theorem unit_val (a : NineLetter) :
     simp [nineLetterExponentUnit, coe_expEndUnit]
   rw [h, smul_smul, inv_mul_cancel₀ hk.ne', one_smul]
 
-/-- `ψ` transported to the Hilbert carrier. -/
+/-- `ψ` transported to the Albert algebra with its trace inner product. -/
 def Phi0 : Matrix (Fin 3) (Fin 3) ℝ →* AlbertEnd := T.toMonoidHom.comp psiR
 
 theorem unit_val_P (a : NineLetter) (P : Matrix (Fin 3) (Fin 3) ℝ)
@@ -230,7 +231,7 @@ theorem unit_inv_val_P (a : NineLetter) (P Q : Matrix (Fin 3) (Fin 3) ℝ)
             ((nineLetterExponentScalar⁻¹ * (1 / 18))⁻¹ • Phi0 Q)) := by rw [h1, mul_one]
     _ = _ := by rw [← mul_assoc, Units.inv_mul, one_mul]
 
-/-- The commutator of the letters `(0,1)` and `(1,1)` in the normalized letter group. -/
+/-- The commutator of the letters `(0,1)` and `(1,1)`, each rescaled to determinant one. -/
 def commUnit : AlbertEndˣ :=
   nineLetterExponentUnit (0, 1) * nineLetterExponentUnit (1, 1) *
     (nineLetterExponentUnit (0, 1))⁻¹ * (nineLetterExponentUnit (1, 1))⁻¹

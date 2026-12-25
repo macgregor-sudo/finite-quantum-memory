@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Jordan.OrderUnit
 
 /-! Cone automorphisms obey the Jordan structure identity with the
-canonical-trace adjoint. -/
+adjoint for the trace form. -/
 
 @[expose] public section
 noncomputable section

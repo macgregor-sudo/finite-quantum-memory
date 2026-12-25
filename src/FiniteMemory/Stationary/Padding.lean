@@ -15,7 +15,7 @@ open scoped ComplexOrder Matrix.Norms.L2Operator
 
 variable {A : Type*} [Fintype A] {p : WordLaw A} {d D : ℕ}
 
-/-- A normalized stationary realization extends to every larger finite dimension by
+/-- A normalized stationary CP realization extends to every larger finite dimension by
 uniformly assigning the complementary projection to the letters. -/
 theorem exists_normalized_stationary_padding (Q : CPRealization p d) (hQ : Q.Normalized)
     (hS : Q.Stationary) (hd : d ≤ D) :

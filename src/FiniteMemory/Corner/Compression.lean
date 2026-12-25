@@ -63,8 +63,8 @@ theorem reachable_hermitian (C : CPRealization p d) {X : ComplexMatrix d}
 
 end CPRealization
 
-/-- A realization on its reachable support, together with its exact trace quotient and the
-joint closed semigroup of the compressed and minimal word actions. -/
+/-- A CP realization on its reachable support, together with its exact trace quotient and the
+closed intertwining semigroup of the compressed and minimal word actions. -/
 structure CompressedRealization (C : CPRealization p d) (L : LinearModel p V) where
   dim : ℕ
   dim_le : dim ≤ d

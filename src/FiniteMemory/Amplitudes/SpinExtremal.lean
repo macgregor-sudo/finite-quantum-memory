@@ -11,7 +11,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 
 /-- The last orthogonal coordinate is zero.  The other coordinates are strictly
-decreasing, so this lies inside the ordinary type D positive chamber. -/
+decreasing, so this lies inside the absolute type D positive chamber.
+Here "absolute" means of the complexified Lie algebra, not restricted. -/
 def spinHeight (n : ℕ) (i : Fin n) : ℝ := (n-1-i.val : ℕ)
 
 def spinHeightCartan (n : ℕ) := typeDDiagonalEquiv (fun i : Fin n => (spinHeight n i : ℂ))
@@ -66,7 +67,7 @@ theorem vanishes_above_eigenbasis {ι V : Type*} [Fintype ι] [AddCommGroup V] [
   have hn : μ ≠ χ i := fun eq => (hl i).ne (congrArg Complex.re eq).symm
   simpa using (mul_eq_mul_right_iff.mp h).resolve_left hn
 
-/-- Every positive ordinary root space for this chamber annihilates both
+/-- Every positive absolute root space for this chamber annihilates both
 exterior extremal lines.  The proof uses their split Lie action and
 works also for the low orthogonal ranks. -/
 theorem spin_extremal_annihilated (n : ℕ) (hn : 0 < n)
@@ -96,7 +97,7 @@ theorem spin_extremal_annihilated (n : ℕ) (hn : 0 < n)
   · rw [add_smul]
     exact (eq_sub_iff_add_eq.mp he).symm
 
-/-- The selected height is regular for the full ordinary orthogonal Lie
+/-- The selected height is regular for the full complex orthogonal Lie
 algebra, even though its last orthogonal coordinate is zero. -/
 theorem spinHeight_regular (n : ℕ) (X : LieAlgebra.Orthogonal.typeD (Fin n) ℂ)
     (h : ⁅X,(spinHeightCartan n).val⁆ = 0) : X ∈ typeDDiagonalCartan ℂ (Fin n) := by

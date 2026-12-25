@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Albert.FrameFilter
 
-/-! The conditional function and the function of recorded settings and outcomes for literal finite
+/-! The conditional function and the function of recorded settings and outcomes for finite
 sets of unsharp Albert settings. -/
 
 @[expose] public section

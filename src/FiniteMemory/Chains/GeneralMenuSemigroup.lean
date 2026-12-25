@@ -12,7 +12,7 @@ namespace FiniteMemory.Chains
 
 open AlbertSequential AlbertSequential.NativeAnalysis FiniteMemory.Albert FiniteMemory.Jordan FiniteMemory.Tools
 
-/-- The exact weighted strict set of settings, with the original recorded settings. -/
+/-- The exact weighted set of unsharp settings, with the original recorded settings. -/
 def recordedAlbertLetterSystem {m : ℕ} (F : Fin m → UnsharpSetting) (π : Fin m → ℝ)
     (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) : AlbertLetterSystem (MenuLetter F) where
   letter := recordedMenuLetter F π
@@ -30,14 +30,16 @@ def recordedAlbertLetterSystem {m : ℕ} (F : Fin m → UnsharpSetting) (π : Fi
     simp only [recordedMenuLetter, conditionalMenuLetter, LinearMap.smul_apply, ← Finset.smul_sum,
       UnsharpSetting.unit_update_sum, ← Finset.sum_smul, hπsum, one_smul]
 
-/-- The tracial linear realization of a recorded letter system. -/
+/-- The quasi-realization of a recorded letter system that starts at the maximally mixed state
+`e/3`. -/
 def AlbertLetterSystem.model {A : Type*} [Fintype A] (M : AlbertLetterSystem A) : LinearModel M.law Albert where
   letter := M.letter
   start := tracialStart
   readout := Native.nativeTrace
   eval _ := rfl
 
-/-- A generating strict subset of settings makes the reachable span full even when
+/-- A subset of unsharp settings whose tested atoms generate the Jordan algebra makes the
+reachable span full even when
 additional, ideal or otherwise, recorded settings are retained. -/
 theorem AlbertLetterSystem.prefix_span_of_submenu {A : Type*} [Fintype A]
     (M : AlbertLetterSystem A) {m : ℕ} (F : Fin m → UnsharpSetting)
@@ -94,8 +96,9 @@ theorem coneGroup_le_paddedUnits_of_sixPowers {A I ι : Type*} [Fintype A] [Fint
     (menu_reducedLie_le_of_powers b p hp hGen R t ht (fun _ => 6) (fun _ => by decide) hR)
 
 
-/-- The recurrent trace quotient and joint semigroup, with all padded words
-and a Zariski-dense subgroup of projected units. -/
+/-- The recurrent trace quotient and intertwining semigroup, with all padded words
+and a Zariski-dense subgroup of projected units. Padding inserts copies of a six-letter word that
+acts as a scalar. -/
 theorem AlbertLetterSystem.exists_paddedSemigroup_of_submenu {A ι : Type*} [Fintype A]
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℝ Glennie.Albert)
     (M : AlbertLetterSystem A) {m : ℕ} (hm : 0 < m) (F : Fin m → UnsharpSetting)
@@ -126,8 +129,9 @@ theorem AlbertLetterSystem.exists_paddedSemigroup_of_submenu {A ι : Type*} [Fin
   refine ⟨⟨w.reverse, 1, k, ?_, hk, h.symm⟩, ⟨v.reverse, ell, l, ?_, hl, h'.symm⟩⟩
   · simpa only [List.length_reverse, Nat.mul_one] using hw
   · simpa only [List.length_reverse] using hv
-/-- The six-step recurrence and spectral obstruction apply to the tracial process of any
-set of settings containing a positively weighted generating strict subset. -/
+/-- The six-step recurrence and spectral obstruction apply to the process from `e/3` of any
+set of settings containing a positively weighted subset of unsharp settings whose tested atoms
+generate the Jordan algebra. -/
 theorem AlbertLetterSystem.no_stationaryStream_of_submenu {A : Type*} [Fintype A]
     (M : AlbertLetterSystem A) {m : ℕ} (hm : 0 < m) (F : Fin m → UnsharpSetting)
     (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)

@@ -171,7 +171,8 @@ def quaternionicRealFormComplexification :
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {J : EuclideanJordanData E} (C : HermitianMatrixCoordinates J.product ℍ[ℝ] n)
 
-/-- The exact complexification of the original reduced structure algebra. -/
+/-- The exact complexification of the original reduced structure Lie algebra (the Lie algebra of
+the group `G` of the cone). -/
 def quaternionicConeComplexification (hJ : J.IsSimple) (hn : 2 ≤ n) :
     (ℂ ⊗[ℝ] J.reducedStructureLie) ≃ₗ⁅ℂ⁆ SL :=
   (FiniteMemory.Jordan.complexifyLieEquiv (C.quaternionicReducedLieEquiv hJ hn).symm).trans

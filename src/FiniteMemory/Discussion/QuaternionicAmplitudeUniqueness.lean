@@ -37,7 +37,7 @@ variable [IsKilling ℂ L] {H : LieSubalgebra ℂ L} [H.IsCartanSubalgebra]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
-/-- The half-weight representation is the literal defining complex quaternionic module.
+/-- The half-weight representation is the defining complex quaternionic module.
 The Cartan and its positive chamber are arbitrary compatible choices on the frame. -/
 theorem quaternionic_halfWeight_module_unique (hJ : J.IsSimple) (hr : 2 ≤ r)
     (s : J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V)

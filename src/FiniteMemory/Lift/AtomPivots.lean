@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Lift.RankOne
 public import NativeAtomSpanning
 
-/-! Real pivot parametrizations of the rank-one cone generators. -/
+/-! Every atom is a rank-one element `xx*` with the first coordinate of `x` real, and also one with
+the last coordinate real (real pivot). -/
 
 @[expose] public section
 noncomputable section

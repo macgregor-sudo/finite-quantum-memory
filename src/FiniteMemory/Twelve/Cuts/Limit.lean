@@ -4,7 +4,7 @@ public import FiniteMemory.Twelve.Cuts.Gauge
 
 /-!
 Step 9 of the proof of Theorem 6.9, part 3: if every square Hankel block has a psd factorization of size
-`d`, a cluster point of the gauged factors gives psd `A_u, B_v` of size `d` for all words, with
+`d`, a cluster point of the normalized factors gives psd `A_u, B_v` of size `d` for all words, with
 `tr(A_u B_v) = rec(uv)` and `tr A_u ≤ rec(u)`.
 -/
 

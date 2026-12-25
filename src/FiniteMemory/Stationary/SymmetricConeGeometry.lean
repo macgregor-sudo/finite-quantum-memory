@@ -167,8 +167,8 @@ theorem norm_apply_of_star_eq_inv (g : (End ℝ E)ˣ) (hg : star g.val = (g⁻¹
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h.symm
 
-/-- The unique least-norm point dominating the norm on the dual cone is an interior point fixed
-by every orthogonal cone automorphism. -/
+/-- Some interior point is fixed by every orthogonal cone automorphism. The proof takes the
+least-norm point dominating the norm on the dual cone. -/
 theorem exists_interior_fixed_by_orthogonal :
     ∃ e ∈ interior C, ∀ g ∈ linearSetAutomorphisms C, star g.val = (g⁻¹).val → g.val e = e := by
   obtain ⟨u, hu⟩ := S.strongDualSection_nonempty

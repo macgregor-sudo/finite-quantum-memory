@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Discussion.QuaternionicComplexification
 public import FiniteMemory.Discussion.ComplexConeHighestWeights
 
-/-! Ordinary type-A weights on the ordered quaternionic split frame. -/
+/-! Absolute type-A weights (weights of the complexified Lie algebra, not restricted) on the
+operators `H_a` of the ordered quaternionic frame. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +15,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace FiniteMemory.HermitianMatrixCoordinates
 
-/-- In paired order, the two complex coordinates of slot `i` are consecutive. -/
+/-- In paired order, the two complex coordinates of the quaternionic coordinate `i` are
+consecutive. -/
 def quaternionicPairedIndex (n : ℕ) : (Fin n × Fin 2) ≃ Fin (2*n) :=
   finProdFinEquiv.trans (finCongr (Nat.mul_comm n 2))
 
@@ -31,7 +33,7 @@ theorem trace_reindexAlgEquiv {m : ℕ} (p : Fin m ≃ Fin m) (B : ComplexMatrix
   change (∑ i, B (p.symm i) (p.symm i)) = ∑ i, B i i
   exact p.symm.sum_comp (fun i => B i i)
 
-/-- Reindexing by the permutation between the two literal quaternionic coordinate orders. -/
+/-- Reindexing by the permutation between the two quaternionic coordinate orders. -/
 def quaternionicPairReindex (n : ℕ) : sl (Fin (2*n)) ℂ ≃ₗ⁅ℂ⁆ sl (Fin (2*n)) ℂ := by
   let p := (quaternionicBlockIndex n).symm.trans (quaternionicPairedIndex n)
   let f := Matrix.reindexAlgEquiv ℂ ℂ p
@@ -135,11 +137,11 @@ variable {r : ℕ}
 local notation "D" => Fin (2*(r+1))
 local notation "T" => specialLinearDiagonalCartan (2*r+1) ℂ
 
-/-- The paired trace-zero diagonal is an element of the standard type-A Cartan. -/
+/-- The paired traceless diagonal is an element of the standard type-A Cartan. -/
 def quaternionicFrameCartan (A : sl D ℂ) (h : A.val.IsDiag) : T :=
   ⟨A,(mem_specialLinearDiagonalCartan_iff (2*r+1) ℂ A).mpr h⟩
 
-/-- The first ordinary fundamental weight of the defining module restricts to `t₁`. -/
+/-- The first absolute fundamental weight of the defining module restricts to `t₁`. -/
 theorem quaternionicFirstFundamental_restrict
     (A : T) (a : Fin (r+1) → ℝ)
     (hA : A.val.val = Matrix.diagonal (fun i => (a (quaternionicPair (r+1) i) : ℂ))) :
@@ -149,7 +151,8 @@ theorem quaternionicFirstFundamental_restrict
   apply Fin.ext
   simp
 
-/-- The first standard vector has ordinary highest weight `ω₁` and is killed by the positive root matrices. -/
+/-- The first standard vector has absolute highest weight `ω₁` and is killed by the
+positive root matrices. -/
 theorem quaternionicDefining_ordinaryHighest :
     ∃ v : D → ℂ, v ≠ 0 ∧
       (∀ H : T, H.val.val *ᵥ v = specialLinearFundamentalWeight (2*r+1) ℂ 0 H • v) ∧

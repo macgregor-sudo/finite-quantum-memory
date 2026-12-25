@@ -6,9 +6,9 @@ public import HorizonFive.Symbols
 public import NativeHalfSubspaces
 public import NativeTraceRiesz
 
-/-! The Euclidean data for the Albert algebra of the pinned dependency. The recovered carrier of the
-`albert-sequential-measurements` dependency supplies the trace inner product, while the original
-coordinates retain their published product, unit, trace, and positive cone. -/
+/-! The Euclidean data for the Albert algebra of the pinned dependency. The recovered copy of the
+algebra in the `albert-sequential-measurements` dependency supplies the trace inner product, while
+the original coordinates retain their published product, unit, trace, and positive cone. -/
 
 @[expose] public section
 noncomputable section
@@ -22,8 +22,8 @@ abbrev coordinateEquiv : Albert ≃ₗ[ℝ] Glennie.Albert := recoveredCoordinat
 
 abbrev nativeProduct : UnitalJordanProduct Albert := HorizonFive.albertJordanProduct
 
-/-- The product of the `albert-sequential-measurements` dependency, transported to the trace
-Hilbert carrier. -/
+/-- The product of the `albert-sequential-measurements` dependency, transported to the Albert
+algebra with its trace inner product. -/
 def data : EuclideanJordanData Glennie.Albert where
   product := nativeProduct.transportProduct coordinateEquiv.symm
   associative_inner x y z := by

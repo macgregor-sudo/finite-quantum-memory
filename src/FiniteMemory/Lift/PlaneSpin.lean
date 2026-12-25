@@ -5,7 +5,8 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Prod
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Algebra.Group.TransferInstance
 
-/-! The oriented plane stabilizer is the compact Spin(2)-Spin(6) block quotient. -/
+/-! The group of related triples whose first component preserves the oriented plane of one and I
+is the compact Spin(2)-Spin(6) block quotient. -/
 
 public section
 noncomputable section

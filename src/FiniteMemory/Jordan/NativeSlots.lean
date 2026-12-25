@@ -4,7 +4,7 @@ public import FiniteMemory.Jordan.Native
 public import AlbertDerivationSlots
 public import OctonionGeometry
 
-/-! The three frame slots are exactly copies of the real octonions. -/
+/-! The three off-diagonal Peirce spaces of the frame are exactly copies of the real octonions. -/
 
 @[expose] public section
 noncomputable section

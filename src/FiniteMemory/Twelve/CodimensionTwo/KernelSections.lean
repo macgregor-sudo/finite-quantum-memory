@@ -7,9 +7,9 @@ public import FiniteMemory.Twelve.Rows.Inequalities
 Polynomial null curves and polynomial kernel sections, for step 7 of the proof of Theorem 6.9.
 
 * `exists_curve_between`: through two null vectors `a, b` the conic
-  `(1-t)² a + t² b + t(1-t) m` (`m ⊥ a, b`, `(m,m) = -2 (a,b)`) lies in the null cone;
+  `(1-t)² a + t² b + t(1-t) m` (`m ⊥ a, b`, `(m,m) = -2 (a,b)`) lies in the null quadric;
 * `exists_tangent_curve`: through a nonzero null `n`, with velocity `x ⊥ n`, a polynomial null curve
-  `n + t x + t² w(t)` (the cubic curve of `Rows.NullCurves`, moved by a signed swap);
+  `n + t x + t² w(t)` (the cubic curve of `Rows.NullCurves`, moved by a signed permutation);
 * `exists_section`: along a polynomial curve `n(t)` on which `rank K_{n(t)}|_R` is maximal at `t₀`,
   every `ξ₀ ∈ R` with `K_{n(t₀)} ξ₀ = 0` extends to a polynomial `σ(t) ∈ R` with `K_{n(t)} σ(t) = 0`
   for all `t` and `σ(t₀) = ξ₀` (Cramer's rule with the adjugate).

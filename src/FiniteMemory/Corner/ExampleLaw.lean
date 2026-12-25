@@ -246,7 +246,7 @@ theorem identity_corner_rank : endomorphismRank (1 : MatrixMap 3) = 9 := by
   rw [Module.finrank_matrix]
   simp
 
-/-- The joint semigroup contains the rank-two idempotent and the rank-nine identity.
+/-- The intertwining semigroup contains the rank-two idempotent and the rank-nine identity.
 The plus letter is a projected unit,
 and `identity_not_lift` excludes its reversible lift on
 the rank-nine identity. -/

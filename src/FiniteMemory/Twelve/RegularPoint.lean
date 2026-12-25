@@ -169,7 +169,7 @@ theorem exists_transported_section {k : ℕ} (F : FactoredLift k) :
   · filter_upwards [hW] with z hz
     rw [hWrank _ hz, hψ0]
 
-/-! ### The two targets -/
+/-! ### The statements of step 2, complex and real -/
 
 theorem regularPoint : RegularPointStatement := by
   intro k F

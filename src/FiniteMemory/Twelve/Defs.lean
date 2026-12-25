@@ -8,9 +8,9 @@ public import DiagPeirceAnchor
 public import FrameSlotNormalizers
 
 /-!
-Definitions for the least sizes of psd lifts of the compact Albert cone (Section 6.3 and
-Proposition 7.1 of the paper), and the named intermediate statements of the proof of
-Theorem 6.9.
+Definitions for the least sizes of psd lifts of the Albert cone, the cone of squares of the
+compact Albert algebra (Sections 6.2 and 6.3 and Proposition 7.1 of the paper), and the named
+intermediate statements of the proof of Theorem 6.9.
 
 Section 1 defines complex, real and quaternionic psd lifts of the cone `Ω`. Section 2 defines the
 Hankel blocks and normalized prefix states of the nine-letter process. Sections 3 to 5 define the
@@ -41,9 +41,9 @@ instance instFiniteDimensionalOctonion : FiniteDimensional ℝ Octonion :=
 instance instFiniteDimensionalAlbert : FiniteDimensional ℝ Albert :=
   inferInstanceAs (FiniteDimensional ℝ ((Fin 3 → ℝ) × (Fin 3 → Octonion)))
 
-/-! ## 1. Cones and lifts (Section 6.3 and Proposition 7.1) -/
+/-! ## 1. Cones and lifts (Section 6.2 and Proposition 7.1) -/
 
-/-- The compact Albert square cone `Ω`. -/
+/-- The Albert cone `Ω`, the cone of squares. -/
 abbrev AlbertCone : Set Albert := {x | IsPositive x}
 
 /-- A complex psd lift of `Ω` of size `k`: a real subspace `S ⊆ Herm_k(ℂ)` and a real-linear
@@ -69,10 +69,13 @@ structure QuatPsdLift (k : ℕ) where
   image_psd : projection '' {X : slice | QuatPosSemidef (X : Matrix (Fin k) (Fin k) (Quaternion ℝ))} =
     AlbertCone
 
-/-! ## 2. Hankel blocks and normalized prefix states of the nine-letter process (Section 6.1) -/
+/-! ## 2. Hankel blocks and normalized prefix states of the nine-letter process (Section 6.2 and
+Lemma 6.8) -/
 
 open FiniteMemoryTargets in
-/-- The Hankel block `(rec(uv))_{u ∈ Al^s, v ∈ Al^t}` of Theorem 6.9(2). -/
+/-- The Hankel block `(rec(uv))_{u ∈ Al^s, v ∈ Al^t}` of Theorem 6.9(2). Here `rec` is the
+nine-letter process (`r` in the paper) and `Al` the set of its nine letters; `u` is the prefix (the
+past word) and `v` the suffix (the future word). -/
 def cutTable (s t : ℕ) : (Fin s → Letter) → (Fin t → Letter) → ℝ :=
   fun u v => record (List.ofFn u ++ List.ofFn v)
 
@@ -86,7 +89,7 @@ open FiniteMemoryTargets in
 def densities : Set FiniteMemoryTargets.Albert :=
   {ρ | (∃ y, ρ = jordan y y) ∧ tr ρ = 1}
 
-/-! ## 3. Octonion lines (Lemma 6.7) and the atom chart at `E₁₁` -/
+/-! ## 3. Octonionic lines (Lemma 6.7) and the atom chart at `E₁₁` -/
 
 /-- `𝓛_m = {(x, xm)}` for the compact Cayley–Dickson product of the pinned Albert algebra. -/
 def lineSlope (m : Octonion) : Set (Octonion × Octonion) := {z | z.2 = octonionMul z.1 m}

@@ -49,7 +49,8 @@ theorem matrixCoordinateTrace (hJ : J.IsSimple) (hn : 0 < n) (x : E) :
     simp only [Complex.ofReal_im]
     linarith
 
-/-- A traceless infinitesimal complex congruence is in the reduced Lie algebra. -/
+/-- A traceless infinitesimal complex congruence is in the reduced structure Lie algebra
+(the Lie algebra of the group `G` of the cone). -/
 theorem complexConeTangent_mem_reduced (hJ : J.IsSimple) (hn : 0 < n)
     (B : M) (hB : B.trace = 0) : C.complexConeTangent B ∈ J.reducedStructureLie := by
   let S : H := ℜ B
@@ -111,7 +112,8 @@ theorem complexCone_exp_congruence (B : M) (hB : B.trace = 0) :
   rw [expEnd_congruenceTangent] at h
   exact h
 
-/-- Every reduced infinitesimal action has a traceless complex generator acting by congruence. -/
+/-- Every element of the reduced structure Lie algebra has a traceless complex generator acting
+by congruence. -/
 theorem exists_traceless_complex_congruence_lift (hJ : J.IsSimple) (hn : 0 < n)
     (Z : End ℝ E) (hZ : Z ∈ J.reducedStructureLie) :
     ∃ B : M, B.trace = 0 ∧ ∀ x, congruenceTangent B (C.matrixCoordinates x) = C.matrixCoordinates (Z x) := by
@@ -143,7 +145,7 @@ theorem exists_traceless_complex_congruence_lift (hJ : J.IsSimple) (hn : 0 < n)
       hz, neg_smul, sub_neg_eq_add, sub_mul, Matrix.smul_mul, one_mul, mul_add, Matrix.mul_smul, mul_one]
     abel
 
-/-- Every connected determinant-one cone action is a determinant-one complex congruence. -/
+/-- Every element of the group `G` is a determinant-one complex congruence. -/
 theorem coneGroup_le_complexCongruenceSL_range (hJ : J.IsSimple) (hn : 0 < n) :
     J.coneGroup ≤ C.complexCongruenceSL.range := by
   let : Nontrivial E := ⟨J.unit, 0, hJ.1⟩

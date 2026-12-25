@@ -62,8 +62,8 @@ theorem matrix_squares_sum (m : M) :
     (∑ o, ι.map (F.outcome m o) * ι.map (F.outcome m o)) = (1 : ComplexMatrix d) := by
   simp only [← ι.map_square, ← map_sum, F.complete, ι.unit]
 
-/-- One CP realization works for every normalized positive start. At the tracial start its
-state is the normalized identity and remains fixed under the total update. -/
+/-- One CP realization works for every normalized positive start. At the maximally mixed
+state its start is the normalized identity and remains fixed under the total update. -/
 theorem exists_cpRealization_of_menu (hJ : J.IsSimple) (ω : E) (hω : ω ∈ J.states) :
     ∃ C : CPRealization (F.law ω hω) d,
       C.start = ((J.rank : ℝ) / d) • ι.map ω ∧ C.letter = F.matrixLetter ι ∧ C.Normalized ∧

@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Jordan.RestrictedRootSpaces
 public import FiniteMemory.Jordan.TraceAdjoint
 
-/-! The split diagonal subalgebra and its maximality in the self-adjoint part. -/
+/-! The subalgebra spanned by the elements `H_a` and its maximality in the self-adjoint part. -/
 
 @[expose] public section
 noncomputable section
@@ -52,7 +52,8 @@ theorem traceAdjoint_eq_self_of_mem_splitCartan {Z : J.reducedStructureLie} (hZ 
   change J.traceAdjoint ((2 : ℝ) • L (F.diagonal a.val)) = (2 : ℝ) • L (F.diagonal a.val)
   rw [J.traceAdjoint_smul, J.traceAdjoint_multiplication]
 
-/-- The self-adjoint centralizer of the split diagonals consists of the split diagonals themselves. -/
+/-- The self-adjoint part of the centralizer of the elements `H_a` consists of the `H_a`
+themselves. -/
 theorem mem_splitCartan_of_selfAdjoint_of_commutes {Z : J.reducedStructureLie}
     (hZ : J.traceAdjoint Z.val = Z.val) (hC : ∀ a : SplitDiagonal n, ⁅F.diagonalLieMap a, Z⁆ = 0) :
     Z ∈ F.splitCartan := by

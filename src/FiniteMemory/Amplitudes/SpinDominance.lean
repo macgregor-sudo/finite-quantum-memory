@@ -34,8 +34,9 @@ theorem typeB_boost_coroot_sum (n : ℕ) :
   rw [Finset.sum_add_distrib,fin_difference_sum]
   abel
 
-/-- Among all dominant integral ordinary weights, only the terminal spin
-highest weight restricts to one half on the Lorentz boost. -/
+/-- Among all dominant integral absolute weights, only the terminal spin
+highest weight restricts to one half on the Lorentz boost.
+Here "absolute" means of the complexified Lie algebra, not restricted. -/
 theorem typeB_unique_dominant_half (n : ℕ) (μ : Module.Dual ℂ (typeBDiagonalCartan ℂ (Fin (n+1)))) :
     let b := typeBLieBasis (K := ℂ) n
     letI := b.isCartanSubalgebra

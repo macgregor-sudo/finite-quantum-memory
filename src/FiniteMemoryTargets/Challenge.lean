@@ -11,16 +11,17 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Quaternion
 
-/-! Statements on CP realizations of functions on words and on psd lifts of the compact Albert cone. The
-nine-letter process uses the compact Cayley–Dickson convention of `albert-sequential-measurements` v2.0.0
-(its `src/Defs.lean`). -/
+/-! Statements on CP realizations of functions on words and on psd lifts of the Albert cone (the
+cone of squares of the compact Albert algebra). The nine-letter process uses the compact
+Cayley–Dickson convention of `albert-sequential-measurements` v2.0.0 (its `src/Defs.lean`). -/
 @[expose] public section
 noncomputable section
 namespace FiniteMemoryTargets
 open Matrix
 open scoped BigOperators ComplexOrder
 
-/-- An octonion as a pair of real quaternions, and a Hermitian array with three upper slots. -/
+/-- An octonion as a pair of real quaternions, and a Hermitian array with three upper off-diagonal
+entries. -/
 abbrev Oct := Quaternion ℝ × Quaternion ℝ
 abbrev Albert := (Fin 3 → ℝ) × (Fin 3 → Oct)
 abbrev Letter := Fin 3 × Fin 3
@@ -30,7 +31,7 @@ def omul (x y : Oct) : Oct := (x.1 * y.1 - star y.2 * x.2, y.2 * x.1 + x.2 * sta
 def oconj (x : Oct) : Oct := (star x.1, -x.2)
 def scalar (r : ℝ) : Oct := (⟨r,0,0,0⟩,0)
 
-/-- Reconstruct the Hermitian matrix in upper-slot order 12, 13, 23. -/
+/-- Reconstruct the Hermitian matrix, upper off-diagonal entries in the order 12, 13, 23. -/
 def entries (x : Albert) : Fin 3 → Fin 3 → Oct :=
   ![![scalar (x.1 0), x.2 0, x.2 1], ![oconj (x.2 0), scalar (x.1 1), x.2 2],
     ![oconj (x.2 1), oconj (x.2 2), scalar (x.1 2)]]
@@ -42,20 +43,23 @@ def jordan (x y : Albert) : Albert :=
 def unit : Albert := (fun _ => 1, fun _ => 0)
 def tr (x : Albert) : ℝ := ∑ i, x.1 i
 
-/-- The spectral projectors for eigenvalues zero, s and −s, used only at s=5 or s=3. -/
+/-- The spectral projections for eigenvalues zero, s and −s, used only at s=5 or s=3. -/
 def spectral (z : Albert) (s : ℝ) : Fin 3 → Albert :=
   ![unit - (s*s)⁻¹ • jordan z z, (2*s*s)⁻¹ • (jordan z z + s • z),
     (2*s*s)⁻¹ • (jordan z z - s • z)]
-/-- Three ordered frames. A letter records the setting and the outcome. -/
+/-- `frameX` is the matrix whose spectral idempotents form the second of three ordered frames,
+`frameY` the third. A letter records the setting and the outcome. -/
 def frameX : Albert := (0, ![scalar 3, 0, scalar 4])
 def frameY : Albert := (0, ![(⟨0,2,0,0⟩,0), (0,1), (⟨0,0,2,0⟩,0)])
 def atom (a : Letter) : Albert :=
   ![fun i => (fun j => if j = i then 1 else 0, 0), spectral frameX 5, spectral frameY 3] a.1 a.2
-/-- At sharpness one half the uniform setting-and-outcome update is U_(e+a)/18. -/
+/-- At sharpness one half the uniform setting-and-outcome update is U_(e+c_a)/18, with c_a the atom
+of the letter a. -/
 def step (x : Albert) (a : Letter) : Albert :=
   let z := unit + atom a
   (1/18 : ℝ) • (2 • jordan z (jordan z x) - jordan (jordan z z) x)
-/-- Trace after reading the letters from left to right, starting from the tracial state. -/
+/-- Trace after reading the letters from left to right, starting from the maximally mixed state
+e/3. -/
 def record (w : List Letter) : ℝ := tr (w.foldl step ((1/3 : ℝ) • unit))
 
 abbrev Rect (m n : ℕ) := Matrix (Fin m) (Fin n) ℂ
@@ -149,7 +153,8 @@ def reached {A d} (K : A → List (Mat d)) (x : Mat d) (w : List A) :=
 def reach {A d} (K : A → List (Mat d)) (x : Mat d) := Submodule.span ℝ (Set.range (reached K x))
 def compress {A d m} (K : A → List (Mat d)) (V : Rect d m) (a : A) : List (Mat m) :=
   (K a).map (fun k => V.conjTranspose * k * V)
-/-- Minimize complex linear rank over the entire identity fibre of the joint word closure. -/
+/-- `U` is a completely positive idempotent in the fibre over the identity of the closure of the
+rescaled pairs of word operators, of least complex rank in the whole fibre. -/
 def leastCorner {A N m} (M : Model A N) (K : A → List (Mat m)) (U : Op m) : Prop :=
   let F := {T : Op m | (T, (1 : EndR N)) ∈ closure {z : Op m × EndR N | ∃ (c : ℝ) (w : List A),
     0 < c ∧ z.2 = c • wordMatrix M w ∧ ∀ x, z.1 x = (c : ℂ) • reached K x w}}
@@ -160,7 +165,7 @@ def leftMul {N} (J : JordanSpace N) (x : Space N) : EndR N := LinearMap.toMatrix
 def classicalLaw {A : Type*} (p : List A → ℝ) : Prop :=
   ∃ (m : ℕ) (D : Model A m), (∀ i, 0 ≤ D.start i ∧ 0 ≤ D.readout i) ∧
     (∀ a i j, 0 ≤ D.letter a i j) ∧ ∀ w, D.readout ⬝ᵥ (wordMatrix D w *ᵥ D.start) = p w
-/-- The coordinate map Θ is extended by the projection U. Its product uses the inverse
+/-- The coordinate map Θ is extended by the idempotent U. Its product uses the inverse
 of U(1) on its support (the four Moore–Penrose conditions). -/
 def blockAlgebra {m r : ℕ} (n : Fin r → ℕ) (U : Op m) (Θ : Mat m →ₗ[ℂ] (∀ k, Mat (n k))) : Prop :=
   let h := U 1
@@ -177,7 +182,8 @@ def insideBlock {N n u} (J : JordanSpace N) (s : EndR N →ₗ[ℝ] Mat n)
   (∀ Z ∈ lieCone J, ∀ x, φ (Z *ᵥ x) = t Z * φ x + φ x * (t Z).conjTranspose) ∧
   ∃ V : Rect n u, Function.Injective V.mulVec ∧ (∀ Z ∈ lieCone J, s Z * V = V * t Z) ∧
     ∀ W : Submodule ℂ (Fin u → ℂ), (∀ Z ∈ lieCone J, ∀ v ∈ W, t Z *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤
-/-- Identify the observed vector for every reachable matrix, then read the block action on that quotient. -/
+/-- Map every reachable matrix to its state in the quasi-realization, then read the block action
+on that quotient. -/
 def containsAmplitudes {A N m} (J : JordanSpace N) (M : Model A N) (K : A → List (Mat m))
     (x : Mat m) (U : Op m) : Prop :=
   let R := reach K x
@@ -233,10 +239,10 @@ def psdFactors (s t d : ℕ) : Prop :=
   ∃ Q : (Fin s → Letter) → Mat d, ∃ R : (Fin t → Letter) → Mat d,
     (∀ u, (Q u).PosSemidef) ∧ (∀ v, (R v).PosSemidef) ∧
     ∀ u v, (Q u * R v).trace = (record (List.ofFn u ++ List.ofFn v) : ℂ)
-/-- The octonion lines `{(x, x m)}` and `0 ⊕ 𝕆`. -/
+/-- The octonionic lines `{(x, x m)}` and `0 ⊕ 𝕆`. -/
 def slopeLine (m : Oct) : Set (Oct × Oct) := {z | z.2 = omul z.1 m}
 def lineAtInfinity : Set (Oct × Oct) := {z | z.1 = 0}
-/-- The state after reading w from the tracial state, divided by its trace. -/
+/-- The state after reading w from the maximally mixed state, divided by its trace. -/
 def normalizedState (w : List Letter) : Albert := (record w)⁻¹ • w.foldl step ((1 / 3 : ℝ) • unit)
 /-- Squares of trace one. -/
 def densityStates : Set Albert := {ρ | (∃ y, ρ = jordan y y) ∧ tr ρ = 1}
@@ -256,9 +262,10 @@ theorem amplitudes_of_realization {A : Type*} [Fintype A] {N d}
       containsAmplitudes J M (compress K V) (V.conjTranspose * x * V) U := by
   sorry
 
-/-- For a function with a Zariski-dense quasi-realization, both consistency equations and letter
-operators that are positive multiples of elements of `coneGroup J`, a finite CP realization exists
-exactly for special algebras. A stationary CP realization attains the least dimension. -/
+/-- For a normalized and stationary function with a Zariski-dense quasi-realization whose letter
+operators are positive multiples of elements of `coneGroup J`, a finite CP realization exists
+exactly when J is not isomorphic to the Albert algebra. A normalized stationary CP realization
+attains the least dimension. -/
 theorem stationary_memory_classification {A : Type*} [Fintype A] {N : ℕ}
     (J : JordanSpace N) (M : Model A N) (p : List A → ℝ) (hp : models M p J)
     (hstat : ∀ w, (∑ a, p (a :: w)) = p w ∧ (∑ a, p (w ++ [a])) = p w)
@@ -271,17 +278,18 @@ theorem stationary_memory_classification {A : Type*} [Fintype A] {N : ℕ}
     (∀ m ≥ 2, spinType J m → IsLeast {k | realizes p k} (2^(m/2))) := by
   sorry
 
-/-- Zariski-dense quasi-realizations on the Albert algebra exclude finite CP realizations. The tracial
-nine-letter process has size-twelve complex positive semidefinite factors at every Hankel block. For
-each bound on the bond dimension, purifications eventually fail to reproduce the marginals, and the
-total variation distance to all normalized functions with such purifications tends uniformly to one. -/
+/-- Zariski-dense quasi-realizations on the Albert algebra exclude finite CP realizations. The
+nine-letter process from the maximally mixed state has size-twelve complex positive semidefinite
+factors at every Hankel block. For each bound on the bond dimension, purifications
+eventually fail to reproduce the marginals, and the total variation distance to all normalized
+functions with such purifications tends uniformly to one. -/
 theorem albert_record_separation {A : Type*} [Fintype A] {N} (J : JordanSpace N) (M : Model A N)
     (p : List A → ℝ) (hp : models M p J) :
     (isAlbert J → ∀ d, ¬ realizes p d) ∧ recordModel ∧ recordProbabilities ∧
       (∀ s t, cutFactors s t) ∧ throughTime := by
   sorry
 
-/-- The least size of a complex psd lift of the compact Albert cone is twelve. -/
+/-- The least size of a complex psd lift of the Albert cone is twelve. -/
 theorem complex_lift_least_twelve : IsLeast {k | complexLift k} 12 := by
   sorry
 
@@ -297,7 +305,7 @@ theorem field_lift_ranges : (∃ m, IsLeast {k | realLift k} m ∧ 14 ≤ m ∧ 
   sorry
 
 /-- A real subspace of 𝕆² has dimension at most ten if a complex structure on it preserves
-its intersections with the line at infinity and every slope line. -/
+its intersections with the line at infinity and every octonionic line `{(x, x m)}`. -/
 theorem spread_finrank_le_ten (W : Submodule ℝ (Oct × Oct)) (I : W →ₗ[ℝ] W)
     (hI : ∀ w, I (I w) = -w)
     (hinf : ∀ w : W, (w : Oct × Oct) ∈ lineAtInfinity → (I w : Oct × Oct) ∈ lineAtInfinity)

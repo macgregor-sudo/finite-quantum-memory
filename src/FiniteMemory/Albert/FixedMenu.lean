@@ -4,7 +4,7 @@ public import FiniteMemory.Albert.Menus
 public import FiniteMemory.Albert.DenseMinimal
 public import FiniteMemory.Amplitudes.AlbertExclusion
 
-/-! The fixed word semigroup of any strict mixed set of settings.
+/-! The fixed word semigroup of any set of settings that includes unsharp ones.
 Extra letters, including ideal outcomes, may be retained. -/
 
 @[expose] public section
@@ -121,7 +121,7 @@ private theorem wordMap_setting_cycle {A : Type*} {p : WordLaw A}
   rw [hh, wordMap_constant_rescale, hword, smul_smul]
 
 /-- Exact forward and inverse word witnesses for the normalized exponential
-of any strict letter of the set of settings, even in the presence of extra outcomes. -/
+of any letter of an unsharp setting, even in the presence of extra outcomes. -/
 theorem submenu_exponential_word_witnesses {A : Type*} {p : WordLaw A}
     {m : ℕ} (F : Fin m → UnsharpSetting) (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)
     (M : LinearModel p Albert) (pick : MenuLetter F → A)
@@ -192,7 +192,8 @@ private theorem wordMap_repeatCycle {A S : Type*} [Monoid S] (T : A → S) (w : 
   | zero => simp [repeatCycle]
   | succ n ih => rw [repeatCycle_succ,wordMap_append,ih,pow_succ]
 
-/-- A six-letter scalar padding word from any strict setting. -/
+/-- A six-letter word from any unsharp setting that acts as a positive scalar. Inserting copies of
+it is called padding. -/
 theorem submenu_scalar_padding_six {A : Type*} {p : WordLaw A}
     {m : ℕ} (F : Fin m → UnsharpSetting) (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)
     (M : LinearModel p Albert) (pick : MenuLetter F → A)
@@ -213,7 +214,7 @@ theorem submenu_scalar_padding_six {A : Type*} {p : WordLaw A}
   · change wordMap M.letter (repeatCycle w n) = c^n • 1
     rw [wordMap_repeatCycle, show wordMap M.letter w = c • 1 from hcw, smul_pow, one_pow]
 
-/-- Both sixth powers of the normalized strict exponential have witnessed
+/-- Both sixth powers of the normalized exponential of a letter of an unsharp setting have witnessed
 positive rescalings of words of lengths divisible by six. -/
 theorem submenu_exponential_pow_six_words {A : Type*} {p : WordLaw A}
     {m : ℕ} (F : Fin m → UnsharpSetting) (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)
@@ -238,7 +239,8 @@ theorem submenu_exponential_pow_six_words {A : Type*} {p : WordLaw A}
     rw [wordMap_repeatCycle, show U.inv = k • wordMap N.letter w from hUi, smul_pow]
 
 /-- Zariski density for the closed word monoid of a set of settings with a
-Jordan-generating strict subset of settings. The additional letters are unrestricted. -/
+subset of unsharp settings whose tested atoms generate the Jordan algebra. The additional letters
+are unrestricted. -/
 theorem submenu_denseWordUnits {A ι : Type*} [Fintype ι] [DecidableEq ι]
     {p : WordLaw A} {m : ℕ} (b : Basis ι ℝ Glennie.Albert) (F : Fin m → UnsharpSetting)
     (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)
@@ -257,8 +259,8 @@ theorem submenu_denseWordUnits {A ι : Type*} [Fintype ι] [DecidableEq ι]
     (fun _ => 1) (fun _ => one_ne_zero) (by simpa only [pow_one] using hR)
   exact Native.coneGroup_le_relativeZariskiSubgroup_of_lie b hLie
 
-/-- No CP realization of finite dimension exists as soon as a positively weighted
-strict subset of settings tests a Jordan-generating family. -/
+/-- No CP realization of finite dimension exists as soon as there is a
+positively weighted subset of unsharp settings whose tested atoms generate the Jordan algebra. -/
 theorem submenu_no_finite_CPRealization {A : Type*} {p : WordLaw A} {m d : ℕ}
     (F : Fin m → UnsharpSetting) (γ : Fin m → ℝ) (hγ : ∀ j, 0 < γ j)
     (hgen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
@@ -302,8 +304,9 @@ theorem recordedMenu_no_finite_CPRealization {m d : ℕ} (F : Fin m → UnsharpS
   exact submenu_no_finite_CPRealization F π hπ hgen
     (recordedMenuModel F π hπ ρ hρ) id (fun _ => rfl) C
 
-/-- The two functions on words of the three literal rational frames are excluded at every
-strict sharpness, every positive setting weight, and every initial state. -/
+/-- The two functions on words of the three rational frames have no CP realization of
+finite dimension, at every sharpness strictly between 0 and 1, for all positive setting coefficients
+and from every start state. -/
 theorem rationalFrames_unsharp_no_finite_CPRealization {d : ℕ}
     (η : Fin 3 → ℝ) (hη₀ : ∀ j, 0 < η j) (hη₁ : ∀ j, η j < 1)
     (π : Fin 3 → ℝ) (hπ : ∀ j, 0 < π j) (ρ : Albert) (hρ : IsDensity ρ) :

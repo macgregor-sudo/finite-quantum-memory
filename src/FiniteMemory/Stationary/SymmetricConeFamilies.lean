@@ -21,13 +21,14 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 variable {A ι : Type*} [Fintype A] [Fintype ι] [DecidableEq ι]
   {p : WordLaw A} (L : LinearModel p E) (b : Basis ι ℝ E)
 
-/-- The least realization dimension is attained by a normalized stationary realization. -/
+/-- The least dimension of a CP realization is attained by a normalized stationary one. -/
 def OptimalCPRealization (p : WordLaw A) (d : ℕ) : Prop :=
   IsLeast {k : ℕ | Nonempty (CPRealization p k)} d ∧
     ∃ Q : CPRealization p d, Q.Normalized ∧ Q.Stationary
 
 include S in
-/-- Every non-Albert cone in the classification admits a normalized stationary optimizer. -/
+/-- Every non-Albert cone in the classification admits a normalized stationary CP realization
+of least dimension. -/
 theorem exists_optimal_iff_not_albert (hC : IsIrreducibleCone (interior C))
     (hd : 2 ≤ finrank ℝ E) (dense : L.DenseWordUnitsIn b (connectedDetOneConeGroup (interior C)))
     (minimal : L.Minimal)
@@ -63,7 +64,8 @@ private theorem matrixCoordinates_of_jordanEquiv {P : EuclideanJordanData E}
     rfl
 
 include S in
-/-- The sharp Hermitian matrix family sizes transport along a linear isomorphism of open cones. -/
+/-- The least sizes for the Hermitian matrix families transport along a linear isomorphism of open
+cones. -/
 theorem matrix_family_optimizers (hC : IsIrreducibleCone (interior C)) (hd : 2 ≤ finrank ℝ E)
     (f : E ≃ₗ[ℝ] E') (hf : ∀ x, f x ∈ J'.interiorCone ↔ x ∈ interior C)
     (dense : L.DenseWordUnitsIn b (connectedDetOneConeGroup (interior C))) (minimal : L.Minimal)
@@ -132,7 +134,8 @@ theorem canonical_matrix_family_optimizers (hC : IsIrreducibleCone (interior C))
       ⟨M.matrixCoordinates⟩
 
 include S in
-/-- A geometric Lorentz cone has the sharp spin size with a stationary normalized optimizer. -/
+/-- On a Lorentz cone the least dimension is that of the spin factor, attained by a normalized
+stationary CP realization. -/
 theorem lorentz_family_optimizer {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [FiniteDimensional ℝ W] (hC : IsIrreducibleCone (interior C)) (hW : 2 ≤ finrank ℝ W)
     (f : E ≃ₗ[ℝ] ℝ × W) (hf : ∀ x, ‖(f x).2‖ < (f x).1 ↔ x ∈ interior C)

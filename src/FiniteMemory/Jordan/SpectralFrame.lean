@@ -4,8 +4,8 @@ public import FiniteMemory.Jordan.FrameRoots
 public import FiniteMemory.Jordan.RepresentationCandidate
 public import FiniteMemory.Jordan.SlotWeights
 
-/-! The half-weight bound (`SpectralUpperBound`) forces a discrete spectrum on each
-normalized slot diagonal of a reduced structure Lie action. -/
+/-! The half-weight bound (`SpectralUpperBound`) forces a discrete spectrum on each operator
+`H_a` with `a = e_i - e_j`, for an action of the reduced structure Lie algebra. -/
 
 @[expose] public section
 noncomputable section
@@ -69,8 +69,8 @@ theorem diagonalElement_differenceCoefficients (i j : Fin n) :
   simp only [diagonal, difference, differenceCoefficients, sub_smul, Finset.sum_sub_distrib,
     ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-/-- The upper bound on each real traceless diagonal uses the whole closed
-split Cartan, so it applies in either order to every pair of frame atoms. -/
+/-- The half-weight bound is imposed on `H_a` for every real traceless `a`, that is, on the whole
+closed split Cartan, so it applies in either order to every pair of frame atoms. -/
 def SpectralUpperBound (s : J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V) : Prop :=
   ∀ (a : Fin n → ℝ) (ha : ∑ i, a i = 0) (m : ℝ), (∀ i, a i ≤ m) →
     ∀ μ, (s (F.diagonalElement a ha)).HasEigenvalue μ → μ.re ≤ m

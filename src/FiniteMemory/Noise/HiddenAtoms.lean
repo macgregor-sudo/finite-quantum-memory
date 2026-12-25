@@ -80,7 +80,8 @@ theorem exists_common_orthogonal_atom (x q : Albert) (hx : IsAtom x) (hq : IsAto
     rw [eq_pair z hxz, ← ha_smul, tracePairing_smul_right, tracePairing_comm z a,
       tracePairing, haz, albertTrace_zero, mul_zero]
 
-/-- A set of atoms lying in a block line cannot generate the Albert algebra. -/
+/-- Atoms with no component in the Peirce `1/2`-space of one fixed atom `q` cannot generate the
+Albert algebra. -/
 theorem not_generates_of_line {ι : Type*} (p : ι → Albert) (q : Albert) (hq : IsAtom q)
     (h : ∀ j, p j ∈ (lineSubalgebra q hq).carrier) : ¬ GeneratesAlbert p := by
   intro hgen

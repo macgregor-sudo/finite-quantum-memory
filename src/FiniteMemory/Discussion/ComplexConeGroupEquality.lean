@@ -90,7 +90,8 @@ theorem complexCongruenceSL_range_eq_coneGroup (hJ : J.IsSimple) (hn : 2 ≤ n) 
   le_antisymm (C.complexCongruenceSL_range_le_coneGroup hJ hn)
     (C.coneGroup_le_complexCongruenceSL_range hJ (by omega))
 
-/-- The complex Hermitian row has the projective special linear group as its group `G`. -/
+/-- For complex Hermitian matrices the group `G` of the cone is the projective special linear
+group. -/
 def complexConeGroupEquivPSL (hJ : J.IsSimple) (hn : 2 ≤ n) :
     Matrix.ProjectiveSpecialLinearGroup (Fin n) ℂ ≃* J.coneGroup := by
   have hk := C.complexCongruenceSL_ker (show 0 < n by omega)

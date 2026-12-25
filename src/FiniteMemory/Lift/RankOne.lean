@@ -97,7 +97,8 @@ theorem rankOneYAdjoint_mul_X (a t : ℝ) (u v w z : Octonion) (j : Fin 4) :
 private theorem octNormSq_scalar_eq_sq (r : ℝ) : octNormSq (octonionScalar r) = r ^ 2 := by
   rw [octonionScalar_eq_smul, ← octOne_eq_scalar, octNormSq_smul, octNormSq_one, mul_one]
 
-/-- The octonionic dyad pairing is the squared norm of the resulting row parameter. -/
+/-- The trace form of a rank-one element `xx*` with the first coordinate of `x` real and one with
+the last coordinate real (real pivots) is the squared norm of the resulting row parameter. -/
 theorem dyad_pairing_eq_norm (a t : ℝ) (u v w z : Octonion) :
     tracePairing (octDyad ![octonionScalar a, u, v]) (octDyad ![w, z, octonionScalar t]) =
       octNormSq (a • w + octonionMul (octonionConj u) z + t • octonionConj v) := by
@@ -123,7 +124,7 @@ theorem dyad_pairing_eq_norm (a t : ℝ) (u v w z : Octonion) :
     octDot_comm (octonionConj v) w, octDot_comm (octonionMul u (octonionConj v)) z]
   ring
 
-/-- The PSD Gram matrices pair to the trace form on the two real-pivot dyads. -/
+/-- The psd Gram matrices pair to the trace form on the two rank-one elements with real pivot. -/
 theorem rankOne_pairing (a t : ℝ) (u v w z : Octonion) :
     ((rankOneQ a u v * rankOneR w z t).trace).re =
       tracePairing (octDyad ![octonionScalar a, u, v]) (octDyad ![w, z, octonionScalar t]) := by

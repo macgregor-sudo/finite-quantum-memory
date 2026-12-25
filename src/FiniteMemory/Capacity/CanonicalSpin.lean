@@ -94,7 +94,7 @@ def canonicalSpinData : EuclideanJordanData (WithLp 2 (ℝ × W)) where
       real_inner_smul_left, real_inner_smul_right]
     ring
 
-/-- The canonical spin coordinates have the literal product used by the sharp size theorem. -/
+/-- The canonical spin coordinates have the product used by the theorem on least sizes. -/
 def canonicalSpinCoordinates : SpinFactorCoordinates (canonicalSpinData W).product W where
   coordinates := spinPairCoordinates W
   unit := (spinProductOnPair W).transportProduct_unit (spinPairCoordinates W)

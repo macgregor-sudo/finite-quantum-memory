@@ -123,7 +123,8 @@ private theorem exponentWord_repeat (w : List NineLetter) (n : ℕ) :
       ih, pow_succ']
     rfl
 
-/-- Every sixth generator power is a unit of the same projected semigroup. The inverse uses six repetitions of its cyclic complement. -/
+/-- Every sixth generator power is a unit of the image of the intertwining semigroup. The inverse
+uses six repetitions of its cyclic complement. -/
 theorem nineLetterExponentUnit_pow_six_mem_units {r : ℕ} {D : QuotientDatum r Glennie.Albert}
     (P : IntertwiningSemigroup D)
     (h : ∀ (w : List NineLetter) (ell : ℕ), w.length = 6*ell → ∀ t : ℝ, 0 < t →

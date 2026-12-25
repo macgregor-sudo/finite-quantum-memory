@@ -10,7 +10,7 @@ open TauCeti Module
 attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 
-/-- The canonical ordinary irreducible module with the required restriction
+/-- The canonical irreducible module of the complexified Lie algebra with the required restriction
 is the terminal spin module in odd space-time dimension. -/
 theorem oddSpaceTime_halfWeight_row (n : ℕ) (μ : Dual ℂ (typeBDiagonalCartan ℂ (Fin (n+1)))) :
     let b := typeBLieBasis (K := ℂ) n
@@ -30,9 +30,10 @@ theorem oddSpaceTime_halfWeight_row (n : ℕ) (μ : Dual ℂ (typeBDiagonalCarta
   · rintro ⟨rfl,_⟩
     exact terminalSpin_on_firstBoost n
 
-/-- In even space-time dimension the two ordinary irreducible modules are
-the two half-spin modules. Low root ranks use the concrete fork coordinates
-in `low_fork_dominant_half` and `low_fork_extremal_labels`. -/
+/-- In even space-time dimension the two irreducible modules of the complexified Lie
+algebra with the required restriction are the two half-spin modules. Low root ranks use the
+coordinates at the two end nodes of the type D
+diagram in `low_fork_dominant_half` and `low_fork_extremal_labels`. -/
 theorem evenSpaceTime_halfWeight_row (n : ℕ) (hn : 4 ≤ n) (μ : Dual ℂ (typeDDiagonalCartan ℂ (Fin n))) :
     letI := TypeDStd.isKilling_typeD (K := ℂ) n hn
     let b := TypeDStd.lieBasis (K := ℂ) n hn

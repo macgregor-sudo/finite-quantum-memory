@@ -6,7 +6,8 @@ public import FiniteMemory.Stationary.SpanningAtomDensity
 public import FiniteMemory.Stationary.JordanMenus
 public import FiniteMemory.Albert.DenseMinimal
 
-/-! Sequential unsharp binary measurements with a tracial starting state. -/
+/-! Sequential unsharp binary measurements started from the maximally mixed state, the identity
+element divided by the rank. -/
 
 @[expose] public section
 noncomputable section
@@ -32,7 +33,8 @@ private theorem binaryTestWord_maps_cone (hweight : ∀ s, 0 < weight s)
     exact J.product.nonnegative_smul_mem_squareCone _ (J.quadratic_mem_cone _ hx)
       _ (hweight a.1).le
 
-/-- Word probabilities of the recorded settings and outcomes, starting at the normalized unit. -/
+/-- Word probabilities of the recorded settings and outcomes, starting at the normalized identity
+element. -/
 def binaryTestLaw (hJ : J.IsSimple) (hweight : ∀ s, 0 < weight s) : WordLaw (Fin m × Bool) where
   weight w := J.trace (wordMap (J.binaryTestLetter c q weight) w ((J.rank : ℝ)⁻¹ • J.unit))
   nonneg w := by

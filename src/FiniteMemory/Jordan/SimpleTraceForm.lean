@@ -5,7 +5,7 @@ public import FiniteMemory.Jordan.RegularTrace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-! For a simple Euclidean Jordan algebra, every associative Euclidean form
-is a positive scalar multiple of its canonical trace form. -/
+is a positive scalar multiple of its trace form. -/
 
 @[expose] public section
 noncomputable section

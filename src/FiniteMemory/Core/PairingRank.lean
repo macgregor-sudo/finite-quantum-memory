@@ -32,7 +32,7 @@ theorem HasPSDFactorization.precompose {I K I' K' : Type*} {table : I → K → 
   obtain ⟨Q, R, hQ, hR, he⟩ := h
   exact ⟨Q ∘ rows, R ∘ cols, fun i => hQ _, fun k => hR _, fun i k => he _ _⟩
 
-/-- A uniform complex PSD factorization bounds the ordinary real rank by d². -/
+/-- A uniform complex psd factorization bounds the ordinary real rank by d². -/
 theorem HasPSDFactorization.rank_le {I K : Type*} [Fintype I] [Fintype K]
     {T : Matrix I K ℝ} {d : ℕ} (h : HasPSDFactorization T d) : T.rank ≤ d ^ 2 := by
   classical

@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Jordan.Basic
 
 /-! The action of frame multiplications and of quadratic representations on
-the individual Peirce spaces. The two-slot coefficient uses the canonical trace. -/
+the individual Peirce spaces. The coefficient in the product of two elements of one off-diagonal
+Peirce space uses the trace form. -/
 
 @[expose] public section
 noncomputable section

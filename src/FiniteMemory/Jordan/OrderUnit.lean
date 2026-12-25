@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Jordan.ConeNormalization
 
-/-! The Jordan product is determined by the square cone and the order unit.
+/-! The Jordan product is determined by the cone of squares and the order unit.
 The midpoint-extreme points of the unit interval are exactly the idempotents. -/
 
 @[expose] public section

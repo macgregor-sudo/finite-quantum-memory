@@ -4,12 +4,14 @@ public import FiniteMemory.Twelve.Rows.OctonionGamma
 public import Mathlib
 
 /-!
-Fact (♠) of step 6 of the proof of Theorem 6.9: at a real unit point `𝐧 = (t, m)`
+Fact (♠) of step 6 of the proof of Theorem 6.9: at `𝐧 = (t, m) ∈ S⁸`
 (`t² + |m|² = 1`), with `q = (qU t m, qB t m)` the atom whose `𝐧_q` is `(t, m)`, the vectors
 
   `c_{i s} = (k ↦ (β_q D(e_k))_{i s}) ∈ ℂ¹⁶`  (`e_k` the coordinate basis of `ℝ¹⁶ = 𝕆²`)
 
-are the columns of the row forms `ξ_{β_q, i}`, and
+are the columns of the row forms `ξ_y`, `y` the `i`-th row of `β_q`, where `ξ_y` has `s`-th column
+`k ↦ ∑_a y_a D(e_k)_{a s}`. (The paper has `β_q^{1/2}` in place of `β_q`; the span is the same.)
+Moreover:
 
 * `spade_mem`: each `c_{i s}` is killed by `(1, 𝐧) · −` (here `realVec t m`);
 * `spade_dim`: they span a complex space of dimension at least `4`;

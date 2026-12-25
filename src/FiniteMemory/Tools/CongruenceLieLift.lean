@@ -31,11 +31,12 @@ local instance : CompleteSpace (V →L[ℝ] V) := FiniteDimensional.completeSpac
 local notation "Op" => (V →L[ℝ] V)
 noncomputable local instance : NormedSpace ℝ (A × Op) := NormedAlgebra.toNormedSpace _
 
-/-- The model subgroup's Lie algebra in the ambient unit Lie algebra. -/
+/-- The Lie algebra of the group `G` of operators on `V`, in the Lie algebra of all invertible
+operators. -/
 noncomputable abbrev operatorSubgroupLie (G : Subgroup (V →L[ℝ] V)ˣ) :=
   lieSubalgebraOfSubgroup (I := 𝓘(ℝ, V →L[ℝ] V)) G
 
-/-- A model Lie-algebra element viewed as a continuous linear endomorphism. -/
+/-- An element of the Lie algebra of `G` viewed as a continuous linear endomorphism. -/
 noncomputable def operatorSubgroupLieIncl (G : Subgroup (V →L[ℝ] V)ˣ) :
     operatorSubgroupLie G →ₗ⁅ℝ⁆ (V →L[ℝ] V) :=
   (unitsLieAlgebraLieEquiv (R := V →L[ℝ] V)).toLieHom.comp (operatorSubgroupLie G).incl
@@ -48,8 +49,9 @@ theorem finiteDimensional_operatorSubgroupLie (G : Subgroup (V →L[ℝ] V)ˣ) :
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
-/-- When the closed congruence graph projects onto a semisimple real model group,
-the infinitesimal model action lifts to congruence generators with the exact quotient intertwiner. -/
+/-- When the closed congruence graph projects onto a semisimple real group `G`,
+the infinitesimal action of `G` on `V` lifts to congruence generators with the exact quotient
+intertwiner. -/
 theorem exists_congruenceLieLift (R : Submodule ℝ A) (Q : A →ₗ[ℝ] V)
     (G : Subgroup (V →L[ℝ] V)ˣ) (hG : IsClosed (G : Set (V →L[ℝ] V)ˣ))
     [LieAlgebra.HasTrivialRadical ℝ (operatorSubgroupLie G)]

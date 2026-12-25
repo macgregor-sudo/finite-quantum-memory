@@ -33,7 +33,8 @@ theorem nineLetterLaw_append_pairing (u v : List NineLetter) :
 
 /-- Every Hankel block of the nine-letter process, including an empty prefix or suffix, has a
 positive
-semidefinite factorization of size twelve. -/
+semidefinite factorization of size twelve. The prefix is the past word, the suffix the future
+word. -/
 theorem nineLetter_cut_psd_twelve (n m : ℕ) :
     HasPSDFactorization (cutHankel nineLetterLaw n m) 12 := by
   have h := Lift.albert_pairing_psd_twelve.precompose
@@ -158,7 +159,7 @@ theorem nineLetter_observable_full : nineLetterModel.observable = ⊤ := by
   rw [← hx]
   exact hle (Submodule.mem_top (x := x))
 
-/-- Both spans of the rational nine-letter realization are full. -/
+/-- Both spans of the rational nine-letter quasi-realization are full. -/
 theorem nineLetter_minimal : nineLetterModel.Minimal :=
   ⟨nineLetter_reachable_full, nineLetter_observable_full⟩
 

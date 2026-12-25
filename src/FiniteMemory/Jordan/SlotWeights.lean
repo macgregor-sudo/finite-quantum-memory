@@ -136,7 +136,7 @@ theorem slotDiagonal_cube_eq_self [FiniteDimensional ℂ V] (H e f : End ℂ V)
   rw [pow_succ, hsq, hH, add_mul, mul_sub, mul_sub, hpos, hneg, horth₁, horth₂]
   abel
 
-/-- The cubic has just the three real roots occurring in a bounded slot. -/
+/-- The eigenvalues of an operator `H` with `H³ = H` are among the three real roots of the cubic. -/
 theorem slotDiagonal_eigenvalue_cases {H : End ℂ V} (hH : H ^ 3 = H) {μ : ℂ}
     (hμ : H.HasEigenvalue μ) : μ = -1 ∨ μ = 0 ∨ μ = 1 := by
   obtain ⟨x, hx, hx0⟩ := (H.eigenspace μ).ne_bot_iff.mp hμ
@@ -160,7 +160,7 @@ theorem slotDiagonal_eigenvalue_cases {H : End ℂ V} (hH : H ^ 3 = H) {μ : ℂ
     · exact Or.inr (Or.inl h0)
     · exact Or.inr (Or.inr (sub_eq_zero.mp h1))
 
-/-- The three eigenspaces of the slot diagonal already span the module. -/
+/-- The three eigenspaces of the diagonal operator `H` already span the module. -/
 theorem slotDiagonal_eigenspaces_span {H : End ℂ V} (hH : H ^ 3 = H) :
     H.eigenspace (-1) ⊔ H.eigenspace 0 ⊔ H.eigenspace 1 = ⊤ := by
   let p : End ℂ V := (1 / 2 : ℂ) • (H ^ 2 + H)
@@ -198,7 +198,7 @@ theorem slotDiagonal_eigenspaces_span {H : End ℂ V} (hH : H ^ 3 = H) :
   exact hxx ▸ hx
 
 /-- A shift by two has its whole image in the range of the corresponding
-slot diagonal. This avoids splitting off the zero-weight submodule. -/
+diagonal operator `H`. This avoids splitting off the zero-weight submodule. -/
 theorem slotShift_range_le {H T : End ℂ V} (hH : H ^ 3 = H) {a : ℂ}
     (ha : a = 2 ∨ a = -2) (hT : H * T = T * H + a • T) :
     T.range ≤ H.range := by

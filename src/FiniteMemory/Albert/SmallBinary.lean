@@ -18,7 +18,7 @@ def binaryMenu {m : ℕ} (p : Fin m → Albert) (hp : ∀ i, IsAtom (p i))
     (r : Fin m → ℝ) (hr : ∀ i, 1 < r i) : Fin m → UnsharpSetting :=
   fun i => .binary (p i) (hp i) (r i) (hr i)
 
-/-- Three unsharp binary tests always have a normalized qutrit realization. -/
+/-- Three unsharp binary tests always have a normalized CP realization of dimension three. -/
 theorem three_unsharp_binary_qutrit (p : Fin 3 → Albert) (hp : ∀ i, IsAtom (p i))
     (r : Fin 3 → ℝ) (hr : ∀ i, 1 < r i)
     (π : Fin 3 → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) :
@@ -73,8 +73,8 @@ theorem four_unsharp_binary_six_of_zero_invariant (p : Fin 4 → Albert) (hp : �
   rw [Matrix.trace_sum, Complex.re_sum]
   exact hTnorm j X
 
-/-- The four-point invariant decides finite realization for each of the two
-fixed functions on words of four strict binary tests. -/
+/-- The four-point invariant decides finite CP realization for each of the two
+fixed functions on words of four unsharp binary tests. -/
 theorem four_unsharp_binary_realizable_iff (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (r : Fin 4 → ℝ) (hr : ∀ i, 1 < r i)
     (π : Fin 4 → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1)

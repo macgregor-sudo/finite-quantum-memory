@@ -41,7 +41,8 @@ structure HermitianJordanConstituent (hJ : J.IsSimple) (S : IntertwiningSemigrou
               (transportAction basis (restrictAction (C.blockRepresentation r k) W invariant))
            Function.Injective φ ∧ φ J.unit = 1 ∧ J.PreservesJordanProduct φ
 
-/-- A prescribed coherent lift is retained on the observable Jordan block. -/
+/-- A given lift of the Lie algebra action to the blocks is the one used in the irreducible
+constituent obtained. -/
 theorem exists_hermitianJordanConstituent_of_lift {n : ℕ} (F : J.Frame n) (hn : 2 ≤ n) (hJ : J.IsSimple)
     (S : IntertwiningSemigroup D) (hF : U ∈ S.fiber)
     (r : J.reducedStructureLie →ₗ⁅ℝ⁆ C.algebra) (ht : ∀ Z k, Matrix.trace (r Z k) = 0)

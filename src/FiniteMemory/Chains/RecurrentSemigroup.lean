@@ -14,7 +14,7 @@ namespace FiniteMemory.Chains
 
 open AlbertSequential AlbertSequential.NativeAnalysis FiniteMemory.Albert
 
-/-- Transport a Hermitian quotient to the real trace Hilbert carrier. -/
+/-- Transport a Hermitian quotient to the Albert algebra with its trace inner product. -/
 def quotientOnAlbertHilbert {r : ℕ} (D : QuotientDatum r Albert) :
     QuotientDatum r Glennie.Albert where
   dim_pos := D.dim_pos
@@ -31,7 +31,8 @@ def quotientOnAlbertHilbert {r : ℕ} (D : QuotientDatum r Albert) :
   μ₀_pos := D.μ₀_pos
   lower_bound := D.lower_bound
 
-/-- The future action for a chronological target word uses its reversed word map. -/
+/-- The future action for a word, first letter first, uses the word operator of the reversed
+word. -/
 def hilbertFutureMapOf {A : Type*} (T : A → Module.End ℝ Albert)
     (w : List A) : Glennie.Albert →L[ℝ] Glennie.Albert :=
   continuousEnd (Jordan.Native.coordinateEquiv.toLinearMap.comp
@@ -40,7 +41,7 @@ def hilbertFutureMapOf {A : Type*} (T : A → Module.End ℝ Albert)
 def hilbertFutureMap (w : List NineLetter) : Glennie.Albert →L[ℝ] Glennie.Albert :=
   hilbertFutureMapOf nineLetterMap w
 
-/-- All ambient CP intertwiners form a closed joint semigroup. -/
+/-- All ambient CP intertwiners form a closed intertwining semigroup. -/
 def allIntertwiners {r : ℕ} (D : QuotientDatum r Glennie.Albert) : IntertwiningSemigroup D where
   members := {
     carrier := {p | IsCP p.1 ∧ D.Intertwines p.1 p.2}
@@ -87,7 +88,7 @@ private theorem generator_intertwines {A : Type*} {r : ℕ} (D : QuotientDatum r
   exact h
 
 /-- The positive definite normalizing matrix converts each rescaled padded limit into an exact
-CP intertwiner for the reverse word on the target. -/
+CP intertwiner for the reverse word on the target. Padding inserts words that act as scalars. -/
 theorem gauged_padded_intertwines_of_future {A : Type*} {r : ℕ}
     (L : A → Module.End ℝ Albert) (F₀ : List A → Albert)
     (pad : ℕ → List A) (scalar : ℝ) (hscalar : 0 < scalar)
@@ -165,8 +166,9 @@ theorem gauged_padded_intertwines {r : ℕ} (E : List NineLetter → Square r)
   gauged_padded_intertwines_of_future nineLetterMap (fun v => (nineLetterFuture v).val)
     scalarPadding scalarWordWeight scalarWordWeight_positive padFuture E hS D hR hq f hf w k hlim
 
-/-- A bounded site-dependent realization at every horizon yields one closed
-joint semigroup containing the positive rescalings of the action of every word whose length is a
+/-- A one-sided normalized LPS of bond dimension `d` that reproduces the function at every length
+yields one closed intertwining semigroup containing the positive rescalings of the action of every
+word whose length is a
 positive multiple of six. -/
 theorem exists_albert_recurrentSemigroup_of_stream {A : Type*} [Fintype A] {d : ℕ}
     (L : A → Module.End ℝ Albert) {p : WordLaw A} (hp : p.Stationary)

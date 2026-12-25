@@ -42,7 +42,7 @@ private theorem exists_positive_coefficient (x : Albert) (hx : x ≠ 0)
   rw [hr]
   simp only [hzero, zero_smul, Finset.sum_const_zero]
 
-/-- Excluding rank-one rays of a nonzero positive vector forces two positive spectral values. -/
+/-- A nonzero positive element that is not a multiple of an atom has two positive eigenvalues. -/
 theorem exists_two_positive_spectral_values (x : Albert) (hx : IsPositive x) (hxne : x ≠ 0)
     (hNoRay : ∀ q, IsAtom q → ∀ c : ℝ, x ≠ c • q) :
     ∃ (F : NativeJordanFrame) (a : Fin 3 → ℝ) (i j : Fin 3),
@@ -111,7 +111,7 @@ theorem native_interior_of_atom_pairing (x : Albert)
 
 variable {m : ℕ}
 
-/-- Two averaged letters carry every state into the open square cone. -/
+/-- Two averaged letters carry every state into the interior of the cone of squares. -/
 theorem averagedBinaryLetter_twoStep_interior
     (p : Fin m → Albert) (hp : ∀ j, IsAtom (p j)) (hgen : GeneratesAlbert p)
     (r π : Fin m → ℝ) (hr : ∀ j, 1 < r j) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1)

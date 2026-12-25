@@ -5,7 +5,7 @@ public import FiniteMemory.Twelve.Defs
 /-!
 Octonion facts about the atom chart `atomChart` at `E₁₁` and the atoms `orthAtom u b`
 orthogonal to it (steps 2 and 3 of the proof of Theorem 6.9):
-`orthAtom u b` is an atom when `(u, b) ≠ 0`, and the overlap
+`orthAtom u b` is an atom when `(u, b) ≠ 0`, and the trace product
 `⟨orthAtom u b, atomChart z⟩ = |T_q z|² / ((|u|² + b²)(1 + |x|² + |y|²))`.
 -/
 
@@ -72,7 +72,7 @@ theorem tq_smul (u : Octonion) (b t : ℝ) (z : ChartSpace) :
   rw [octonionConj_smul, octonionMul_smul_left, octonionConj_smul, smul_comm b t, ← smul_add]
   rfl
 
-/-- The overlap of the chart atom with an orthogonal atom (paper, pairing formula). -/
+/-- The trace product of the chart atom with an orthogonal atom (paper, equation (6.4)). -/
 theorem pairing_orthAtom_atomChart (u : Octonion) (b : ℝ) (z : ChartSpace) :
     tracePairing (orthAtom u b) (atomChart z) =
       octNormSq (Tq u b (toOctPair z)) /

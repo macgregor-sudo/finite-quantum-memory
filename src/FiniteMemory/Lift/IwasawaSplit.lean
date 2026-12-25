@@ -184,7 +184,8 @@ theorem nativeIwasawaDirectProduct_injective : Function.Injective nativeIwasawaD
   rw [positiveDilation_zero,mul_one] at he
   exact Prod.ext (Subtype.ext he) hr₁
 
-/-- `AN × ℝ₊` in logarithmic scalar coordinates acts by the concrete twelve-level matrices. -/
+/-- `AN × ℝ₊`, with the scalar in logarithmic coordinate, is isomorphic to the group of operators it
+defines on the Albert algebra. -/
 def nativeIwasawaProductEquiv : (nativeFrameAN × Multiplicative ℝ) ≃* nativeIwasawaGroup := by
   let f : nativeFrameAN × Multiplicative ℝ →* nativeIwasawaGroup :=
     nativeIwasawaDirectProduct.codRestrict nativeIwasawaGroup fun g =>
@@ -204,7 +205,7 @@ def nativeIwasawaLift : (nativeFrameAN × Multiplicative ℝ) ≃* blockIwasawaG
 theorem nativeFrameAN_le_cubicStabilizerComponent : nativeFrameAN ≤ Native.cubicStabilizerComponent :=
   Native.coneGroup_eq_cubicStabilizerComponent ▸ nativeFrameAN_le_coneGroup
 
-/-- Congruence intertwines the determinant-one and scalar factors on the literal size-twelve slice. -/
+/-- Congruence intertwines the determinant-one and scalar factors on the size-twelve slice. -/
 theorem nativeIwasawaLiftTwelve_intertwines (p : nativeFrameAN × Multiplicative ℝ) (X : twelveSlice) :
     let G := nativeReindex (nativeIwasawaLift p).val.val
     ∃ Y : twelveSlice, Y.val = G * X.val * Gᴴ ∧
@@ -217,7 +218,7 @@ theorem nativeIwasawaLiftTwelve_intertwines (p : nativeFrameAN × Multiplicative
   rw [he] at h
   exact h
 
-/-- The same congruences preserve the kernel of the twelve-level projection. -/
+/-- The same congruences preserve the kernel of the projection of the size-twelve slice. -/
 theorem nativeIwasawaLiftTwelve_preserves_kernel
     (p : nativeFrameAN × Multiplicative ℝ) (X : twelveSlice) (hX : twelveProjection X = 0) :
     let G := nativeReindex (nativeIwasawaLift p).val.val

@@ -80,8 +80,9 @@ namespace AlbertLetterSystem
 
 variable {A : Type*} [Fintype A] (M : AlbertLetterSystem A)
 
-/-- A strict unread contraction away from the unit yields the tracial process as a
-limit of the same normalized streams at later and later positions. -/
+/-- If the unread update, which discards setting and outcome, strictly shrinks every nonzero
+traceless vector, then its iterates from any start state converge to `e/3`. These are the
+unconditional states of the process at later and later positions. -/
 theorem unread_tendsto_tracial_of_strict
     (hStrict : ∀ (x : E), Native.data.trace x = 0 → x ≠ 0 → ‖M.hilbertUnread x‖ < ‖x‖)
     (ρ : AlbertDensity) :
@@ -118,8 +119,8 @@ private theorem streamShift_iterate {d : ℕ} (ρ : AlbertDensity)
     simp only [wordMap_cons, mul_apply_eq_comp, Function.iterate_succ_apply', AlbertLetterSystem.unread,
       LinearMap.sum_apply, map_sum]
 
-/-- Exact LPS in CP form of bounded bond dimension from an arbitrary start give an exact tracial stream
-of the same bound under strict unread contraction. -/
+/-- Exact LPS in CP form of bounded bond dimension from an arbitrary start give a one-sided
+normalized LPS of the same bound for the process from `e/3`, under strict unread contraction. -/
 theorem tracialStream_of_fits_of_strict {d : ℕ} (hd : 0 < d)
     (hStrict : ∀ (x : E), Native.data.trace x = 0 → x ≠ 0 → ‖M.hilbertUnread x‖ < ‖x‖)
     (ρ : AlbertDensity)
@@ -175,7 +176,7 @@ private theorem nineLetterLetterSystem_strict (x : E) (ht : Native.data.trace x 
   rw [unreadNineLetter_transport y]
   exact unreadNineLetterHilbert_norm_lt ht hx
 
-/-- The literal unread iterate converges from every state to the tracial state. -/
+/-- The unread iterate converges from every state to the maximally mixed state `e/3`. -/
 theorem unread_tendsto_tracial (ρ : AlbertDensity) :
     Tendsto (fun n => Native.coordinateEquiv (unreadNineLetter^[n] ρ.val)) atTop
       (𝓝 (Native.coordinateEquiv tracialStart)) :=
@@ -200,8 +201,9 @@ theorem continuous_nineLetterMap (a : NineLetter) : Continuous (nineLetterMap a)
   dsimp only [y]
   rw [nineLetterMap_apply, quadraticMap_smul_left, Real.sq_sqrt (by norm_num)]
 
-/-- Bounded comparisons of the literal nine-letter process yield a normalized
-tracial stream of the same bound, from any starting state. -/
+/-- If for every length an LPS of bond dimension at most `d` reproduces the marginal of the
+nine-letter process from some fixed start state, then a one-sided normalized LPS of bond dimension
+`d` reproduces the process from `e/3`. -/
 theorem nineLetter_tracial_stream_of_fits {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity)
     (hfit : ∀ L, 1 ≤ L → ChainFits
       (WordLaw.distributionAt (nineLetterLawFrom ρ) (nineLetterLawFrom_normalized ρ) L).mass d) :

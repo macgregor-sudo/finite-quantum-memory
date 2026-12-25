@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Albert.RationalFrames
 
-/-! Generation from the three off-diagonal slots and the diagonal frame. -/
+/-! Generation from the three upper off-diagonal entries and the diagonal frame. -/
 
 @[expose] public section
 noncomputable section
@@ -39,8 +39,8 @@ theorem all_mem_of_full_slots (B : NativeJordanSubalgebra)
   exact B.carrier.add_mem (B.carrier.add_mem (B.carrier.smul_mem _ (hd 0))
     (B.carrier.smul_mem _ (hd 1))) (B.carrier.smul_mem _ (hd 2))
 
-/-- The octonions present in all three upper slots form a conjugation-closed
-octonion subalgebra. Presence in any single slot is equivalent to membership. -/
+/-- The octonions present in all three upper off-diagonal entries form a conjugation-closed
+octonion subalgebra. Presence in any single entry is equivalent to membership. -/
 theorem common_slot_subalgebra (B : NativeJordanSubalgebra)
     (hd : ∀ i, diagAtom i ∈ B.carrier)
     (h01 : slotElem01 octOne ∈ B.carrier)
@@ -55,7 +55,8 @@ theorem common_slot_subalgebra (B : NativeJordanSubalgebra)
       mem_slotSubalgebra_iff_slotElem02 B (hd 0) (hd 1) (hd 2) h01 h02 h12 a,
       mem_slotSubalgebra_iff_slotElem12 B (hd 0) (hd 1) (hd 2) h01 h02 h12 a⟩⟩
 
-/-- If common slot entries generate the octonions, the corresponding
+/-- If octonions common to the three upper off-diagonal entries generate the octonions, the
+corresponding
 unital Jordan subalgebra is the entire Albert algebra. -/
 theorem albert_generated_by_octonion_slots (B : NativeJordanSubalgebra) (A : OctSubalgebra)
     (hd : ∀ i, diagAtom i ∈ B.carrier) (S : Set Octonion)

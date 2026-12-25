@@ -17,7 +17,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace FiniteMemory.Jordan
 
 /-- A Euclidean Jordan product on an existing finite-dimensional real space.
-The supplied inner product certifies Euclideanity. The canonical trace form is
+The supplied inner product certifies Euclideanity. The trace form is
 defined from the product below. -/
 structure EuclideanJordanData (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] where

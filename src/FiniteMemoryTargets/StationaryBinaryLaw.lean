@@ -14,9 +14,9 @@ namespace FiniteMemoryTargets
 
 open FiniteMemory FiniteMemory.Jordan FiniteMemory.Tools Module
 
-/-- Proposition 5.4. A spanning set of atom settings at common strength \(q>1\) gives a
-normalized stationary process with a Zariski-dense quasi-realization from the tracial start. The
-dimensions of its finite CP realizations agree
+/-- Proposition 5.4. One two-outcome measurement for each atom of a spanning set, all of strength
+\(q>1\), gives a normalized stationary process with a Zariski-dense quasi-realization, started from
+the maximally mixed state. The dimensions of its finite CP realizations agree
 with the sizes that can contain a faithful unital complex Jordan representation. -/
 theorem stationary_binary_test_law {N m : ℕ} (J : JordanSpace N)
     (c : Fin m → PublicHilbert N) (hc : ∀ s, (publicData J).IsAtom (c s))

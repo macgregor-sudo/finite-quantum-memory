@@ -52,8 +52,8 @@ private theorem exists_congruenceGraph_of_blockwise
     ⟨hz.symm ▸ hg, hc, congruencePair_inv hc⟩, hz⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Blockwise congruence lifts of model operators yield a semisimple Lie action by
-trace-zero matrices, preserving the real reachable subspace and inducing the given model action. -/
+/-- Blockwise congruence lifts of a group `G` of operators on `V` yield a semisimple Lie action by
+traceless matrices, preserving the real reachable subspace and inducing the given action on `V`. -/
 theorem exists_traceZero_blockCongruenceLieLift (R : Submodule ℝ A) (q : R →ₗ[ℝ] V)
     (G : Subgroup (V →L[ℝ] V)ˣ) (hG : IsClosed (G : Set (V →L[ℝ] V)ˣ))
     [LieAlgebra.HasTrivialRadical ℝ (operatorSubgroupLie G)]

@@ -48,8 +48,9 @@ section UniformGap
 variable {A S : Type*} [Fintype A] [TopologicalSpace S] [CompactSpace S] [Nonempty S]
 
 omit [Nonempty S] in
-/-- A continuous compact family with no start fitting every horizon has a common
-finite exclusion horizon, provided both families of marginals are consistent under prefix
+/-- A continuous compact family with no start fitting every length has a common
+finite length at which every start is excluded, provided both families of marginals are consistent
+under prefix
 marginalization. -/
 theorem exists_uniformExclusionHorizon
     (P : ∀ n, S → Distribution (Word A n)) (Q : ∀ n, Set (Distribution (Word A n)))
@@ -91,8 +92,8 @@ theorem exists_uniformExclusionHorizon
   exact he (Set.mem_iInter.mp hs n)
 
 set_option maxHeartbeats 600000 in
-/-- A common exclusion horizon for a compact class of distributions gives a positive
-minimum TV gap, attained by a starting state and a member of the class. -/
+/-- A common length at which a compact class of distributions excludes every start gives a positive
+minimum TV gap, attained by a start state and a member of the class. -/
 theorem exists_attainedGap {k : ℕ}
     (P : S → Distribution (Word A k)) (Q : Set (Distribution (Word A k)))
     (hP : Continuous fun s => (P s).mass)

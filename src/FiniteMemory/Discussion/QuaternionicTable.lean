@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Discussion.QuaternionicConeEquality
 public import FiniteMemory.Stationary.Criterion
 
-/-! The defining restricted weight and sharp quaternionic row. -/
+/-! The defining restricted weight and the least size for quaternionic Hermitian matrices. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ open AlbertSequential Module FiniteMemory.Jordan
 
 namespace FiniteMemory.HermitianMatrixCoordinates
 
-/-- The two complex coordinate slots of each quaternionic defining coordinate. -/
+/-- The two complex coordinates of each quaternionic defining coordinate. -/
 def quaternionicBlockIndex (n : ℕ) : (Fin n × Fin 2) ≃ Fin (2*n) :=
   Fintype.equivOfCardEq (by simp [Nat.mul_comm])
 
@@ -61,7 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 include C
 
-/-- The quaternionic row's real dimension, rank and sharp Hermitian embedding size. -/
+/-- For quaternionic Hermitian matrices: the real dimension, the rank and the least size of a
+faithful Jordan representation. -/
 theorem quaternionic_table_values (hJ : J.IsSimple) (hn : 2 ≤ n) :
     finrank ℝ E = n * (2*n-1) ∧ J.capacity = n ∧
       IsLeast {d : ℕ | Nonempty (FaithfulHermitianJordanEmbedding J.product d)} (2*n) :=
@@ -69,7 +70,8 @@ theorem quaternionic_table_values (hJ : J.IsSimple) (hn : 2 ≤ n) :
 
 variable {A I : Type*} [Fintype A] [Fintype I] [DecidableEq I] {p : WordLaw A} (L : LinearModel p E)
 
-/-- The quaternionic row attains the sharp size by a normalized stationary CP realization. -/
+/-- For quaternionic Hermitian matrices a normalized stationary CP realization attains the least
+size. -/
 theorem quaternionic_least_finiteRealization (hJ : J.IsSimple) (hn : 2 ≤ n)
     (b : Basis I ℝ E) (hdense : L.DenseWordUnitsIn b J.coneGroup) (hm : L.Minimal)
     (hLetters : ∀ a, ∃ (c : ℝ) (g : (End ℝ E)ˣ),

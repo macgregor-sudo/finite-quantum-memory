@@ -8,7 +8,7 @@ Steps 6 to 8 of the proof of Theorem 6.9: for Hessian data of rank `j ≥ 2`,
 `j + m ≥ 12`, and `j + m ≥ 14` for real data (Proposition 7.1).
 
 `Spinor.spinorFacts` supplies the half-spin model with facts (i)–(iv) and `Codim.codimTwo`
-supplies (I4) of step 7.
+supplies the inequality of step 7, called (I4) in `Rows.Inequalities`.
 -/
 
 @[expose] public section

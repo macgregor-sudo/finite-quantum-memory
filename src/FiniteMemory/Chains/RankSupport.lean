@@ -11,7 +11,7 @@ open Filter Topology
 
 namespace FiniteMemory.Chains
 
-/-- An isometric frame for the support of a PSD matrix, with a positive lower
+/-- An isometric frame for the support of a psd matrix, with a positive lower
 bound on its compression. -/
 structure FaithfulSupport {d : ℕ} (X : Square d) where
   rank_positive : 0 < X.rank

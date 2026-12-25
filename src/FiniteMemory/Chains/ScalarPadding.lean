@@ -32,7 +32,8 @@ theorem nineLetter_reverse_scalar (u : List NineLetter) (c : ℝ)
     rw [tracePairing_smul_left, tracePairing_smul_right, sub_self]
   exact sub_eq_zero.mp ((tracePairing_self_eq_zero Z).mp (hz Z))
 
-/-- A padding segment of exactly `6n` sites, each six-letter word having scalar action. -/
+/-- Padding: a segment of exactly `6n` sites, made of `n` copies of a six-letter word that acts as a
+scalar. -/
 def scalarPadding (n : ℕ) : List NineLetter := (List.replicate n scalarWordSix).flatten
 
 theorem scalarPadding_length (n : ℕ) : (scalarPadding n).length = 6*n := by

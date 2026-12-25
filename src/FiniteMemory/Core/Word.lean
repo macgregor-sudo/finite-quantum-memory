@@ -61,18 +61,18 @@ namespace WordLaw
 
 @[simp] theorem apply_nil (p : WordLaw A) : p [] = 1 := p.empty
 
-/-- Right consistency of the weight of every prefix. -/
+/-- Normalization: right consistency of the weight of every prefix. -/
 def Normalized [Fintype A] (p : WordLaw A) : Prop :=
   ∀ w, ∑ a, p (w ++ [a]) = p w
 
-/-- Left consistency of the weight of every suffix. -/
+/-- Stationarity: left consistency of the weight of every suffix. -/
 def Stationary [Fintype A] (p : WordLaw A) : Prop :=
   ∀ w, ∑ a, p (a :: w) = p w
 
 end WordLaw
 
-/-- A real quasi-realization evaluates the function by applying the chronological word map
-to the start vector and then applying the readout. -/
+/-- A real quasi-realization evaluates the function by applying the word operator, first letter
+first, to the start vector and then applying the readout. -/
 structure LinearModel (p : WordLaw A) (V : Type*) [AddCommGroup V] [Module ℝ V] where
   letter : A → Module.End ℝ V
   start : V
@@ -83,7 +83,7 @@ namespace LinearModel
 
 variable {p : WordLaw A} {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- Chronological word maps in the realization. -/
+/-- Word operators of the quasi-realization, first letter first. -/
 abbrev wordMap (L : LinearModel p V) (w : List A) : Module.End ℝ V :=
   FiniteMemory.wordMap L.letter w
 
@@ -106,7 +106,7 @@ def reachable (L : LinearModel p V) : Submodule ℝ V :=
 def observable (L : LinearModel p V) : Submodule ℝ (Module.Dual ℝ V) :=
   Submodule.span ℝ (Set.range fun w => L.readout.comp (L.wordMap w))
 
-/-- A minimal model has full reachable span and full observable span. -/
+/-- A minimal quasi-realization has full reachable span and full observable span. -/
 def Minimal (L : LinearModel p V) : Prop := L.reachable = ⊤ ∧ L.observable = ⊤
 
 theorem eq_of_reachable (L : LinearModel p V) (hr : L.reachable = ⊤)
@@ -188,8 +188,8 @@ theorem scalar_word_weight (L : LinearModel p V) {w : List A} {c : ℝ}
     (h : L.wordMap w = c • 1) : p w = c := by
   simpa using L.insertion_of_scalar_word h [] []
 
-/-- In a minimal quasi-realization, insertion of a word multiplies every word weight by its
-empty-context weight exactly when the word map is the corresponding scalar map. -/
+/-- In a minimal quasi-realization, insertion of a word multiplies the value of every word by the
+value of the inserted word exactly when the word operator is the corresponding scalar map. -/
 theorem scalar_word_iff (L : LinearModel p V) (hm : L.Minimal) (w : List A) :
     L.wordMap w = p w • 1 ↔ ∀ v v' : List A, p (v ++ w ++ v') = p w * p (v ++ v') := by
   constructor
@@ -204,7 +204,8 @@ theorem scalar_word_iff (L : LinearModel p V) (hm : L.Minimal) (w : List A) :
     simp only [L.wordMap_apply_append] at hv
     simpa only [LinearMap.smul_apply, one_apply_eq_self, map_smul, smul_eq_mul] using hv
 
-/-- A scalar word in any realization acts by the same scalar in every minimal realization. -/
+/-- A scalar word in any quasi-realization acts by the same scalar in every minimal
+quasi-realization. -/
 theorem scalar_word_of_model (L : LinearModel p V) (hm : L.Minimal)
     {W : Type*} [AddCommGroup W] [Module ℝ W] (L' : LinearModel p W)
     {w : List A} {c : ℝ} (h : L'.wordMap w = c • 1) : L.wordMap w = c • 1 := by
@@ -213,7 +214,7 @@ theorem scalar_word_of_model (L : LinearModel p V) (hm : L.Minimal)
   apply (L.scalar_word_iff hm w).mpr
   simpa only [hc] using L'.insertion_of_scalar_word h
 
-/-- The positive rescalings of all word maps form a submonoid. -/
+/-- The positive rescalings of all word operators form a submonoid. -/
 def rescaledWords (L : LinearModel p V) : Submonoid (Module.End ℝ V) where
   carrier := {T | ∃ (c : ℝ) (w : List A), 0 < c ∧ T = c • L.wordMap w}
   one_mem' := ⟨1, [], zero_lt_one, by simp⟩

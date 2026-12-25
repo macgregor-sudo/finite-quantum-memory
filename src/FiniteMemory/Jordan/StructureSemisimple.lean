@@ -6,7 +6,7 @@ public import FiniteMemory.Jordan.SpectralHermitian
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 
 /-! The reduced structure Lie algebra has trivial radical. Its center is
-zero by the Peirce slots, and an abelian ideal must be central by trace
+zero by the off-diagonal Peirce spaces, and an abelian ideal must be central by trace
 adjoint reciprocity. -/
 
 @[expose] public section

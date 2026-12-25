@@ -59,8 +59,9 @@ theorem albert_exclusion {A : Type*} [Fintype A] {N} (J : JordanSpace N) (M : Mo
 
 open FiniteMemory FiniteMemory.Albert FiniteMemory.Chains in
 /-- The nine-letter process has no finite CP realization. For each positive bound on the bond
-dimension, no purification of that bond dimension reproduces the sufficiently long marginals, and the
-total variation bound for normalized functions with such purifications tends to one. -/
+dimension, no purification of at most that bond dimension reproduces the sufficiently long
+marginals, and the total variation bound for normalized functions with such purifications tends to
+one. -/
 theorem record_through_time : (∀ d, ¬ realizes record d) ∧
     ∀ d, 0 < d → (∃ N, ∀ L ≥ N, ¬ fits d (fun w : Word Letter L => record (List.ofFn w))) ∧
     ∃ k : ℕ, 0 < k ∧ ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
@@ -94,14 +95,14 @@ are nonnegative and rational, and it is normalized and stationary. At every Hank
 positive semidefinite rank is at most twelve. At every fixed positive bound on the bond dimension,
 purifications fail to reproduce the sufficiently long marginals. The total variation bound for
 normalized functions with such purifications tends to one, allowing different maps at each site and
-horizon. -/
+length. -/
 theorem albert_record_separation {A : Type*} [Fintype A] {N} (J : JordanSpace N) (M : Model A N)
     (p : List A → ℝ) (hp : models M p J) :
     (isAlbert J → ∀ d, ¬ realizes p d) ∧ recordModel ∧ recordProbabilities ∧
       (∀ s t, cutFactors s t) ∧ throughTime :=
   ⟨albert_exclusion J M p hp,albert_record_model,record_probabilities,record_cut,record_through_time⟩
 
-/-- The least size of a complex psd lift of the compact Albert cone is twelve
+/-- The least size of a complex psd lift of the Albert cone is twelve
 (Theorem 6.9(1); `FiniteMemory.Twelve.complexLift_isLeast_twelve`). -/
 theorem complex_lift_least_twelve : IsLeast {k | complexLift k} 12 := by
   simpa only [complexLift_iff] using FiniteMemory.Twelve.complexLift_isLeast_twelve
@@ -121,7 +122,7 @@ theorem field_lift_ranges : (∃ m, IsLeast {k | realLift k} m ∧ 14 ≤ m ∧ 
   exact ⟨⟨m, hm, h⟩, ⟨n, hn, h'⟩⟩
 
 /-- A real subspace of 𝕆² has dimension at most ten if a complex structure on it preserves
-its intersections with the line at infinity and every slope line (Lemma 6.7). -/
+its intersections with the line at infinity and every octonionic line `{(x, x m)}` (Lemma 6.7). -/
 theorem spread_finrank_le_ten (W : Submodule ℝ (Oct × Oct)) (I : W →ₗ[ℝ] W)
     (hI : ∀ w, I (I w) = -w)
     (hinf : ∀ w : W, (w : Oct × Oct) ∈ lineAtInfinity → (I w : Oct × Oct) ∈ lineAtInfinity)

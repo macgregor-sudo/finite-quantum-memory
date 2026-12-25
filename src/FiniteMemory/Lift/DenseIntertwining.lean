@@ -5,7 +5,7 @@ public import FiniteMemory.Albert.Menus
 public import FiniteMemory.Albert.DenseMinimal
 public import FiniteMemory.Amplitudes.AlbertExclusion
 
-/-! Exclusion of completely positive intertwiners on the literal size-twelve slice. -/
+/-! Exclusion of completely positive intertwiners on the size-twelve slice. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ namespace FiniteMemory.Lift
 open AlbertSequential FiniteMemory.Albert FiniteMemory.Tools FiniteMemory.Jordan Module
 open scoped Matrix.Norms.L2Operator
 
-/-- The operator closure of the positive multiples of chronological word maps,
-specified directly from the letters. -/
+/-- The operator closure of the positive multiples of the word operators, which apply the letters
+in the order of the word, specified directly from the letters. -/
 def closedLetterMaps {A : Type*} (T : A → End ℝ Glennie.Albert) :
     Set (Glennie.Albert →L[ℝ] Glennie.Albert) :=
   closure {M | ∃ (c : ℝ) (w : List A), 0 < c ∧

@@ -15,7 +15,7 @@ namespace FiniteMemory.Discussion
 
 variable {A : Type*} {d : ℕ}
 
-/-- A single initial state and one CP map per letter, represented by Choi matrices. -/
+/-- A single start state and one CP map per letter, represented by Choi matrices. -/
 abbrev FixedCPData (A : Type*) (d : ℕ) := RawFiniteCPModel d Unit Unit (fun _ => A)
 
 def fixedChoiStream (R : FixedCPData A d) : StreamChoiData A d := (R.1, fun _ => R.2 ())

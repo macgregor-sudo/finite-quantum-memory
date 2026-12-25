@@ -4,7 +4,7 @@ public import FiniteMemoryTargets.Definitions
 public import FiniteMemory.Chains.Example
 public import FiniteMemory.Core.PairingRank
 
-/-! Translate the coordinates in the Challenge statement to the nine-letter process. -/
+/-! Translate the coordinates in the statement interface to the nine-letter process. -/
 @[expose] public section
 noncomputable section
 namespace FiniteMemoryTargets
@@ -78,7 +78,7 @@ theorem record_probabilities : record [] = 1 ∧ ∀ w,
       FiniteMemory.Albert.nineLetterLaw_normalized w, FiniteMemory.Albert.nineLetterLaw_stationary w⟩⟩
 
 open scoped ComplexOrder in
-/-- Restrict the proved whole-cone pairing to past states and future effects. -/
+/-- Size-twelve psd factors of every Hankel block, from the lift of the whole cone. -/
 theorem record_cut (s t : ℕ) :
     ∃ Q : (Fin s → Letter) → Matrix (Fin 12) (Fin 12) ℂ,
     ∃ R : (Fin t → Letter) → Matrix (Fin 12) (Fin 12) ℂ,

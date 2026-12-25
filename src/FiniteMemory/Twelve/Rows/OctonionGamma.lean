@@ -7,10 +7,10 @@ Octonion facts behind (♠) of step 6 of the proof of Theorem 6.9, in the coordi
 `pairCoord`.
 
 * `gamma_symm`: `γ(t, m)` is symmetric for the coordinate dot product on `ℝ¹⁶`.
-* `Tq_add_gamma`: for `|(t, m)| = 1` and `q = qOf t m` (so that `𝐧_q = (t, m)`),
+* `Tq_add_gamma`: for `|(t, m)| = 1` and `q = (qU t m, qB t m)` (so that `𝐧_q = (t, m)`),
   `T_q (z + γ z) = 0`, i.e. the `+1` eigenspace of `γ` lies in `ker T_q`.
-* `orth_ker_gamma`: a vector orthogonal to `ker T_q` is killed by `1 + γ`.
-* `Tq_surjective`: `T_q` is onto `𝕆`.
+* `orth_gamma`: a vector orthogonal to `ker T_q` is killed by `1 + γ`.
+* `Tq_surj`: `T_q` is onto `𝕆`.
 -/
 
 @[expose] public section
@@ -88,7 +88,7 @@ macro "oct_simp" : tactic => `(tactic| simp only [Tq, realGamma, Prod.fst_add, P
   Quaternion.imI_neg, Quaternion.imJ_neg, Quaternion.imK_neg, Quaternion.re_zero,
   Quaternion.imI_zero, Quaternion.imJ_zero, Quaternion.imK_zero, smul_eq_mul])
 
-/-- The atom `q = (u, b)` with `𝐧_q = (t, m)`. -/
+/-- The parameters `q = (u, b)` of the atom with `𝐧_q = (t, m)`. -/
 def qU (t : ℝ) (m : Octonion) : Octonion := if t = -1 then octonionScalar 1 else -m
 def qB (t : ℝ) (m : Octonion) : ℝ := if t = -1 then 0 else 1 + t
 

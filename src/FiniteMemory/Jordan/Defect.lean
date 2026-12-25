@@ -4,7 +4,7 @@ public import FiniteMemory.Jordan.FrameLie
 
 /-! A covariant bilinear Jordan defect vanishes once it vanishes on the
 diagonal of a primitive frame. The individual mixed terms are separated
-using the derivation that sends one atom into the chosen slot. -/
+using the derivation that sends one atom into the chosen off-diagonal Peirce space. -/
 
 @[expose] public section
 noncomputable section

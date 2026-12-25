@@ -173,8 +173,9 @@ theorem diagonal_difference {i j : Fin n} (hij : i ≠ j) :
   simp only [diagonal, difference, h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ,
     ite_true]
 
-/-- The two opposite Peirce root operators and the associated split diagonal
-form an `sl₂` triple when the slot vector squares to the sum of its atoms. -/
+/-- The two opposite Peirce root operators and the operator `H_a` with `a = e_i - e_j`
+form an `sl₂` triple when the vector of the off-diagonal Peirce space squares to the sum of its
+atoms. -/
 theorem slot_sl2 {i j : Fin n} (hij : i ≠ j) {z : E} (hz : z ∈ F.slot i j)
     (hz2 : L z z = F.atom i + F.atom j) :
     let H := (2 : ℝ) • L (F.difference i j)

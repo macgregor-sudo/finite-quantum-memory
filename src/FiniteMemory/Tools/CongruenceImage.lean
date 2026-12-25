@@ -76,14 +76,15 @@ theorem continuous_operatorMatrixUnit (b : Basis ι ℝ V) : Continuous (operato
   apply Units.continuous_iff.mpr
   exact ⟨h, h.comp continuous_inv⟩
 
-/-- Model operators in matrix coordinates for the group of blockwise congruence lifts. -/
+/-- The operators on `V`, the space of the quasi-realization, that have blockwise congruence lifts,
+in matrix coordinates. -/
 noncomputable def congruenceMatrixImage (R : Submodule ℝ A) (Q : A →ₗ[ℝ] V)
     (b : Basis ι ℝ V) : Subgroup (Matrix ι ι ℝ)ˣ :=
   (congruenceGraph R Q ⊤).map ((operatorMatrixUnit b).comp congruenceGraphProjection)
 
-/-- The image of the congruence graph in the model's general linear group is
-semialgebraic. The polynomial witnesses record a congruence matrix and its inverse, the model operator
-and its inverse, and the exact intertwining relations on a basis of the reachable subspace. -/
+/-- The image of the congruence graph in the general linear group of `V` is
+semialgebraic. The polynomial witnesses record a congruence matrix and its inverse, the operator on
+`V` and its inverse, and the exact intertwining relations on a basis of the reachable subspace. -/
 theorem isSemialgebraic_congruenceMatrixImage (R : Submodule ℝ A) (Q : A →ₗ[ℝ] V)
     (b : Basis ι ℝ V) : IsSemialgebraicMatrixSubgroup (congruenceMatrixImage R Q b) := by
   classical
@@ -178,8 +179,8 @@ local instance : CompleteSpace (Matrix ι ι ℝ) := FiniteDimensional.completeS
 attribute [local instance] matrixUnitsChartedSpace
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Uniform powers of Zariski-dense invertible model elements with congruence lifts force the
-diagonal congruence graph to project onto the whole connected model subgroup. -/
+/-- Uniform powers of Zariski-dense invertible operators with congruence lifts force the
+diagonal congruence graph to project onto the whole connected group `G`. -/
 theorem congruenceGraph_projects_onto_of_dense_powers (R : Submodule ℝ A) (Q : A →ₗ[ℝ] V)
     (b : Basis ι ℝ V) (G D : Subgroup Opˣ) (hG : IsClosed (G : Set Opˣ)) [PreconnectedSpace G]
     (hDG : D ≤ G)

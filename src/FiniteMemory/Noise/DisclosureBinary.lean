@@ -82,7 +82,7 @@ theorem disclose_binary_zero_untagged (p : Fin m → Albert) (hp : ∀ j, IsAtom
   rw [disclose_relabel] at h
   exact h
 
-/-- A nonnegative realization gives the outcome-word probabilities at every horizon with
+/-- A nonnegative realization gives the outcome-word probabilities at every length with
 no settings recorded. -/
 theorem zeroDisclosure_binary_classical
     (p : Fin m → Albert) (hp : ∀ j, IsAtom (p j)) (hgen : GeneratesAlbert p)

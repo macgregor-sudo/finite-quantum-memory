@@ -86,7 +86,7 @@ private def addTwo (C : CliffordMatrixSystem I K) : CliffordMatrixSystem (Fin 2 
     · have h : i ≠ j := fun he => hij (congrArg Sum.inr he)
       simp [← Matrix.mul_kronecker_mul, ← Matrix.add_kronecker, C.anticommute _ _ h]
 
-/-- Two Pauli generators double the size. Even and odd initial systems give the sharp
+/-- Two Pauli generators double the size. Even and odd initial systems give the least
 size `2^(n/2)` for `n` Clifford generators. -/
 theorem exists_sharp (n : ℕ) : Nonempty (CliffordMatrixSystem (Fin n) (Fin (2 ^ (n / 2)))) := by
   induction n using Nat.twoStepInduction with

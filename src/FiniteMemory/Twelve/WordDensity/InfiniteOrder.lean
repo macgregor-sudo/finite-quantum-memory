@@ -6,8 +6,8 @@ public import FiniteMemory.Twelve.WordDensity.Congruence
 For Lemma 6.8: the commutator of the letters `(0,1)` and `(1,1)` is `ψ(O (B ⊕ 1) Oᵀ)` with
 `B = [[7/8, 3/8], [-3/16, 17/16]]` (determinant `1`, trace `31/16`). `B` preserves the positive
 definite form `[[2,-1],[-1,4]]`, so its powers are bounded; no positive power is the identity,
-because the `(1,0)` entry of every positive power of the integer matrix `16 B` is odd. Hence some powers
-tend to the identity. The printed proof argues with algebraic integers instead.
+because the lower-left entry of every positive power of the integer matrix `16 B` is odd. Hence some
+powers tend to the identity. The printed proof argues with algebraic integers instead.
 -/
 
 @[expose] public section

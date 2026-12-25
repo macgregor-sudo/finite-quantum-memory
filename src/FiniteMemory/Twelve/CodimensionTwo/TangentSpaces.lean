@@ -195,7 +195,7 @@ theorem Bs_zero {n : SpinVec} (hn : NullNZ n) (hk : kerdim H M n = alpha H M) {�
   exact h.symm
 
 variable (H M) in
-/-- The span of all good points. -/
+/-- The span of the `ξ` of all good points `(n, ξ)`. -/
 def Hsp : Submodule ℂ (Cols H) := Submodule.span ℂ {ξ | ∃ n, Good H M n ξ}
 
 theorem good_mem {n : SpinVec} {ξ : Cols H} (h : Good H M n ξ) : ξ ∈ Hsp H M :=
@@ -206,7 +206,7 @@ theorem Hsp_le : Hsp H M ≤ Rsp H := by
   rintro ξ ⟨n, h⟩
   exact h.1.2.2.1
 
-/-- If `R_n` contains a good point, `R_n ⊆ Hsp`. -/
+/-- If `(n, ξ)` is a good point, `R_n ⊆ Hsp`. -/
 theorem Rn_le_H {n : SpinVec} {ξ : Cols H} (hg : Good H M n ξ) {r : Cols H} (hr : r ∈ Rsp H)
     (hK : Kfull H M n r = 0) : r ∈ Hsp H M := by
   have hc : IsPoly (fun c : ℂ => ξ + c • r) := (isPoly_const ξ).add (isPoly_const r).id_smul

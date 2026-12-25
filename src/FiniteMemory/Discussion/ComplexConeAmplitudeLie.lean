@@ -88,8 +88,8 @@ theorem complexConeTangent_eq_zero_of_traceZero (hn : 0 < n) (B : M) (htr : B.tr
   rw [← hz, hz']
   exact map_zero (Matrix.scalar (Fin n))
 
-/-- The reduced Lie algebra of the complex Hermitian cone is the real special linear
-algebra of its congruence matrices. -/
+/-- The reduced structure Lie algebra (the Lie algebra of the group `G`) of the complex Hermitian
+cone is the real special linear algebra of its congruence matrices. -/
 def complexReducedLieEquiv (hJ : J.IsSimple) (hn : 0 < n) :
     complexTraceless n ≃ₗ⁅ℝ⁆ J.reducedStructureLie :=
   LieEquiv.ofBijective (C.complexTracelessToReduced hJ hn) ⟨by

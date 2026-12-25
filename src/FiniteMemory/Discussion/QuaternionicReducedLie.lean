@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Discussion.QuaternionicConeEquality
 public import FiniteMemory.Tools.ComplexLieAction
 
-/-! The real quaternionic traceless Lie algebra acts as the reduced structure algebra. -/
+/-! The real quaternionic traceless Lie algebra acts as the reduced structure Lie algebra
+(the Lie algebra of the group `G` of the cone). -/
 
 @[expose] public section
 noncomputable section
@@ -138,7 +139,7 @@ theorem quaternionicConeTangent_mem_reduced (hJ : J.IsSimple) (B : quaternionicT
   rw [← heq,← C.quaternionCongruenceSL_range_eq_coneGroup hJ]
   exact ⟨V,rfl⟩
 
-/-- The reduced structure algebra is the real quaternionic special linear algebra. -/
+/-- The reduced structure Lie algebra is the real quaternionic special linear algebra. -/
 def quaternionicReducedLieEquiv (hJ : J.IsSimple) (hn : 2 ≤ n) :
     quaternionicTraceless n ≃ₗ⁅ℝ⁆ J.reducedStructureLie := by
   let f : quaternionicTraceless n →ₗ⁅ℝ⁆ J.reducedStructureLie :=

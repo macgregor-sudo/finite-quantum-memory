@@ -52,7 +52,8 @@ theorem low_coroot_ext {n : ℕ} (hn : n = 2 ∨ n = 3)
       linear_combination -(1/2:ℂ) * h1 + (1/2:ℂ) * h2
 
 /-- Low-rank half-boost highest vectors in arbitrary finite modules have the
-full ordinary highest weight of one of the two explicit half-spin vectors. -/
+full absolute highest weight of one of the two explicit half-spin vectors.
+Here "absolute" means of the complexified Lie algebra, not restricted. -/
 theorem low_half_highest_eq_extremal {n : ℕ} (hn : n = 2 ∨ n = 3)
     {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     [LieRingModule (typeD (Fin n) ℂ) V] [LieModule ℂ (typeD (Fin n) ℂ) V]

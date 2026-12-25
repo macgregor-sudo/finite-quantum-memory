@@ -15,7 +15,7 @@ variable {A V : Type*} {p : WordLaw A} {d : ℕ}
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {C : CPRealization p d} {L : LinearModel p V}
 
-/-- The compression quotient extends to every reachable state of the original realization. -/
+/-- The compression quotient extends to every reachable state of the original CP realization. -/
 theorem CompressedRealization.original_reachable_cone (T : CompressedRealization C L) :
     ∃ q : C.linearModel.reachable →ₗ[ℝ] V,
       (∀ w, ∃ hw : C.wordMap w C.start ∈ C.linearModel.reachable,
@@ -87,7 +87,8 @@ theorem CompressedRealization.original_reachable_cone (T : CompressedRealization
 namespace Jordan.EuclideanJordanData
 
 /-- The quotient of the original reachable positive cone has the Jordan sign detected by the
-minimal model's readout. The same quotient sends every original word state to its minimal word state. -/
+minimal quasi-realization's readout. The same quotient sends every original word state to its
+minimal word state. -/
 theorem original_reachable_cone_sign {A E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
     (J : EuclideanJordanData E) (hJ : J.IsSimple) {ι : Type*} [Fintype ι] [DecidableEq ι]

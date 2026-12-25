@@ -4,7 +4,8 @@ public import FiniteMemoryTargets.JordanCoordinates
 public import FiniteMemory.Amplitudes.DenseAlbertFixed
 public import Mathlib.LinearAlgebra.Dual.Basis
 
-/-! Basis coordinates for a minimal quasi-realization, including its full dual observable span. -/
+/-! Basis coordinates for a minimal quasi-realization, including the statement that the
+covectors of future words span the dual. -/
 
 @[expose] public section
 noncomputable section

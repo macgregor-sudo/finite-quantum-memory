@@ -14,7 +14,8 @@ namespace FiniteMemory.Chains
 
 variable {A V : Type*} {p : WordLaw A} [AddCommGroup V] [Module ℝ V]
 
-/-- The Hankel block with prefixes of exactly `n` letters and suffixes of exactly `m` letters. -/
+/-- The Hankel block with prefixes of exactly `n` letters and suffixes of exactly `m` letters.
+The prefix is the past word, the suffix the future word. -/
 def cutHankel (p : WordLaw A) (n m : ℕ) : Matrix (Word A n) (Word A m) ℝ :=
   fun u v => p (List.ofFn u ++ List.ofFn v)
 
@@ -156,7 +157,7 @@ theorem cutHankel_rank_le_model [Fintype A] [FiniteDimensional ℝ V]
   rw [Matrix.rank_eq_finrank_span_row]
   exact (Submodule.finrank_mono hle).trans (LinearMap.finrank_range_le T)
 
-/-- A rank-27 Hankel block needs complex PSD factors of at least size six. -/
+/-- A rank-27 Hankel block needs complex psd factors of at least size six. -/
 theorem cutHankel_psd_size_lower [Fintype A] {n m d : ℕ}
     (hRank : (cutHankel p n m).rank = 27) (h : HasPSDFactorization (cutHankel p n m) d) :
     6 ≤ d := by

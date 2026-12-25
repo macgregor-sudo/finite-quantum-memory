@@ -15,7 +15,7 @@ open scoped FiniteMemory Quaternion
 
 variable {N : ℕ} (Q : JordanSpace N)
 
-/-- The matrix coordinates of the statement interface range over the entire Hermitian carrier. -/
+/-- The matrix coordinates of the statement interface range over all Hermitian matrices. -/
 theorem public_matrix_coordinates {K : Type*} [Ring K] [StarRing K] [Algebra ℝ K] [StarModule ℝ K]
     {n : ℕ} (h : matrixType Q K n) : Nonempty (HermitianMatrixCoordinates (publicData Q).product K n) := by
   obtain ⟨f, hf, hunit, hRange, hprod⟩ := h

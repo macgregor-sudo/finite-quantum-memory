@@ -23,7 +23,7 @@ def binaryTestOutcome (c : E) (q : ℝ) (o : Bool) : E :=
   (Real.sqrt (1 + q ^ 2))⁻¹ •
     if o then J.unit + (q - 1) • c else q • J.unit - (q - 1) • c
 
-/-- The trace-centered cone action for the true branch. -/
+/-- The trace-centered cone action for the outcome `true`. -/
 def binaryTestUnit (c : E) (q : ℝ) : (End ℝ E)ˣ :=
   expEndUnit ((2 * Real.log q) • J.product.product (c - (J.rank : ℝ)⁻¹ • J.unit))
 
@@ -112,7 +112,7 @@ private theorem quadratic_atom_exponential {c : E} (hc : J.IsAtom c) (t : ℝ) :
   rw [← hdiag, ← F.exp_twice_multiplication_diagonal (fun i => t * a i),
     hd, hsplit, expEnd_add_of_commute hcomm, expEnd_smul_one, mul_smul_comm, mul_one]
 
-/-- The true branch is its positive scalar times the centered action. -/
+/-- The map of the outcome `true` is its positive scalar times the centered action. -/
 theorem quadratic_binaryTestOutcome_true (_hJ : J.IsSimple) {c : E} (hc : J.IsAtom c)
     {q : ℝ} (hq : 1 < q) :
     J.product.quadraticRepresentation (J.binaryTestOutcome c q true) =
@@ -132,7 +132,7 @@ theorem quadratic_binaryTestOutcome_true (_hJ : J.IsSimple) {c : E} (hc : J.IsAt
   congr 1
   ring
 
-/-- The false branch is its positive scalar times the inverse centered action. -/
+/-- The map of the outcome `false` is its positive scalar times the inverse centered action. -/
 theorem quadratic_binaryTestOutcome_false (_hJ : J.IsSimple) {c : E} (hc : J.IsAtom c)
     {q : ℝ} (hq : 1 < q) :
     J.product.quadraticRepresentation (J.binaryTestOutcome c q false) =

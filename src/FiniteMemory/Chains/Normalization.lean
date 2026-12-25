@@ -16,7 +16,7 @@ section
 
 variable {A : Type*} [Fintype A] {L : ℕ} {D : Bonds L}
 
-/-- Backward effects are propagated from the final PSD end by the summed adjoint letters. -/
+/-- Backward effects are propagated from the final psd end by the summed adjoint letters. -/
 noncomputable def effectAt (C : PositiveEndChain A D) (j : Fin (L+1)) :
     {X : Square (D.dim j) // X.PosSemidef} :=
   if h : j.val < L then

@@ -78,7 +78,8 @@ structure JointReadout (P Q R : J.Frame 3) (η : ℝ) (H : Fin 3 → Fin 3 → F
   second : ∀ j, ∑ i, ∑ k, H i j k = η • Q.atom j + ((1-η)/3) • J.unit
   third : ∀ k, ∑ i, ∑ j, H i j k = η • R.atom k + ((1-η)/3) • J.unit
 
-/-- Mixing the square effects with the uniform parent gives the complete interval of readouts. -/
+/-- Mixing the joint effects with the uniform joint measurement gives a joint readout for every
+sharpness in [0, 1/2]. -/
 def noisyParent (η : ℝ) (p q r : E) : E :=
   (2*η) • parentEffect J p q r + ((1-2*η)/27) • J.unit
 

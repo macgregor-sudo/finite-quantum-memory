@@ -17,7 +17,7 @@ variable {A : Type*} {d : ℕ}
 abbrev StreamChoiData (A : Type*) (d : ℕ) :=
   RawFiniteCPModel d Unit ℕ (fun _ => A)
 
-/-- The chronological map of a finite segment of an infinite sequence. -/
+/-- The map of a word on a finite segment of an infinite sequence, first letter first. -/
 noncomputable def streamBranch (R : StreamChoiData A d) :
     ℕ → List A → Square d →ₗ[ℂ] Square d
   | _, [] => LinearMap.id
@@ -111,7 +111,7 @@ theorem streamProbability_shift (R : StreamChoiData A d) (w : List A) :
     ∑ a, (Matrix.trace (streamBranch R 1 w (choiAction (R.2 0 a) (R.1 ())))).re
   simp only [map_sum, Matrix.trace_sum, Complex.re_sum]
 
-/-- The closed stationary-process realization space of normalized streams. -/
+/-- The set of one-sided normalized LPS of bond dimension `d` that reproduce `p`. It is closed. -/
 def stationaryStreamSet (p : WordLaw A) (d : ℕ) : Set (StreamChoiData A d) :=
   {R | IsNormalizedFiniteCPModel R ∧ ∀ w, streamProbability R w = p w}
 
@@ -137,7 +137,7 @@ theorem mapsTo_stationaryStreamSet (p : WordLaw A) (hp : p.Stationary) :
   simp_rw [hR.2]
   exact hp w
 
-/-- Extend a finite normalized Choi sequence beyond its observed horizon using its first site. -/
+/-- Extend a finite normalized Choi sequence beyond its length using its first site. -/
 def extendChoiChain {n : ℕ} (R : ChainChoiData A (n+1) d) : StreamChoiData A d :=
   (R.1, fun t => if ht : t < n+1 then R.2 ⟨t, ht⟩ else R.2 0)
 
@@ -181,8 +181,9 @@ theorem streamBranch_extendChoiChain {n : ℕ} {hd : 0 < d}
     rw [hT]
     exact choiAction_linearMapChoi T (show Square d from C.forward j (Nat.le_of_succ_le hj) (Fin.init w))
 
-/-- For a normalized function on words, bounded exact finite comparisons yield an exact
-normalized one-sided stream. Subsequent shifts realize the same function when it is stationary. -/
+/-- If for every length an LPS of bond dimension at most `d` reproduces the marginal of a normalized
+function on words, then a one-sided normalized LPS of bond dimension `d` reproduces the function.
+Subsequent shifts reproduce the same function when it is stationary. -/
 theorem stationaryStreamSet_nonempty (p : WordLaw A) (hp : p.Normalized) (hd : 0 < d)
     (hfit : ∀ L, 1 ≤ L → ChainFits (WordLaw.distributionAt p hp L).mass d) :
     (stationaryStreamSet p d).Nonempty := by

@@ -15,7 +15,7 @@ namespace FiniteMemory.Discussion
 
 variable {A : Type*} [Fintype A]
 
-/-- Equality at the specified horizon determines every shorter probability by normalization. -/
+/-- Equality at the specified length determines every shorter probability by normalization. -/
 theorem normalized_word_eq_of_distribution_eq
     {p q : WordLaw A} (hp : p.Normalized) (hq : q.Normalized) {L : ℕ}
     (he : WordLaw.distributionAt p hp L = WordLaw.distributionAt q hq L)
@@ -28,8 +28,9 @@ theorem normalized_word_eq_of_distribution_eq
   simpa only [WordLaw.distributionAt, List.ofFn_get] using hword
 
 set_option maxHeartbeats 500000 in
-/-- The exact witness horizon has a positive attained TV minimum against all
-normalized fixed size-d CP models. The same minimum governs amplification. -/
+/-- At length `d² + 26` the total variation distance between the process, from any start, and a
+normalized CP realization of dimension `d` has a positive minimum, which is attained. The same
+minimum gives a geometric lower bound at every length. -/
 theorem albert_fixedCP_witnessGap [Nonempty A] (M : AlbertLetterSystem A)
     (hcont : ∀ a, Continuous (M.letter a)) {d : ℕ} (hd : 0 < d)
     (hExclude : ∀ ρ, ¬ Nonempty (CPRealization (M.lawFrom ρ) d)) :
@@ -68,9 +69,10 @@ theorem albert_fixedCP_witnessGap [Nonempty A] (M : AlbertLetterSystem A)
   exact hgap σ' _ (stableNextBlock_fixedCPComparators d n k _
     ⟨T, hT, rfl⟩ hk j u hq)
 
-/-- For a generating strict set of settings with setting probabilities summing to one, the
-total variation gap between the recorded process and normalized CP realizations of dimension
-`d` is attained at length `d² + 26` and gives a geometric lower bound at every length. -/
+/-- For a set of unsharp settings whose tested atoms generate the Albert algebra, with setting
+probabilities summing to one, the total variation gap between the recorded process and normalized
+CP realizations of dimension `d` is attained at length `d² + 26` and gives a geometric lower bound
+at every length. -/
 theorem recordedMenu_fixedCP_witnessGap {m : ℕ} (hm : 0 < m) (F : Fin m → UnsharpSetting)
     (hGen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
     (π : Fin m → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1)

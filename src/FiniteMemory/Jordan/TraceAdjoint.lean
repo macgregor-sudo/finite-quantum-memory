@@ -4,7 +4,7 @@ public import FiniteMemory.Jordan.StructureLie
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Determinant
 
-/-! Adjoint of an endomorphism with respect to the canonical spectral trace
+/-! Adjoint of an endomorphism with respect to the trace
 form. This is independent of the auxiliary Hilbert form used to certify
 Euclideanity. -/
 

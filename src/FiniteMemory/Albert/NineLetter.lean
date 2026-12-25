@@ -34,7 +34,8 @@ def frameOutcomeElement (η : ℝ) (p : Albert) : Albert :=
 def halfFrameLetterMap (a : NineLetter) : Module.End ℝ Albert :=
   (1 / 6 : ℝ) • quadraticMapLinear (albertUnit + nineLetterAtom a)
 
-/-- The effect of adding the uniform recorded setting label. -/
+/-- The letter operator of the nine-letter process: the outcome map of a setting times the uniform
+setting probability. -/
 def nineLetterMap (a : NineLetter) : Module.End ℝ Albert :=
   (1 / 3 : ℝ) • halfFrameLetterMap a
 

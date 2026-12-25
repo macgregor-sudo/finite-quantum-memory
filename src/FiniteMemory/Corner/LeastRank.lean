@@ -49,7 +49,8 @@ theorem exists_leastRank_idempotent (K : Submonoid (E →L[𝕜] E))
 def sandwich (K : Set (E →L[𝕜] E)) (P : E →L[𝕜] E) : Set (E →L[𝕜] E) :=
   (fun T => P * T * P) '' K
 
-/-- A compact group of endomorphisms with identity `P`. -/
+/-- For an idempotent `P` of least rank in a compact monoid `K`, the set `PKP` is a compact group
+with identity `P`. -/
 theorem leastRank_sandwich_group (K : Submonoid (E →L[𝕜] E))
     (hK : IsCompact (K : Set (E →L[𝕜] E))) {P : E →L[𝕜] E}
     (hP : P ∈ K) (hPP : P * P = P)

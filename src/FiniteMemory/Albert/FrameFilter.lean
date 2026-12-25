@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Albert.NineLetter
 public import FiniteMemory.Albert.BinaryFilter
 
-/-! Lüders maps of frame tests in the shared diagonal and two-slot Peirce decomposition. -/
+/-! Lüders maps of frame tests in the shared Peirce decomposition into diagonal and off-diagonal
+spaces. -/
 
 @[expose] public section
 noncomputable section
@@ -91,7 +92,7 @@ theorem frameFilter_atom (F : NativeJordanFrame) (η : ℝ) (hη₀ : 0 ≤ η) 
       _ = b^2 := by ring
       _ = _ := Real.sq_sqrt (frameLow_nonneg η hη₁)
 
-/-- A slot meeting the chosen atom receives the geometric mean coefficient. -/
+/-- An off-diagonal Peirce space meeting the chosen atom receives the geometric mean coefficient. -/
 theorem frameFilter_slot (F : NativeJordanFrame) (η : ℝ) (hη₀ : 0 ≤ η) (hη₁ : η ≤ 1)
     (o i j : Fin 3) (hij : i ≠ j) (x : Albert) (hx : x ∈ nativeFrameSlot F i j) :
     frameFilter F η o x =
@@ -231,7 +232,7 @@ theorem nineLetterWord_trace_adjoint (w : List NineLetter) (x y : Albert) :
     simp only [wordMap_cons, mul_apply_eq_comp, List.reverse_cons, wordMap_append, wordMap_nil, one_apply_eq_self]
     rw [ih, nineLetterMap_self_adjoint]
 
-/-- Apply the three outcomes of one setting in chronological order 0, 1, 2. -/
+/-- Apply the three outcomes of one setting in the order 0, 1, 2. -/
 theorem nineLetter_cycle (i : Fin 3) :
     wordMap nineLetterMap [(i,0), (i,1), (i,2)] =
       (1 / 1458 : ℝ) • (1 : Module.End ℝ Albert) := by

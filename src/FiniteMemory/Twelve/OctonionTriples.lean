@@ -117,7 +117,7 @@ def sigmaTriple (s : Octonion) (hs : octNormSq s = 1) : LinTriple where
 @[simp] theorem sigmaTriple_C (s : Octonion) (hs : octNormSq s = 1) (x : Octonion) :
     (sigmaTriple s hs).C x = octonionMul s x := rfl
 
-/-! ## Complex lines in `𝕆` and cube roots -/
+/-! ## Copies of `ℂ` in `𝕆` and cube roots -/
 
 /-- `z ↦ Re z + (Im z) n`. -/
 def cplx (n : Octonion) (z : ℂ) : Octonion := z.re • octOne + z.im • n
@@ -148,7 +148,7 @@ theorem octNormSq_cplx {n : Octonion} (hn : octonionReal n = 0) (hn1 : octNormSq
     octDot_smul_right, hdot, Complex.normSq_apply]
   ring
 
-/-- Every octonion lies on a complex line through an imaginary unit. -/
+/-- Every octonion lies in a copy `ℝ + ℝn` of the complex numbers, `n` an imaginary unit. -/
 theorem exists_cplx_rep (w : Octonion) :
     ∃ n : Octonion, ∃ z : ℂ, octonionReal n = 0 ∧ octNormSq n = 1 ∧ w = cplx n z := by
   have hw := oct_eq_scalar_add_octIm w
@@ -168,7 +168,7 @@ theorem exists_cplx_rep (w : Octonion) :
     · conv_lhs => rw [hw]
       simp only [cplx, smul_smul, mul_inv_cancel₀ hr0.ne', one_smul]; rfl
 
-/-- Cube roots of unit octonions inside a complex line. -/
+/-- Cube roots of unit octonions inside a copy `ℝ + ℝn` of `ℂ`. -/
 theorem exists_cube_data (w : Octonion) (hw : octNormSq w = 1) :
     ∃ n : Octonion, ∃ ξ : ℂ, octonionReal n = 0 ∧ octNormSq n = 1 ∧ Complex.normSq ξ = 1 ∧
       cplx n (ξ ^ 3) = w := by

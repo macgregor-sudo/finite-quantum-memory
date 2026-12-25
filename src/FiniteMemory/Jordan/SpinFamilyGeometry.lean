@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Jordan.SpinLower
 public import SpinFactorTables
 
-/-! Rank and sharp size lower bound from the genuine spin-factor product,
+/-! The rank and the lower bound for the least size, from the genuine spin-factor product,
 with no additional Jordan rank premise. -/
 
 @[expose] public section
@@ -122,7 +122,7 @@ theorem embedding_dim_lower [FiniteDimensional ℝ W] {d : ℕ} (hW : 0 < finran
   have h := EuclideanJordanData.spin_embedding_dim_lower e hJ S.rank_eq_two
   simpa only [S.carrier_finrank, Nat.add_comm 1, Nat.add_sub_cancel] using h
 
-/-- The spin square cone is the closed Lorentz cone in these coordinates. -/
+/-- The cone of squares of the spin factor is the closed Lorentz cone in these coordinates. -/
 theorem mem_cone_iff_norm_le (x : E) :
     x ∈ J.cone ↔ ‖(S.coordinates x).2‖ ≤ (S.coordinates x).1 := by
   constructor
@@ -177,7 +177,7 @@ theorem mem_cone_iff_norm_le (x : E) :
           dsimp only [s, t]
           nlinarith [hp, hq], hvr]
 
-/-- The spin square-cone interior is the open Lorentz cone. -/
+/-- The interior of the cone of squares of the spin factor is the open Lorentz cone. -/
 theorem mem_interiorCone_iff_norm_lt [FiniteDimensional ℝ W] (x : E) :
     x ∈ J.interiorCone ↔ ‖(S.coordinates x).2‖ < (S.coordinates x).1 := by
   constructor

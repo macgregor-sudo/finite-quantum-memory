@@ -3,8 +3,9 @@ module
 public import FiniteMemory.Jordan.EIVWhiteRoots
 public import FiniteMemory.Jordan.AbsoluteRootSurjection
 
-/-! The two white ordinary simple roots restrict, in some order, to the two
-simple roots of the Albert split plane. -/
+/-! The two white absolute simple roots restrict, in some order, to the two
+simple roots of the Albert split plane. The split plane is the span of the `H_a`; absolute roots
+are those of the complexified Lie algebra, not the restricted ones. -/
 
 @[expose] public section
 noncomputable section

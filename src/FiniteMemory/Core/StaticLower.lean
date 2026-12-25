@@ -15,7 +15,7 @@ namespace FiniteMemory
 open AlbertSequential
 open scoped ComplexOrder
 
-/-- A real linear slice of Hermitian matrices and a real projection whose PSD image is C. -/
+/-- A real linear slice of Hermitian matrices and a real projection whose psd image is C. -/
 structure ProjectedHermitianLift {E : Type*} [AddCommGroup E] [Module ℝ E]
     (C : Set E) (d : ℕ) where
   slice : Submodule ℝ (ComplexMatrix d)
@@ -60,7 +60,8 @@ private theorem six_le_of_twentyseven_le_square {d : ℕ} (h : 27 ≤ d ^ 2) : 6
   have hh := Nat.pow_le_pow_left h5 2
   omega
 
-/-- Projected and direct complex Hermitian lifts of the Albert cone have size at least six. -/
+/-- Psd lifts of the Albert cone, and linear maps to Hermitian matrices whose value is psd exactly
+on the cone, have size at least six. -/
 theorem albert_lift_size_lower :
     (∀ {d : ℕ}, ProjectedHermitianLift {x : Albert | IsPositive x} d → 6 ≤ d) ∧
     (∀ {d : ℕ} (M : Albert →ₗ[ℝ] ComplexMatrix d), (∀ x, (M x).IsHermitian) →

@@ -5,7 +5,8 @@ public import FiniteMemory.Jordan.AbsoluteWhiteRoots
 public import FiniteMemory.Jordan.BlackRank
 public import FiniteMemory.Jordan.NativeCompactTypeD
 
-/-! The marked ordinary root system of the Albert structure algebra.
+/-! The marked absolute root system of the reduced structure Lie algebra of the Albert algebra,
+that is, the root system of its complexification, not the restricted one.
 The numbering is oriented by the order of the three atoms of the frame. -/
 
 @[expose] public section
@@ -58,8 +59,8 @@ private theorem marked_compatible_base {H : LieSubalgebra ℂ 𝔤C} [H.IsCartan
 
 set_option maxHeartbeats 600000 in
 /-- In any compatible base for a six-dimensional Cartan containing the split
-frame, the two white ordinary simple roots are the two simple restricted
-roots and the other four ordinary simple roots vanish. -/
+plane, the span of the `H_a`, the two white absolute simple roots are the two simple restricted
+roots and the other four absolute simple roots vanish. -/
 theorem eivBase_of_compatible {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra]
     (hH : finrank ℂ H = 6) (ι : SplitDiagonal 3 → H)
     (hι : ∀ a, (ι a : 𝔤C) = 1 ⊗ₜ[ℝ] standardFrame.diagonalLieMap a)
@@ -126,7 +127,7 @@ theorem eivBase_of_compatible {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebr
     by_cases h : l j = 0 <;> simp [h]
 
 set_option maxHeartbeats 1000000 in
-/-- The algebra admits the compatible ordinary EIV diagram, with the
+/-- The algebra admits the compatible absolute E IV diagram, with the
 specified split-plane inclusion and all six restrictions. -/
 theorem exists_native_eiv_base :
     ∃ (H : LieSubalgebra ℂ 𝔤C) (_c : H.IsCartanSubalgebra)

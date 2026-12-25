@@ -38,8 +38,8 @@ theorem embedding_of_finiteRealization {d : ℕ} (hJ : J.IsSimple) (hr : 2 ≤ J
 
 variable [Fintype A]
 
-/-- In any given finite dimension, the existence criterion is an embedding of size at most
-that dimension. The reverse implication can use a normalized stationary realization. -/
+/-- In any given finite dimension, the existence criterion is a Jordan representation of size at
+most that dimension. The reverse implication can use a normalized stationary CP realization. -/
 theorem finiteRealization_iff_embedding_le {d : ℕ} (hJ : J.IsSimple) (hr : 2 ≤ J.rank)
     (b : Basis ι ℝ E) (hdense : L.DenseWordUnitsIn b J.coneGroup) (hm : L.Minimal)
     (hLetters : ∀ a, ∃ (c : ℝ) (g : (End ℝ E)ˣ), 0 < c ∧ g ∈ J.coneGroup ∧ L.letter a = c • g.val)

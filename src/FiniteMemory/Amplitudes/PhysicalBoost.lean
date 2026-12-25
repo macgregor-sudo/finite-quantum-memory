@@ -33,7 +33,7 @@ variable {E W : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   (S : SpinFactorCoordinates J.product W) {κ : Type*} [Fintype κ] [DecidableEq κ]
   (b : OrthonormalBasis κ ℝ W)
 
-/-- Native spin-factor coordinates in an arbitrary real orthonormal spatial basis. -/
+/-- Spin-factor coordinates in an arbitrary real orthonormal spatial basis. -/
 def physicalCoordinates (x : E) : (Unit ⊕ κ) → ℂ :=
   Sum.elim (fun _ => ((S.coordinates x).1 : ℂ))
     (fun i => (⟪b i,(S.coordinates x).2⟫_ℝ : ℂ))

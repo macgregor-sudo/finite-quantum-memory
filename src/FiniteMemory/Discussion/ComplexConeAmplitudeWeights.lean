@@ -116,7 +116,8 @@ theorem complexCone_top_splitEigenvalue (hn : 0 < n)
     have hR := Complex.ofReal_injective (mul_right_cancel₀ hkl he')
     linarith [haord (show ⟨0, hn⟩ ≤ k from Nat.zero_le _), haord (show ⟨0, hn⟩ ≤ l from Nat.zero_le _)]
 
-/-- Both coordinate embeddings attain the least representation size in the complex row. -/
+/-- Both coordinate embeddings attain the least representation size for complex Hermitian
+matrices. -/
 theorem complexAmplitude_minimal_dimension (hJ : J.IsSimple) :
     IsLeast {d : ℕ | Nonempty (FaithfulHermitianJordanEmbedding J.product d)} n ∧
       C.conjugateEmbedding.map J.unit = 1 :=

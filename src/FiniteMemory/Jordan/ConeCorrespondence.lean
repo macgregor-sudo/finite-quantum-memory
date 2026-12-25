@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Jordan.OrderUnit
 
-/-! Homogeneity of the interior of the square cone and uniqueness of the
+/-! Homogeneity of the interior of the cone of squares and uniqueness of the
 Jordan product up to isomorphism from that cone. -/
 
 @[expose] public section
@@ -28,7 +28,7 @@ theorem interiorCone_homogeneous {x y : E} (hx : x ∈ J.interiorCone) (hy : y �
   refine ⟨B * A⁻¹, J.openConeAutomorphisms.mul_mem hB (J.openConeAutomorphisms.inv_mem hA), ?_⟩
   rw [← hAx, ← hBy, ← mul_apply_eq_comp, ← Units.val_mul, mul_assoc, inv_mul_cancel, mul_one]
 
-/-- A linear cone isomorphism between square-cone interiors can be adjusted
+/-- A linear isomorphism between the interiors of two cones of squares can be adjusted
 by a cone automorphism to a unital Jordan isomorphism. -/
 theorem exists_jordanEquiv_of_interiorConeLinearEquiv {E' : Type*}
     [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']

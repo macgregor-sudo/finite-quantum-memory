@@ -83,8 +83,8 @@ private theorem realConeTangent_eq_zero_of_traceZero (hn : 0 < n) (B : M) (htr :
   rw [← hz, hz']
   exact map_zero (Matrix.scalar (Fin n))
 
-/-- The reduced Lie algebra of real symmetric matrices is the real
-trace-zero matrix Lie algebra under differentiated congruence. -/
+/-- The reduced structure Lie algebra (the Lie algebra 𝔤 of `G`) of real symmetric matrices is the
+real Lie algebra of traceless matrices under differentiated congruence. -/
 def realReducedLieEquiv (hJ : J.IsSimple) (hn : 0 < n) :
     sl (Fin n) ℝ ≃ₗ⁅ℝ⁆ J.reducedStructureLie :=
   LieEquiv.ofBijective (C.realTracelessToReduced hJ hn) ⟨by
@@ -101,7 +101,7 @@ def realMatrixAmplitude (n : ℕ) : Matrix (Fin n) (Fin n) ℝ →ₐ[ℝ] End �
     (Algebra.ofId ℝ ℂ).mapMatrix
 
 /-- The standard complex representation transports the defining matrix action
-along the real reduced Lie equivalence. -/
+to the reduced structure Lie algebra along `realReducedLieEquiv`. -/
 def realStandardAmplitudeAction (hJ : J.IsSimple) (hn : 0 < n) :
     J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V :=
   (realMatrixAmplitude n).toLieHom.comp
@@ -153,8 +153,8 @@ theorem realStandardAmplitude_on_frameDiagonal (hJ : J.IsSimple) (hn : 0 < n)
   ext i j
   by_cases h : i = j <;> simp [B, Matrix.diagonal, h]
 
-/-- The usual elementary matrix actions make the real row's complex defining module
-irreducible. -/
+/-- The usual elementary matrix actions make the complex defining module of the
+real symmetric matrices irreducible. -/
 theorem realStandardAmplitude_irreducible (hJ : J.IsSimple) (hn : 2 ≤ n)
     (W : Submodule ℂ V) (hW : ∀ Z, Set.MapsTo (C.realStandardAmplitudeAction hJ (by omega) Z) W W) :
     W = ⊥ ∨ W = ⊤ := by

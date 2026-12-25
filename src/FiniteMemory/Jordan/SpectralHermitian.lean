@@ -5,8 +5,8 @@ public import FiniteMemory.Jordan.TraceAdjoint
 public import Mathlib.Analysis.InnerProductSpace.Positive
 
 /-! On the whole representation, the compatible Hermitian form makes the
-orthogonal complement of the nonzero diagonal ranges invariant. Componentwise
-diagonal attainment rules out this complement. -/
+orthogonal complement of the nonzero diagonal ranges invariant. On each irreducible component
+some diagonal operator has a nonzero eigenvalue; this rules out the complement. -/
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
 def reducedAdjoint (Z : J.reducedStructureLie) : J.reducedStructureLie :=
   ⟨J.traceAdjoint Z.val, J.traceAdjoint_mem_reducedStructureLie Z.property⟩
 
-/-- Compatibility with the Cartan splitting: derivations are represented by
+/-- Compatibility with the Cartan decomposition: derivations are represented by
 skew-adjoint operators and traceless multiplications by self-adjoint ones. -/
 def CompatibleHermitian (s : J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V) : Prop :=
   ∀ Z, (s Z).adjoint = s (J.reducedAdjoint Z)

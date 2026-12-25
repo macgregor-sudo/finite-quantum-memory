@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Lift.Triangular
 
-/-! Block diagonal scaling of the twelve-level lift. -/
+/-! Block diagonal scaling of the lift of size twelve. -/
 
 @[expose] public section
 noncomputable section
@@ -104,7 +104,7 @@ def blockScaleUnit (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) : 
   inv_val := by rw [blockScale_mul,inv_mul_cancel₀ ha,inv_mul_cancel₀ hb,inv_mul_cancel₀ hc,blockScale_one]
 
 /-- The real diagonal and octonionic shear factors have the exact
-upper-block triangular semidirect product rule. -/
+upper block-triangular semidirect product rule. -/
 theorem blockScale_mul_triangularShear (a b c : ℝ)
     (hb : b ≠ 0) (hc : c ≠ 0) (u z y : Octonion) :
     blockScale a b c * triangularShear u z y =

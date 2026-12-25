@@ -14,7 +14,8 @@ open scoped NNReal
 
 variable {A : Type*} {p : WordLaw A} {n : ℕ}
 
-/-- A finite classical representation with nonnegative letters, start, and readout. -/
+/-- A nonnegative realization of finite size: letters, start and readout have nonnegative
+entries. -/
 structure ClassicalRealization (p : WordLaw A) (n : ℕ) where
   matrix : A → Matrix (Fin n) (Fin n) ℝ
   initial : Fin n → ℝ

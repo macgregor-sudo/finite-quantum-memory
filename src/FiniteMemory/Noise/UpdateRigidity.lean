@@ -15,7 +15,7 @@ variable (J : EuclideanJordanData E)
 def lowAmplitude (η : ℝ) : ℝ := Real.sqrt ((1-η)/3)
 def amplitudeDifference (η : ℝ) : ℝ := Real.sqrt ((1+2*η)/3) - lowAmplitude η
 
-/-- The two spectral values of the positive square root on an atom and its complement. -/
+/-- The two eigenvalues of the positive square root on an atom and its complement. -/
 def outcomeElement (η : ℝ) (p : E) : E :=
   lowAmplitude η • J.unit + amplitudeDifference η • p
 

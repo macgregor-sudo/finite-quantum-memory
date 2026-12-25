@@ -16,7 +16,7 @@ namespace FiniteMemory.Discussion
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] (J : EuclideanJordanData E)
 
-/-- Atoms are exactly the extreme points of the normalized square cone. -/
+/-- Atoms are exactly the extreme points of the trace-one part of the cone of squares. -/
 theorem extreme_state_iff_atom (p : E) :
     p ∈ Set.extremePoints ℝ J.states ↔ J.IsAtom p := by
   have hAtom {x : E} (h : J.IsAtom x) : x ∈ J.states :=
@@ -117,8 +117,8 @@ theorem weightedQuadratic_pureStep (c : E) (hc : c ∈ J.interiorCone) (r : ℝ)
   refine ⟨by simpa only [T, he] using h.1, (extreme_state_iff_atom J _).mp ?_⟩
   simpa only [T, he, EuclideanJordanData.states] using h.2
 
-/-- Positive weighted Lüders maps preserve the atom space, and their outcome
-probabilities sum to one when the unread sum is trace preserving. -/
+/-- Positive multiples of quadratic maps by interior elements preserve the atom space, and their
+outcome probabilities sum to one when the unread sum is trace preserving. -/
 theorem weightedQuadratic_emission {A : Type*} [Fintype A] (c : A → E)
     (hc : ∀ a, c a ∈ J.interiorCone) (r : A → ℝ) (hr : ∀ a, 0 < r a)
     (htrace : ∀ x, ∑ a, J.trace ((r a • J.product.quadraticRepresentation (c a)) x) = J.trace x)
@@ -129,7 +129,7 @@ theorem weightedQuadratic_emission {A : Type*} [Fintype A] (c : A → E)
   ⟨fun a => weightedQuadratic_pureStep J (c a) (hc a) (r a) (hr a) p hp,
     (htrace p).trans (J.trace_atom hp)⟩
 
-/-- Word probability along the normalized state updates, conditional on the starting state. -/
+/-- Word probability along the normalized state updates, conditional on the start state. -/
 def trajectoryWord {V A : Type*} [AddCommGroup V] [Module ℝ V]
     (tr : V →ₗ[ℝ] ℝ) (T : A → End ℝ V) : List A → V → ℝ
   | [], _ => 1
@@ -150,7 +150,7 @@ theorem trajectoryWord_eq_wordMap {V A : Type*} [AddCommGroup V] [Module ℝ V]
     rw [ih _ h.2, map_smul, map_smul, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ h.1.ne', one_mul]
 
 /-- For positive multiples of quadratic updates by interior elements and an integrable atom
-probability measure, the emitted word weights equal the unnormalized trace function from its
+probability measure, the word probabilities equal the unnormalized trace function from its
 barycenter. -/
 theorem weightedQuadratic_trajectoryLaw {A : Type*} [MeasurableSpace E]
     (c : A → E) (hc : ∀ a, c a ∈ J.interiorCone) (r : A → ℝ) (hr : ∀ a, 0 < r a)

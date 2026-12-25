@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-! The matrix statement uses the same identity component and determinant as the group `G` of
 determinant-one cone automorphisms.
-All polynomial tests refer to these very matrices. -/
+The polynomial conditions defining Zariski density are on these matrices. -/
 
 @[expose] public section
 noncomputable section

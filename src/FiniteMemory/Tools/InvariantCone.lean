@@ -14,7 +14,8 @@ namespace FiniteMemory.Tools
 open MeasureTheory Set TopologicalSpace
 
 /-- The average of any nonzero vector in a closed convex invariant set is fixed by the
-compact group and is nonzero when a linear functional is strictly positive on its orbit. -/
+compact group and is nonzero when a linear functional is strictly positive on the
+nonzero elements of the set. -/
 theorem exists_fixed_mem_of_compact_group
     {K V : Type*} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
     [T2Space K] [CompactSpace K] [NormedAddCommGroup V] [NormedSpace ℝ V]

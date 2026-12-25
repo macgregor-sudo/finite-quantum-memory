@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "M" => Matrix (Fin n) (Fin n) ℂ
 local notation "L" => J.reducedStructureLie
 
-/-- Complexification of the reduced structure action, in the defining matrix
-coordinates. -/
+/-- Complexification of the action of the reduced structure Lie algebra (the Lie algebra 𝔤 of `G`),
+in the defining matrix coordinates. -/
 def realReducedComplexificationHom (hJ : J.IsSimple) (hn : 0 < n) :
     (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ sl (Fin n) ℂ := by
   let g : L →ₗ⁅ℝ⁆ M := (Algebra.ofId ℝ ℂ).mapMatrix.toLieHom.comp
@@ -50,7 +50,7 @@ def realReducedComplexificationHom (hJ : J.IsSimple) (hn : 0 < n) :
       z • ((C.realReducedLieEquiv hJ hn).symm Z).val.map Complex.ofReal := by
   exact complexifyLieHom_tmul _ z Z
 
-/-- The complexified reduced structure algebra is the special linear matrix algebra. -/
+/-- The complexified reduced structure Lie algebra is the special linear matrix algebra. -/
 def realReducedComplexifiedEquiv (hJ : J.IsSimple) (hn : 0 < n) :
     (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ sl (Fin n) ℂ := by
   let f := C.realReducedComplexificationHom hJ hn
@@ -94,7 +94,7 @@ theorem realReducedComplexifiedEquiv_defining (hJ : J.IsSimple) (hn : 0 < n) :
 
 variable {r : ℕ}
 
-/-- A trace-zero real diagonal in the standard complex Cartan. -/
+/-- A traceless real diagonal in the standard complex Cartan. -/
 def realFrameDiagonalCartan (a : Fin (r + 1) → ℝ) (ha : ∑ i, a i = 0) :
     specialLinearDiagonalCartan r ℂ := by
   let X : sl (Fin (r + 1)) ℂ := ⟨Matrix.diagonal (fun i => (a i : ℂ)), by
@@ -154,8 +154,8 @@ theorem firstDefiningVector_annihilated_by_positiveMatrices
   funext i
   exact hB i 0 (Nat.zero_le _)
 
-/-- The first fundamental weight gives the top eigenvalue on the ordered split
-frame chamber of the real symmetric cone. -/
+/-- The first fundamental weight gives the top eigenvalue on the ordered
+chamber of the split plane, the span of the `H_a`, for the real symmetric cone. -/
 theorem realStandardAmplitude_orderedHighest (hJ : J.IsSimple) (hr : 0 < r)
     (a : Fin (r + 1) → ℝ) (ha : ∑ i, a i = 0) (horder : Antitone a) (z : ℂ)
     (hz : (D.realStandardAmplitudeAction hJ (by omega) (D.diagonalFrame.diagonalElement a ha)).HasEigenvalue z) :

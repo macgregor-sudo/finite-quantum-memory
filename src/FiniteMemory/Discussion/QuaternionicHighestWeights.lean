@@ -22,7 +22,8 @@ local notation "T" => specialLinearDiagonalCartan (2*r+1) ℂ
 local notation "kLast" => Fin.last (2*r)
 local notation "dLast" => Fin.last (2*r+1)
 
-/-- A paired-trace-zero diagonal in the ordinary split complex Cartan. -/
+/-- The diagonal matrix with each entry of a traceless list `a` repeated twice, in the diagonal
+Cartan subalgebra of the complexified Lie algebra. -/
 def pairedSplitCartan (a : N → ℝ) (ha : ∑ i, a i = 0) : T := by
   let X : ComplexMatrix (2*r+2) := Matrix.diagonal fun j => (a (quaternionicPair (r+1) j) : ℂ)
   have ht : X.trace = 0 := by
@@ -41,7 +42,7 @@ def pairedSplitCartan (a : N → ℝ) (ha : ∑ i, a i = 0) : T := by
           ← Complex.ofReal_sum,ha,Complex.ofReal_zero,mul_zero]
   exact ⟨⟨X,ht⟩,(mem_specialLinearDiagonalCartan_iff (2*r+1) ℂ _).mpr (Matrix.isDiag_diagonal _)⟩
 
-/-- The trace-zero test with endpoints `+1` and `-1`. -/
+/-- The traceless test with endpoints `+1` and `-1`. -/
 def quaternionicExtremeTest (r : ℕ) : Fin (r+1) → ℝ :=
   Pi.single 0 1 - Pi.single (Fin.last r) 1
 

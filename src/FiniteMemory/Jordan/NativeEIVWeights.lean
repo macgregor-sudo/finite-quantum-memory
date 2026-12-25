@@ -42,8 +42,9 @@ private theorem restrictedFundamentals_apply (a : SplitDiagonal 3) :
   · linear_combination -htrace / 3
   · linear_combination -2 * htrace / 3
 
-/-- For any marked ordinary EIV base of the Albert algebra, its ordinary
-fundamental weights restrict to the tabulated coefficients of `t₁` and `t₁+t₂`. -/
+/-- For any marked absolute E IV base for the reduced structure Lie algebra of the Albert algebra,
+the absolute fundamental weights restrict to the tabulated coefficients of `t₁` and `t₁+t₂`.
+Absolute weights are those of the complexified Lie algebra, not the restricted ones. -/
 theorem native_eiv_base_fundamental_restrictions
     {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra]
     (ι : SplitDiagonal 3 → H) (b : (IsKilling.rootSystem H).Base) (label : b.support ≃ Fin 6)
@@ -84,7 +85,7 @@ theorem native_eiv_base_fundamental_restrictions
     smul_eq_mul, (restrictedFundamentals_apply a).1, (restrictedFundamentals_apply a).2] using h
 
 set_option maxHeartbeats 600000 in
-/-- On a marked base with these six restrictions, no dominant-integral ordinary
+/-- On a marked base with these six restrictions, no dominant-integral absolute
 functional restricts to the half-weight `t₁`. -/
 theorem no_native_eiv_dominant_half_restriction
     {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra]
@@ -128,7 +129,7 @@ theorem no_native_eiv_dominant_half_restriction
   exact_mod_cast h
 
 set_option maxHeartbeats 650000 in
-/-- The Albert structure algebra admits an ordinary EIV base whose six
+/-- The reduced structure Lie algebra of the Albert algebra admits an absolute E IV base whose six
 fundamental weights realize the restricted table in the frame. -/
 theorem exists_native_eiv_fundamental_restrictions :
     ∃ (H : LieSubalgebra ℂ 𝔤C) (_c : H.IsCartanSubalgebra)
@@ -149,8 +150,8 @@ theorem exists_native_eiv_fundamental_restrictions :
     native_eiv_base_fundamental_restrictions (H := H) (complexCartanSplitInclusion H hs)
       b label hCartan hRestriction⟩
 
-/-- The obstruction holds on any compatible ordinary base of a
-rank-six Cartan containing the split plane. -/
+/-- The obstruction holds on any compatible absolute base of a
+rank-six Cartan containing the split plane, the span of the `H_a`. -/
 theorem no_native_eiv_dominant_half_restriction_of_compatible
     {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra] (hH : finrank ℂ H = 6)
     (ι : SplitDiagonal 3 → H) (hι : ∀ a, (ι a : 𝔤C) = 1 ⊗ₜ[ℝ] standardFrame.diagonalLieMap a)

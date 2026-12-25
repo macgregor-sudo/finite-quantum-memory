@@ -4,7 +4,7 @@ public import FiniteMemoryTargets.RecordBridge
 public import FiniteMemory.Jordan.NativeSlots
 public import JordanIdealTransport
 
-/-! Real orthonormal coordinates preserve the Jordan product, its square cone, and the
+/-! Real orthonormal coordinates preserve the Jordan product, its cone of squares, and the
 positive associative form used by the independent statement. -/
 
 @[expose] public section

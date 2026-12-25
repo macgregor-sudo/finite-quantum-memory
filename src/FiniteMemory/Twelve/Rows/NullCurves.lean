@@ -4,15 +4,15 @@ public import FiniteMemory.Twelve.Spinor.CommonKernel
 public import FiniteMemory.Twelve.Rows.GenericIndependence
 
 /-!
-The null cone `qform n = 0` in `ℂ¹⁰`, for step 6 of the proof of Theorem 6.9.
+The null quadric `qform n = 0` in `ℂ¹⁰`, for step 6 of the proof of Theorem 6.9.
 
 * `nw x = (1 + x·x, 1 - x·x, 2x)`: the stereographic parametrization; `c • nw x` covers every null
   vector with `n₀ + n₁ ≠ 0`.
 * `exists_null_curve`: through a null `n` with `n₀ + n₁ ≠ 0`, and for every `ṅ ⊥ n`, a cubic
-  polynomial curve inside the cone with velocity `ṅ` at `t = 0`.
-* `SignedSwap`: coordinate symmetries fixing `n₀`, preserving `qform`, `polar`, real unit points; one
-  of them brings any nonzero null vector to `n₀ + n₁ ≠ 0`.
-* `tangent_lift`: at a point of maximal rank on the cone, if `ξ ∈ ker K_n` and `(n, ṅ) = 0`, then
+  polynomial curve inside the quadric with velocity `ṅ` at `t = 0`.
+* `SPerm`: signed permutations of the coordinates fixing `n₀`, preserving `qform`, `polar` and the
+  real points `(1, 𝐧)`, `𝐧 ∈ S⁸`; one of them brings any nonzero null vector to `n₀ + n₁ ≠ 0`.
+* `tangent_lift`: at a point of maximal rank on the quadric, if `ξ ∈ ker K_n` and `(n, ṅ) = 0`, then
   `K_ṅ ξ` lies in the range of `K_n`.
 -/
 
@@ -79,7 +79,7 @@ theorem pcurve_four {W : Type*} [AddCommGroup W] [Module ℂ W] (g : Fin 4 → W
     pcurve g t = g 0 + t • g 1 + t ^ 2 • g 2 + t ^ 3 • g 3 := by
   simp [pcurve, Fin.sum_univ_four]
 
-/-- Stereographic parametrization of the null cone. -/
+/-- Stereographic parametrization of the null quadric. -/
 def nw (x : Fin 8 → ℂ) : SpinVec := mk (1 + d8 x x) (1 - d8 x x) ((2 : ℂ) • x)
 
 theorem qform_nw (x : Fin 8 → ℂ) : qform (nw x) = 0 := by
@@ -162,7 +162,7 @@ theorem exists_null_curve {n nd : SpinVec} (hq : qform n = 0) (h : n 0 + n 1 ≠
   · intro t
     rw [hcurve, qform_smul, qform_nw, mul_zero]
 
-/-! ## Signed coordinate swaps -/
+/-! ## Signed permutations of the coordinates -/
 
 theorem qform_eq_all (n : SpinVec) : qform n = 2 * n 0 ^ 2 - ∑ x, n x ^ 2 := by
   simp only [qform, Fin.sum_univ_succ (n := 9)]; ring
@@ -207,7 +207,7 @@ theorem polar_L (a b : SpinVec) : polar (σ.L a) (σ.L b) = polar a b := by
   rw [map_add, Spinor.qform_add, Spinor.qform_add, σ.qform_L, σ.qform_L] at h
   linear_combination h / 2
 
-/-- Real unit points `(1, 𝐧)`, `𝐧 ∈ S⁸`, go to real unit points. -/
+/-- Real points `(1, 𝐧)`, `𝐧 ∈ S⁸`, go to real points of the same form. -/
 theorem L_real (v : Fin 10 → ℝ) (h0 : v 0 = 1) (h1 : ∑ x, v x ^ 2 = 2) :
     ∃ v' : Fin 10 → ℝ, v' 0 = 1 ∧ ∑ x, v' x ^ 2 = 2 ∧
       σ.L (fun x => (v x : ℂ)) = fun x => (v' x : ℂ) := by
@@ -246,7 +246,7 @@ def swap (k : Fin 10) (hk : k ≠ 0) : SPerm where
 
 end SPerm
 
-/-- Every nonzero vector is moved to `n₀ + n₁ ≠ 0` by some signed swap. -/
+/-- Every nonzero vector is moved to `n₀ + n₁ ≠ 0` by some signed permutation. -/
 theorem exists_sperm (n : SpinVec) (hn : n ≠ 0) :
     ∃ σ : SPerm, σ.L n 0 + σ.L n 1 ≠ 0 := by
   by_cases h1 : n 0 + n 1 ≠ 0
@@ -292,7 +292,7 @@ theorem pcurve_shift {D : ℕ} (b : Fin (D + 2) → W) (t : ℂ) :
   congr 1
   simp only [Fin.val_succ, Fin.val_castSucc, pow_succ, mul_comm]
 
-/-- If the rank of `K n` is maximal on the null cone, a null curve through `n` with velocity `ṅ`
+/-- If the rank of `K n` is maximal on the null quadric, a null curve through `n` with velocity `ṅ`
 gives `K ṅ (ker K n) ⊆ range K n`. -/
 theorem range_of_curve (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) {D : ℕ} (g : Fin (D + 2) → SpinVec)
     (hnull : ∀ t, qform (pcurve g t) = 0)
@@ -371,7 +371,7 @@ theorem range_of_curve (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) {D : ℕ} (g : 
   rw [hcard, Fintype.card_fin] at hle
   omega
 
-/-- Tangent form: at a null `n ≠ 0` where `rank K` is maximal on the cone, every `ṅ ⊥ n` lifts:
+/-- Tangent form: at a null `n ≠ 0` where `rank K` is maximal on the quadric, every `ṅ ⊥ n` lifts:
 `K ṅ (ker K n) ⊆ range K n`. -/
 theorem tangent_lift (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) {n : SpinVec} (hn : n ≠ 0) (hq : qform n = 0)
     (hmax : ∀ n', qform n' = 0 →

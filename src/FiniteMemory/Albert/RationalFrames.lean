@@ -109,7 +109,7 @@ def rationalDiagonalCoordinates : Fin 3 → QA :=
   ![QA.diag0, ⟨0, 1, 0, QO.zero, QO.zero, QO.zero⟩,
     ⟨0, 0, 1, QO.zero, QO.zero, QO.zero⟩]
 
-/-- The literal rational coordinates of the three ordered frames. -/
+/-- The rational coordinates of the three ordered frames. -/
 def rationalFrameCoordinates : Fin 3 → Fin 3 → QA :=
   ![rationalDiagonalCoordinates, spectralCoordinates rationalXCoordinates 5,
     spectralCoordinates rationalYCoordinates 3]

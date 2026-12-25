@@ -120,7 +120,8 @@ theorem exists_complexCartan_of_rank_six_containing_split :
   · intro _ h
     exact ⟨hs h.1, hs h.2⟩
 
-/-- The two-dimensional split plane's inclusion into any containing complex Cartan. -/
+/-- The inclusion of the two-dimensional split plane, the span of the `H_a`, into any containing
+complex Cartan. -/
 def complexCartanSplitInclusion (H : LieSubalgebra ℂ (ℂ ⊗[ℝ] 𝔤))
     (hH : complexifySubalgebra standardFrame.splitCartan ≤ H) (a : SplitDiagonal 3) : H :=
   ⟨(1 : ℂ) ⊗ₜ[ℝ] standardFrame.diagonalLieMap a, hH (tmul_mem_complexifySubalgebra _ 1 ⟨a, rfl⟩)⟩

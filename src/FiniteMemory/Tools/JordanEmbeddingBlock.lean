@@ -73,9 +73,9 @@ private theorem exists_irreducibleEmbeddingBlock [Nontrivial V]
 variable (J)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Compress any unital Hermitian Jordan embedding to an irreducible invariant block.
-The block carries a trace-zero action of the reduced structure Lie algebra.
-The map `φ_s` associated with that action is exactly the compressed embedding. -/
+/-- Compress any Jordan representation to an irreducible invariant block.
+The block carries a traceless action of the reduced structure Lie algebra.
+The map `φ_s` associated with that action is exactly the compressed Jordan representation. -/
 theorem exists_irreducibleAction_of_hermitianEmbedding [Nontrivial V]
     (hJ : J.IsSimple) (φ : E →ₗ[ℝ] End ℂ V)
     (hφ : J.PreservesJordanProduct φ) (hu : φ J.unit = 1) (hHerm : ∀ x, star (φ x) = φ x) :
@@ -97,7 +97,7 @@ theorem exists_irreducibleAction_of_hermitianEmbedding [Nontrivial V]
   change (2 : ℝ) • s (J.centeredMultiplication hJ x) v + J.unitCoefficient x • v ∈ P
   exact P.add_mem (P.smul_mem (2 : ℂ) (hP _ hv)) (P.smul_mem (J.unitCoefficient x : ℂ) hv)
 
-/-- A faithful Hermitian matrix embedding read as Hermitian operators in the standard
+/-- A Jordan representation by matrices read as Hermitian operators in the standard
 orthonormal basis. -/
 noncomputable def matrixEmbeddingOperator {d : ℕ} (e : FaithfulHermitianJordanEmbedding J.product d) :
     E →ₗ[ℝ] End ℂ (EuclideanSpace ℂ (Fin d)) :=

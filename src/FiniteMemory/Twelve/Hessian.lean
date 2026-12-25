@@ -211,7 +211,7 @@ theorem block_identity {k : ℕ} {F : FactoredLift k} (R : RegularPoint F) {u : 
   obtain ⟨Rm, hRm⟩ := FactorsAux.psd_factor (blockM_psd R hq)
   set N := octNormSq u + b ^ 2
   set Q : ChartSpace → ℝ := fun z => octNormSq (Tq u b (toOctPair z)) / N
-  -- the overlap along the section, in terms of `Rm`
+  -- the trace product along the section, in terms of `Rm`
   have hsec : ∀ᶠ z in 𝓝 (0 : ChartSpace),
       ((Rm.toCols₁ + Rm.toCols₂ * R.Z z) * R.C z * (Rm.toCols₁ + Rm.toCols₂ * R.Z z)ᴴ).trace.re =
         Q z / rho z := by
@@ -222,7 +222,7 @@ theorem block_identity {k : ℕ} {F : FactoredLift k} (R : RegularPoint F) {u : 
     rw [hRm, graph_eq, trace_cyclic_gram, mul_fromRows_one] at hp
     rw [hp, div_div]
     rfl
-  -- at the base atom the overlap vanishes, so the `P`-columns of `Rm` vanish
+  -- at the base atom the trace product vanishes, so the `P`-columns of `Rm` vanish
   have h0 : Rm.toCols₁ = 0 := by
     have := hsec.self_of_nhds
     rw [R.Z_zero, Matrix.mul_zero, add_zero] at this

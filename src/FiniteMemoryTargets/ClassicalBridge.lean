@@ -79,8 +79,9 @@ theorem not_classical_of_nativeJordan {p : WordLaw A} {N : ℕ}
   simpa only [wordMatrix_eq, dotProduct] using hw w
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The quasi-realization of the statement interface has no nonnegative realization when its units
-are Zariski dense in `coneGroup J`, for a simple Jordan algebra of rank at least two. -/
+/-- In the statement interface, a function on words has no nonnegative realization when it has a
+quasi-realization on a simple Jordan algebra of rank at least two whose units are Zariski dense in
+`coneGroup J`. -/
 theorem public_not_classical {N : ℕ} (J : JordanSpace N) (M : Model A N)
     (p : List A → ℝ) (hp : models M p J) : ¬ classicalLaw p := by
   rcases hp with ⟨hempty, heval, hreach, hobs, hdense⟩

@@ -133,8 +133,8 @@ def spinFactorCoordinates_of_rankTwo (hJ : J.IsSimple) (hr : J.rank = 2) :
       _ = _ := by
         module
 
-/-- Least complex dimension of the faithful Hermitian embeddings of a simple rank-two
-algebra. This is the dimension of the sharp Clifford system. -/
+/-- Least complex dimension of the faithful Jordan representations by Hermitian matrices of a
+simple rank-two algebra. This is the dimension of the Clifford system of least size. -/
 theorem isLeast_spin_embedding_dim (hJ : J.IsSimple) (hr : J.rank = 2) :
     IsLeast {d : ℕ | Nonempty (FaithfulHermitianJordanEmbedding J.product d)}
       (2 ^ ((finrank ℝ E - 1) / 2)) := by

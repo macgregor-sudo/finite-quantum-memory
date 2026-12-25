@@ -81,7 +81,7 @@ theorem maxDim_le {L : ℕ} {D : Bonds L} {d : ℕ} :
 
 end Bonds
 
-/-- Execute consecutive site maps in chronological order up to a specified position. -/
+/-- Execute consecutive site maps, first site first, up to a specified position. -/
 def runSites {L : ℕ} {V : Fin (L+1) → Type*} (start : V 0)
     (step : (t : Fin L) → V t.castSucc → V t.succ) :
     (n : ℕ) → (hn : n ≤ L) → V ⟨n, Nat.lt_succ_of_le hn⟩
@@ -149,7 +149,8 @@ def IsNormalizedForSettings {M : Type*} {O : M → Type*} [∀ m, Fintype (O m)]
 
 end PositiveEndChain
 
-/-- Site tensors carry one finite ancilla per site. The end matrices have their own ancillas. -/
+/-- Site tensors carry one finite purification index per site. The end matrices have their own such
+indices. -/
 structure OpenLPS (A : Type*) {L : ℕ} (D : Bonds L) where
   leftAncilla : ℕ
   rightAncilla : ℕ

@@ -8,9 +8,9 @@ the printed proof uses Zariski density of the real points `[1 : 𝐧]`, `𝐧 �
 family `K : ℂ¹⁰ → Hom(V, W)`, the rank of `K n` at any nonzero null `n` is attained or exceeded at
 some real point `(1, 𝐧)`, `|𝐧| = 1`.
 
-Move `n` to `n₀ + n₁ ≠ 0` by a signed swap, write it as `c · nw(w)` with `w ∈ ℂ⁸`, and follow the
-polynomial path `t ↦ nw(Re w + t Im w)`, which passes through `w` at `t = i`; independence of
-finitely many vectors holds off a finite set of `t`, so at some real `t`.
+Move `n` to `n₀ + n₁ ≠ 0` by a signed permutation, write it as `c · nw(w)` with `w ∈ ℂ⁸`, and
+follow the polynomial path `t ↦ nw(Re w + t Im w)`, which passes through `w` at `t = i`;
+independence of finitely many vectors holds off a finite set of `t`, so at some real `t`.
 -/
 
 @[expose] public section
@@ -56,7 +56,7 @@ theorem exists_indep_preimages (f : V →ₗ[ℂ] W) :
   rw [this]
   exact bs.linearIndependent.map' (LinearMap.range f).subtype (Submodule.ker_subtype _)
 
-/-- Pole-one form: the rank at `nw w`, `w ∈ ℂ⁸`, is reached at some real `w`. -/
+/-- The case `n = nw w`, `w ∈ ℂ⁸`: the rank there is reached or exceeded at some real `w`. -/
 theorem exists_real_nw (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) (w : Fin 8 → ℂ) :
     ∃ x : Fin 8 → ℝ, finrank ℂ (LinearMap.range (K (nw w))) ≤
       finrank ℂ (LinearMap.range (K (nw (fun i => (x i : ℂ))))) := by
@@ -104,7 +104,7 @@ theorem exists_real_nw (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) (w : Fin 8 → 
   apply card_le_finrank_range
   simpa only [ha] using hr
 
-/-- Real unit points `(1, 𝐧)` with `|𝐧| = 1`, written as `v` with `v₀ = 1`, `∑ vₓ² = 2`. -/
+/-- Real points `(1, 𝐧)` with `|𝐧| = 1`, written as `v` with `v₀ = 1`, `∑ vₓ² = 2`. -/
 def IsRealUnit (v : Fin 10 → ℝ) : Prop := v 0 = 1 ∧ ∑ x, v x ^ 2 = 2
 
 theorem nw_real_eq (x : Fin 8 → ℝ) :
@@ -133,8 +133,8 @@ theorem nw_real_eq (x : Fin 8 → ℝ) :
       simp only [tail8, Pi.smul_apply, smul_eq_mul, v, Fin.cons_succ]
       push_cast; field_simp
 
-/-- Density of real points, in the form used: at any nonzero null `n`, some real unit point has
-rank at least that of `K n`. -/
+/-- Density of real points, in the form used: at any nonzero null `n`, some real point `(1, 𝐧)`,
+`𝐧 ∈ S⁸`, has rank at least that of `K n`. -/
 theorem exists_real_point (K : SpinVec →ₗ[ℂ] V →ₗ[ℂ] W) {n : SpinVec} (hn : n ≠ 0)
     (hq : qform n = 0) :
     ∃ v : Fin 10 → ℝ, IsRealUnit v ∧ finrank ℂ (LinearMap.range (K n)) ≤

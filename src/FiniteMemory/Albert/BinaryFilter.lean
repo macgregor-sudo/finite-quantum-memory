@@ -4,7 +4,7 @@ public import AcceptedRootAtomAdapter
 public import NativeAutomorphisms
 public import NativeWordPositivity
 
-/-! Native binary outcome elements and their three Peirce eigenvalues. -/
+/-! Binary outcome elements and their three Peirce eigenvalues. -/
 
 @[expose] public section
 noncomputable section

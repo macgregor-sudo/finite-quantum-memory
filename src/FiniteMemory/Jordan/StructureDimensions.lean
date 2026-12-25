@@ -3,8 +3,8 @@ module
 public import FiniteMemory.Jordan.FrameCentralizer
 public import NativeAtomSpanning
 
-/-! Dimensions of the reduced structure algebra and its Albert
-realization. -/
+/-! Dimensions of the reduced structure Lie algebra (the Lie algebra of the group `G` of the cone)
+and its Albert realization. -/
 
 @[expose] public section
 noncomputable section

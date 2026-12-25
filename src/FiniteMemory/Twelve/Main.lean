@@ -13,9 +13,10 @@ public import FiniteMemory.Twelve.FieldLifts.QuaternionicNine
 public import FiniteMemory.Twelve.FieldLifts.QuaternionicSeven
 
 /-!
-The least size of a complex psd lift of the compact Albert cone, the complex psd rank of Hankel
-blocks of the nine-letter process with long prefixes and suffixes, the real and quaternionic
-ranges, and Lemmas 6.7 and 6.8, stated in full.
+The least size of a complex psd lift of the Albert cone (the cone of squares of the
+compact Albert algebra), the complex psd rank of Hankel
+blocks of the nine-letter process with long prefixes and suffixes (past and future words), the
+real and quaternionic ranges, and Lemmas 6.7 and 6.8, stated in full.
 
 * `spread`: Lemma 6.7.
 * `word_density`: Lemma 6.8.
@@ -35,7 +36,7 @@ open AlbertSequential
 
 /-- **Lemma 6.7.** A real subspace of `𝕆²` has real dimension at most ten if it
 admits a complex structure preserving its intersections with the line at infinity and every
-slope line `y = x m`. -/
+octonionic line `y = x m`. -/
 theorem spread (W : Submodule ℝ (Octonion × Octonion)) (I : W →ₗ[ℝ] W)
     (hI : ∀ w, I (I w) = -w)
     (hinf : ∀ w : W, (w : Octonion × Octonion) ∈ lineInfinity →
@@ -55,7 +56,7 @@ theorem word_density :
 theorem lowerBound : LowerBoundStatement :=
   lowerBound_of_steps factorsStatement regularPointStatement hessianStatement rankOneBound rowsBound
 
-/-- **Theorem 6.9(1).** The least size of a complex psd lift of the compact Albert cone is
+/-- **Theorem 6.9(1).** The least size of a complex psd lift of the Albert cone is
 twelve. -/
 theorem complexLift_isLeast_twelve : IsLeast {k | Nonempty (ComplexPsdLift k)} 12 :=
   twelveLift_of_lowerBound lowerBound
@@ -76,14 +77,14 @@ theorem fieldLifts : FieldLiftsStatement :=
   fieldLifts_of_bounds FieldLift.realPsdLift17 realLowerBound FieldLift.quatPsdLift9
     (FieldLift.quatLower7_of_lowerBound lowerBound)
 
-/-- **Proposition 7.1, real case.** The least size of a real psd lift of the compact Albert cone
+/-- **Proposition 7.1, real case.** The least size of a real psd lift of the Albert cone
 exists and lies in `[14, 17]`. -/
 theorem realLift_least_mem_Icc :
     ∃ m, IsLeast {k | Nonempty (RealPsdLift k)} m ∧ m ∈ Set.Icc 14 17 :=
   let ⟨m, h, h1, h2⟩ := fieldLifts.1; ⟨m, h, h1, h2⟩
 
 /-- **Proposition 7.1, quaternionic case.** The least size of a quaternionic psd lift of the
-compact Albert cone exists and lies in `[7, 9]`. -/
+Albert cone exists and lies in `[7, 9]`. -/
 theorem quatLift_least_mem_Icc :
     ∃ m, IsLeast {k | Nonempty (QuatPsdLift k)} m ∧ m ∈ Set.Icc 7 9 :=
   let ⟨m, h, h1, h2⟩ := fieldLifts.2; ⟨m, h, h1, h2⟩

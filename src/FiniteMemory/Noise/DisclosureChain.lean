@@ -125,7 +125,8 @@ private theorem sum_tagInverseKernel [Fintype A] [Fintype B] (q : Fin L → ℝ)
     rw [hz, zero_mul]
   · simp
 
-/-- Fully tagged words recover the given LPS after rescaling by the positive recording rates. -/
+/-- Words with every full letter recorded recover the given LPS after rescaling by the positive
+recording rates. -/
 theorem chainFits_of_disclose [Fintype A] [Fintype B] (outcome : A → B)
     (P : Distribution (Word A L)) (q : Fin L → ℝ)
     (h₀ : ∀ t, 0 ≤ q t) (h₁ : ∀ t, q t ≤ 1) (hq : ∀ t, 0 < q t) {d : ℕ}

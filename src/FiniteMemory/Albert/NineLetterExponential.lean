@@ -24,7 +24,7 @@ theorem nineLetterExponentScalar_pos : 0 < nineLetterExponentScalar := by
   unfold nineLetterExponentScalar
   positivity
 
-/-- The rational letter on the trace Hilbert carrier is a positive scalar
+/-- The rational letter on the Albert algebra with its trace inner product is a positive scalar
 times the exponential of the centered multiplication operator. -/
 theorem nineLetterMap_exponential (a : NineLetter) (x : Albert) :
     Native.coordinateEquiv (nineLetterMap a x) =

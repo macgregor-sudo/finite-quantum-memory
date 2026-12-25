@@ -73,8 +73,8 @@ theorem four_atom_invariant (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     have hnot_pos : ¬ 0 < fourPointInvariant p := mt hpos.mp hnot_generate
     exact le_antisymm (not_lt.mp hnot_pos) hnonneg
 
-/-- The function on words of ideal frames from a given state has classical states indexed by
-the start or
+/-- The function on words of ideal frames from a given state has a nonnegative realization with
+states indexed by the start or
 the last setting and outcome. The update summed over the outcomes of any specified setting
 is stochastic. The construction uses `AlbertSequential.frameClassicalWordProbability_eq`. -/
 theorem ideal_frames_classical_model {m : ℕ} (F : Fin m → NativeJordanFrame)
@@ -109,7 +109,8 @@ private theorem frameEncoding_smul {m : ℕ} (F : Fin m → NativeJordanFrame) (
 
 /-- The same hidden states give the normalized function of recorded settings and outcomes when
 the setting is sampled
-with the supplied weights. All chronological words are matched from the original state. -/
+with the supplied weights. All words, read first letter first, are matched from the original
+state. -/
 theorem ideal_frames_recorded_classical_model {m : ℕ} (F : Fin m → NativeJordanFrame)
     (ρ : Albert) (hρ : IsDensity ρ) (π : Fin m → ℝ)
     (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) :
@@ -151,7 +152,7 @@ theorem ideal_frames_recorded_classical_model {m : ℕ} (F : Fin m → NativeJor
 
 /-- A set of `n` ideal binary atom tests from a given state has a CP realization in Kraus form of
 dimension
-`17 * n + 1`, normalized for each setting and exact on every chronological binary word.
+`17 * n + 1`, normalized for each setting and exact on every binary word, first letter first.
 This uses `AlbertSequential.NativeAnalysis.nativeFiniteSimulationObligations`. -/
 theorem ideal_binary_finite_kraus {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (ρ : Albert) (hρ : IsDensity ρ) :

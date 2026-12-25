@@ -4,7 +4,7 @@ public import FiniteMemoryTargets.EmbeddingBridge
 public import FiniteMemoryTargets.FamilyBridge
 public import FiniteMemoryTargets.AlbertExclusionBridge
 
-/-! The least dimension of a CP realization of a stationary function on words, with sharp sizes for
+/-! The least dimension of a CP realization of a stationary function on words, with its value for
 every matrix and spin family. -/
 
 public section

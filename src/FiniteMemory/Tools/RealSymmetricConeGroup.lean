@@ -102,7 +102,8 @@ private theorem realPart_congruence (B : ComplexMatrix n) (X : M) :
     Complex.add_re, Complex.re_sum, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
     mul_zero, zero_mul, sub_zero, Matrix.star_apply, Complex.star_def, Complex.conj_re, star_trivial]
 
-/-- Every reduced infinitesimal action has a traceless real matrix congruence lift. -/
+/-- Every element of the reduced structure Lie algebra has a traceless real matrix congruence
+lift. -/
 theorem exists_traceless_real_congruence_lift (hJ : J.IsSimple) (hn : 0 < n)
     (Z : End ℝ E) (hZ : Z ∈ J.reducedStructureLie) :
     ∃ B : M, B.trace = 0 ∧ C.realConeTangent B = Z := by

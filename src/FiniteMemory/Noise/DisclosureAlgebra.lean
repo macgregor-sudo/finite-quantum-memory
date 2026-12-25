@@ -12,7 +12,7 @@ open Chains
 
 variable {A B R : Type*} {L : ℕ}
 
-/-- Sum over chronological words by splitting off the last letter. -/
+/-- Sum over words by splitting off the last letter. -/
 theorem sum_words_snoc [Fintype A] {M : Type*} [AddCommMonoid M] {n : ℕ}
     (f : Word A (n + 1) → M) :
     (∑ w, f w) = ∑ u : Word A n, ∑ a : A, f (Fin.snoc u a) := by

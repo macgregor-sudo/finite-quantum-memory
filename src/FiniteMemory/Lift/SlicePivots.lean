@@ -603,7 +603,7 @@ private theorem readPivots_surjective : Function.Surjective readPivots := by
   rw [map_sum]
   simp [map_smul, Finset.sum_apply, hv, mul_ite]
 
-/-- The span of lifted dyads is 48-dimensional over the reals. -/
+/-- The span of the lifts of the rank-one elements `xx*` is 48-dimensional over the reals. -/
 theorem twelveSlice_finrank : Module.finrank ℝ twelveSlice = 48 := by
   have hr : Module.finrank ℝ rawSlice = 48 := by
     rw [(LinearEquiv.ofBijective readPivots ⟨readPivots_injective,readPivots_surjective⟩).finrank_eq]

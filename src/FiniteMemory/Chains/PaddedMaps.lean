@@ -40,7 +40,8 @@ private theorem mono_nat_self_le {m : ℕ → ℕ} (h : StrictMono m) (n : ℕ) 
     exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (h (Nat.lt_succ_self n)))
 
 /-- In fixed compressed coordinates a rescaled padding map has exactly the
-uncompressed adjoint action on the supported return observables. -/
+uncompressed adjoint action on the supported return observables. Padding inserts
+words that act as scalars, here of length `6*n`. -/
 noncomputable def rescaledCutAdjoint {d r : ℕ} (K J : Rect d r) (T : RectCPMap d d)
     (c : ℝ) (hc : 0 ≤ c) : MatrixMap r :=
   LinearMap.toContinuousLinearMap
@@ -191,7 +192,7 @@ theorem exists_paddedCP_limit_of_padding {A : Type*} [Fintype A] {d : ℕ} {p : 
   simp_rw [hAct] at h
   exact h
 
-/-- The padded CP limit for the literal nine-letter model. -/
+/-- The padded CP limit for the nine-letter process. -/
 theorem exists_paddedCP_limit {d : ℕ} (R : TwoSidedChoiData NineLetter d)
     (hR : R ∈ twoSidedSet nineLetterLaw d)
     (m : ℕ → ℕ) (hm : StrictMono m)

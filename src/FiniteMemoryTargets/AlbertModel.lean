@@ -2,7 +2,7 @@ module
 
 public import FiniteMemoryTargets.WordCoordinates
 
-/-! The three octonionic frames of the statement interface give a minimal Zariski-dense
+/-! The three Jordan frames of the statement interface give a minimal Zariski-dense
 quasi-realization whose letter operators are positive multiples of elements of `G`. -/
 
 @[expose] public section

@@ -23,8 +23,8 @@ variable {m : ℕ} (hm : 0 < m) (F : Fin m → UnsharpSetting)
     (hGen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
 
 include hm hGen in
-/-- The strict generating set of settings excludes LPS in CP form of bounded bond dimension from
-every state. -/
+/-- A set of unsharp settings whose tested atoms generate the Jordan algebra excludes LPS in CP
+form of bounded bond dimension from every state. -/
 theorem strictMenu_exists_nonfitting_horizon (π : Fin m → ℝ)
     (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity) :
     ∃ L, 1 ≤ L ∧ ¬ ChainFits ((recordedAlbertLetterSystem F π hπ hπsum).distribution ρ L).mass d := by
@@ -48,8 +48,9 @@ variable {m n : ℕ} (hm : 0 < m) (F : Fin m → UnsharpSetting) (G : Fin n → 
 local notation "M₀" => mixedRecordedAlbertLetterSystem F G γ θ hγ hθ hSum
 
 include hm hGen in
-/-- The entire recorded set of settings has strict unread contraction on the trace-zero
-space. Ideal settings are nonexpanding and the strict part has positive mass. -/
+/-- The unread update of the entire recorded set of settings (setting and outcome both discarded)
+is a strict contraction on the traceless space. Ideal settings are nonexpanding and the unsharp
+part has positive mass. -/
 theorem mixedMenu_unread_strict (x : Glennie.Albert) (ht : Native.data.trace x = 0) (hx : x ≠ 0) :
     ‖(M₀).hilbertUnread x‖ < ‖x‖ := by
   let α := ∑ j, γ j
@@ -107,16 +108,18 @@ theorem mixedMenu_unread_strict (x : Glennie.Albert) (ht : Native.data.trace x =
       linarith only [h, heq]
 
 include hm hGen in
-/-- Bounded exact comparisons from any start of the full set of settings yield
-the same full tracial process, with the optional outcomes retained at every position. -/
+/-- If for every length an LPS of bond dimension at most `d` reproduces the marginal of the full
+set of settings from some fixed start, then a one-sided normalized LPS of bond dimension `d`
+reproduces the process from `e/3`, with the optional outcomes retained at every position. -/
 theorem mixedMenu_tracialStream_of_fits {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity)
     (hfit : ∀ L, 1 ≤ L → ChainFits ((M₀).distribution ρ L).mass d) :
     (stationaryStreamSet (M₀).law d).Nonempty :=
   (M₀).tracialStream_of_fits_of_strict hd (mixedMenu_unread_strict hm F G hGen γ θ hγ hθ hSum) ρ hfit
 
 include hm hGen in
-/-- The full tracial process has exact six-step returns and convergent
-support projections whenever one size bound realizes every positive horizon. -/
+/-- If, for one `d`, an LPS of bond dimension at most `d` reproduces the marginal of every positive
+length, then some two-sided normalized LPS of the full process from `e/3` is a limit of its own
+shifts by multiples of six steps, with convergent support projections. -/
 theorem mixedMenu_recurrent_supportProjection_of_fits {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity)
     (hfit : ∀ L, 1 ≤ L → ChainFits ((M₀).distribution ρ L).mass d) :
     ∃ R ∈ twoSidedSet (M₀).law d, ∃ (k : ℕ → ℕ)
@@ -131,8 +134,10 @@ theorem mixedMenu_recurrent_supportProjection_of_fits {d : ℕ} (hd : 0 < d) (ρ
     (mixedMenu_tracialStream_of_fits hm F G hGen γ θ hγ hθ hSum hd ρ hfit)
 
 include hm hGen in
-/-- Exact bounded comparisons for the mixed set of settings would yield the padded CP
-semigroup and its Zariski-dense group of units on the trace quotient. -/
+/-- If for every length an LPS of bond dimension at most `d` reproduced the marginal of the mixed
+set of settings, there would be the padded CP
+semigroup and its Zariski-dense group of units on the trace quotient. Padding inserts copies of a
+six-letter word that acts as a scalar. -/
 theorem mixedMenu_paddedSemigroup_of_fits {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity)
     (hfit : ∀ L, 1 ≤ L → ChainFits ((M₀).distribution ρ L).mass d) :
     ∃ (r : ℕ) (D : QuotientDatum r Glennie.Albert) (P : IntertwiningSemigroup D),
@@ -145,7 +150,7 @@ theorem mixedMenu_paddedSemigroup_of_fits {d : ℕ} (hd : 0 < d) (ρ : AlbertDen
     Sum.inl (fun _ => rfl) (mixedMenu_tracialStream_of_fits hm F G hGen γ θ hγ hθ hSum hd ρ hfit)
 
 include hm hGen in
-/-- From every start of the literal strict-and-ideal set of settings, some marginal has no LPS in
+/-- From every start of the set of unsharp and ideal settings, some marginal has no LPS in
 CP form with bond dimensions at most `d`. -/
 theorem mixedMenu_exists_nonfitting_horizon {d : ℕ} (hd : 0 < d) (ρ : AlbertDensity) :
     ∃ L, 1 ≤ L ∧ ¬ ChainFits ((M₀).distribution ρ L).mass d := by
@@ -187,8 +192,9 @@ private theorem no_chain_of_prefix {d k L : ℕ} (ρ : AlbertDensity) (hkL : k �
   exact hk ⟨D, C, hD, hC⟩
 
 include hm hGen in
-/-- Every start, the same bound for LPS in CP and Kraus form, and the squared
-bound for periodic LPS. Both the recorded marginals and those for a prescribed sequence of settings
+/-- From every start, beyond a length depending on `d`, no LPS in CP or Kraus form of bond
+dimension at most `d` reproduces the marginals; for periodic LPS use the length for `d²`. Both the
+recorded marginals and those for a prescribed sequence of settings
 are covered. -/
 theorem mixedMenu_divergence_thresholds :
     ∃ k : ℕ → ℕ, (∀ d, 0 < d → 1 ≤ k d) ∧
@@ -227,7 +233,7 @@ theorem mixedMenu_divergence_thresholds :
     exact ⟨fun hp => hP (P.chainFits_sq hD hp), fun hp => hC (P.chainFits_sq hD hp)⟩
 
 include hm hGen in
-/-- The increasing-horizon puri-rank diverges for every starting state of the full
+/-- The puri-rank diverges with increasing length for every start state of the full
 set of settings. -/
 theorem mixedMenu_leastBond_tendsto (ρ : AlbertDensity) :
     Tendsto (fun L : ℕ => leastBond (L := L+1) (Nat.succ_pos L)
@@ -243,7 +249,7 @@ theorem mixedMenu_leastBond_tendsto (ρ : AlbertDensity) :
   exact hx ⟨D, C, hD.trans ((Nat.le_of_lt hn).trans (Nat.le_succ d)), hC⟩
 
 include hm hGen in
-/-- Total variation tends to one even with horizon-dependent starts and LPS. -/
+/-- Total variation tends to one even with starts and LPS that depend on the length. -/
 theorem mixedMenu_variation_tendsto_one {d : ℕ} (hd : 0 < d) (ρ : ℕ → AlbertDensity)
     (Q : ∀ L, Distribution (Word (MixedMenuLetter F G) L)) (hQ : ∀ L, ChainFits (Q L).mass d) :
     Tendsto (fun L => ((M₀).distribution (ρ L) L).totalVariation (Q L)) atTop (𝓝 1) := by

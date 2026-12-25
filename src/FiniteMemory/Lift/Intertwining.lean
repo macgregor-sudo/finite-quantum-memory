@@ -6,7 +6,8 @@ public import FiniteMemory.Corner.MatrixCP
 public import FiniteMemory.Corner.Realization
 public import NativeWordPositivity
 
-/-! The exact implication from static CP intertwiners to a fixed word realization. -/
+/-! The exact implication from static CP intertwiners to a CP realization with one
+fixed map per letter. -/
 
 @[expose] public section
 noncomputable section

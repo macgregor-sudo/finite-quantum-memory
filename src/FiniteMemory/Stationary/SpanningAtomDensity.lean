@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The group containing the centered exponentials of a spanning trace-one family has
-the reduced group `G` in its relative Zariski closure. -/
+the group `G` in its relative Zariski closure. -/
 theorem coneGroup_le_relativeZariskiSubgroup_of_spanning_trace_one
     (hJ : J.IsSimple) (b : Basis ι ℝ E) (c : α → E)
     (hspan : Submodule.span ℝ (Set.range c) = ⊤) (htrace : ∀ s, J.trace (c s) = 1)

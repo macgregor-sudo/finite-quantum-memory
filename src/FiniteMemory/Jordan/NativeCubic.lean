@@ -6,7 +6,7 @@ public import FiniteMemory.Jordan.ConeNormalization
 public import FiniteMemory.Jordan.NativeSlots
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 
-/-! The cubic norm in the trace Hilbert carrier, with its quadratic
+/-! The cubic norm on the Albert algebra with its trace inner product, with its quadratic
 and spectral identities. -/
 
 @[expose] public section

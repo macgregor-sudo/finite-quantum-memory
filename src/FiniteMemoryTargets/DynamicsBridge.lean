@@ -11,8 +11,8 @@ namespace FiniteMemoryTargets
 open FiniteMemory FiniteMemory.Chains
 open scoped ComplexOrder Matrix.Norms.L2Operator
 
-/-- The two chronological recursors coincide for arbitrary varying bond dimensions,
-also at length zero. -/
+/-- The two recursive definitions of applying the site maps in order coincide for arbitrary varying
+bond dimensions, also at length zero. -/
 theorem atEnd_eq {L : ℕ} {V : Fin (L+1) → Type*} (x : V 0)
     (f : (i : Fin L) → V i.castSucc → V i.succ) : atEnd x f = runSitesLast x f := by
   have h (n : ℕ) (hn : n ≤ L) : Fin.induction x f ⟨n, by omega⟩ = runSites x f n hn := by

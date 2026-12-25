@@ -93,7 +93,8 @@ theorem embed_one (N : NormalizedProjection U) : N.embed 1 = U 1 := by
   have h : matrixCongruence N.factor 1 = N.factor * N.factor.conjTranspose := by simp
   rw [h, ← N.factor_eq, N.roundtrip]
 
-/-- The inverse in the projected multiplication inverts `U 1` on its support. -/
+/-- The element `b` in the twisted Choi–Effros product `U (X * b * Y)` inverts `U 1` on its
+support. -/
 theorem supportInverse_mul (N : NormalizedProjection U) :
     U 1 * N.supportInverse = N.support * N.support.conjTranspose ∧
       N.supportInverse * U 1 = N.support * N.support.conjTranspose := by
@@ -147,7 +148,8 @@ theorem reduce_mul (N : NormalizedProjection U) (X Y : ComplexMatrix d) :
   simp only [NormalizedProjection.reduce, NormalizedProjection.supportInverse, matrixCongruence_apply,
     Matrix.mul_assoc]
 
-/-- The congruence transports the nonunital projected product to the unital projected product. -/
+/-- The congruence transports the twisted Choi–Effros product to the Choi–Effros product of the
+unital idempotent. -/
 theorem reduce_effrosMul (N : NormalizedProjection U) (X Y : ComplexMatrix d) :
     N.reduce (U (U X * N.supportInverse * U Y)) = N.withUnit (N.reduce (U X) * N.reduce (U Y)) := by
   rw [← N.reduce_mul]

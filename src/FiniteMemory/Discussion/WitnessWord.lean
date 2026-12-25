@@ -36,7 +36,8 @@ private theorem shortReachable_step (T : A → End ℝ V) (x : V) (n : ℕ) (a :
   refine ⟨w ++ [a], by simpa using Nat.succ_le_succ hw, ?_⟩
   rw [wordMap_append, wordMap_singleton, mul_apply_eq_comp]
 
-/-- Agreement through the dimension-minus-one horizon forces agreement at every length. -/
+/-- Vanishing on all words of length at most the dimension minus one forces vanishing on every
+word. -/
 theorem all_words_of_short_annihilation (T : A → End ℝ V) (x : V) (hx : x ≠ 0)
     (f : V →ₗ[ℝ] ℝ)
     (hf : ∀ w : List A, w.length ≤ finrank ℝ V - 1 → f (wordMap T w x) = 0) :
@@ -83,8 +84,9 @@ namespace FiniteMemory.Discussion
 
 open AlbertSequential AlbertSequential.NativeAnalysis
 
-/-- Every CP realization of dimension d disagrees with an excluded trace function on
-a word of length at most d²+26. Trace preservation is not assumed. -/
+/-- If a trace function has no CP realization of dimension d, then every density matrix with
+one CP map per letter in dimension d disagrees with it on a word of length at most d²+26.
+Trace preservation is not assumed. -/
 theorem albert_witnessWord {A : Type*} (p : WordLaw A)
     (T : A → End ℝ Albert) (ρ : Albert) (hρ : albertTrace ρ = 1)
     (hp : ∀ w, p w = albertTrace (wordMap T w ρ))
@@ -150,7 +152,9 @@ theorem albert_witnessWord {A : Type*} (p : WordLaw A)
 open scoped BigOperators
 open FiniteMemory.Albert
 
-/-- Exact witness for the conditional function of every generating strict set of settings. -/
+/-- For unsharp settings whose tested atoms generate the Albert algebra, the values given by any
+start and CP letter maps of size `d` differ from the conditional function on some word of length at
+most `d^2+26`. -/
 theorem conditionalMenu_witnessWord {m : ℕ} (F : Fin m → UnsharpSetting)
     (hGen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
     (ρ : Albert) (hρ : IsDensity ρ) (d : ℕ)
@@ -161,8 +165,8 @@ theorem conditionalMenu_witnessWord {m : ℕ} (F : Fin m → UnsharpSetting)
   albert_witnessWord _ (conditionalMenuLetter F) ρ hρ.2 (fun _ => Jordan.Native.nativeTrace_apply _) d
     (conditionalMenu_no_finite_CPRealization F hGen ρ hρ) σ hσ U hU
 
-/-- Exact witness for the function of recorded settings and outcomes, for strictly unsharp
-settings whose tested atoms generate the Albert algebra and positive setting weights. -/
+/-- The same for the function of recorded settings and outcomes, for unsharp
+settings whose tested atoms generate the Albert algebra and positive setting coefficients. -/
 theorem recordedMenu_witnessWord {m : ℕ} (F : Fin m → UnsharpSetting)
     (hGen : GeneratesAlbert (fun a : MenuLetter F => (F a.1).atom a.2))
     (π : Fin m → ℝ) (hπ : ∀ j, 0 < π j)

@@ -190,8 +190,8 @@ private theorem setting_norm_lt (i : Fin 3) (x : E) (hx : x ∉ diagonalSpace (r
     abs_of_nonneg (by norm_num : 0 ≤ (1/6 : ℝ))]
   linarith only [hlt]
 
-/-- The unread nine-letter update strictly reduces the trace norm from
-the Euclidean Jordan inner product on every nonzero trace-zero vector. -/
+/-- The unread nine-letter update strictly reduces the norm
+`‖x‖² = tr(x ∘ x)` of the trace form on every nonzero traceless vector. -/
 theorem unreadNineLetterHilbert_norm_lt {x : E} (ht : Native.data.trace x = 0) (hx : x ≠ 0) :
     ‖unreadNineLetterHilbert x‖ < ‖x‖ := by
   have hex : x ∉ diagonalSpace (rationalFrames 0) ∨ x ∉ diagonalSpace (rationalFrames 1) := by

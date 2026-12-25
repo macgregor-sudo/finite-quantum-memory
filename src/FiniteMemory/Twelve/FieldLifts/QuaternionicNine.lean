@@ -3,7 +3,7 @@ module
 public import FiniteMemory.Twelve.FieldLifts.RealSeventeen
 
 /-!
-Proposition 7.1, quaternionic upper bound: a quaternionic Hermitian psd lift of the compact
+Proposition 7.1, quaternionic upper bound: a quaternionic Hermitian psd lift of the
 Albert cone of size `9`, following the construction in the printed proof.
 
 `τ(b) = k b̄ k⁻¹` (an anti-automorphism of `ℍ` fixing `1, i, j`; in coordinates it negates the
@@ -12,7 +12,8 @@ pinned Albert algebra, `(q,0)(c,d) = (qc, dq)`, so `ψ(qz) = q ψ(z)` for `q ∈
 `û = (u₀ + u₁ i + u₂ j, u₃, …, u₇) ∈ ℍ^{1×6}` and `B(z) ∈ ℍ^{6×2}` with rows `ψ(e_r z)`,
 `r = 0,3,…,7`, one has `ψ(uz) = û B(z)`. Then
 `Λ(a,u,v) = (a, (ū)^, ψ(v̄)) ∈ ℍ^{1×9}` and `Γ(w,z,t) = (ψ(w); B(z); t 1₂) ∈ ℍ^{9×2}` satisfy
-`Λ Γ = ψ(a w + ū z + t v̄)`, so the trace pairing of the two pivot dyads is
+`Λ Γ = ψ(a w + ū z + t v̄)`, so the trace pairing of the rank-one elements `xx*`, `x = (a, u, v)`
+with `a` real, and `yy*`, `y = (w, z, t)` with `t` real, is
 `|Λ Γ|² = Re(Λ Γ Γ* Λ*)`.
 -/
 

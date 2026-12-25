@@ -22,7 +22,8 @@ open scoped TensorProduct
 local notation "𝔤" => data.reducedStructureLie
 local notation "𝔤C" => (ℂ ⊗[ℝ] 𝔤)
 
-/-- Complexification of the adjoint action on the fixed real split frame. -/
+/-- Complexification of the adjoint action of `H_a`, here `standardFrame.diagonalLieMap a`. The
+`H_a` form the real split plane. -/
 def splitAdjointComplex (a : SplitDiagonal 3) : End ℂ 𝔤C :=
   LieAlgebra.ad ℂ 𝔤C (1 ⊗ₜ[ℝ] standardFrame.diagonalLieMap a)
 
@@ -107,8 +108,8 @@ theorem complexAbsoluteRoot_restricts (α : H.root) :
   exact smul_left_injective ℂ hZ₀ ((hEq a).symm.trans (End.mem_eigenspace_iff.mp hW))
 
 include hι in
-/-- An absolute root vanishes on the separating element exactly when it vanishes
-on the entire real split plane. -/
+/-- An absolute root vanishes on `separatingDiagonal` exactly when it vanishes on the entire
+real split plane. On this element the seven restricted weights take distinct values. -/
 theorem complexAbsoluteRoot_separating_eq_zero_iff (α : H.root) :
     (α : H → ℂ) (ι separatingDiagonal) = 0 ↔ ∀ a, (α : H → ℂ) (ι a) = 0 := by
   obtain ⟨i, hi⟩ := complexAbsoluteRoot_restricts ι hι α
@@ -140,9 +141,9 @@ private theorem restrictedRootFamilyWeight_nonneg_of_separating
     linarith
 
 include hι in
-/-- The integral separating coweight supplies a positive absolute base compatible
-with the ordered real frame. All roots vanish on the split plane exactly when they vanish
-on that coweight. -/
+/-- The integral coweight `separatingDiagonal` supplies a positive absolute base compatible with
+the chamber of decreasing coordinates in the split plane. A root vanishes on the split plane exactly
+when it vanishes on that coweight. -/
 theorem exists_compatibleAbsoluteBase :
     ∃ b : (IsKilling.rootSystem H).Base,
       (∀ j ∈ b.support, ∃ m : ℕ, (j : H → ℂ) (ι separatingDiagonal) = (m : ℂ)) ∧

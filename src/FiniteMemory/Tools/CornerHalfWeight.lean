@@ -53,7 +53,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (G : Subgroup (V →L[ℝ] V)ˣ)
 
-/-- The model Lie algebra's derivative acts on the underlying real vector space. -/
+/-- The action of the Lie algebra of `G` on the underlying real vector space. -/
 noncomputable def FiniteMemory.Tools.operatorSubgroupEndAction :
     operatorSubgroupLie G →ₗ⁅ℝ⁆ End ℝ V :=
   (End.toContinuousLinearMap (𝕜 := ℝ) V).symm.toAlgHom.toLieHom.comp (operatorSubgroupLieIncl G)

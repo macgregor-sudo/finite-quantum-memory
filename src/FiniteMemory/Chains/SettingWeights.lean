@@ -100,7 +100,8 @@ theorem rescaleLetters_inverse (C : PositiveEndChain A D) (r : A → ℝ) (hr : 
 noncomputable def weightedTable (p : Word A L → ℝ) (r : A → ℝ) (w : Word A L) : ℝ :=
   (∏ i, r (w i)) * p w
 
-/-- Positive letter weights give a bijection of marginal realizations at fixed bond dimensions. -/
+/-- Positive letter weights give a bijection between the LPS that reproduce `p` and
+those that reproduce the weighted function, at fixed bond dimensions. -/
 noncomputable def weightedEquiv (p : Word A L → ℝ) (r : A → ℝ) (hr : ∀ a, 0 < r a) :
     {C : PositiveEndChain A D // C.Reproduces p} ≃
       {C : PositiveEndChain A D // C.Reproduces (weightedTable p r)} where

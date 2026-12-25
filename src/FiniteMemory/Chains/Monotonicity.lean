@@ -39,7 +39,7 @@ theorem chainFits_prefix {N d : ℕ} (P : Distribution (Word A N))
   rw [← he, C'.prefixMarginal_prefixDistribution]
   exact C'.truncate_normalizedFits hC'n hD _
 
-/-- The puri-rank of a consistent family is nondecreasing in the observed horizon. -/
+/-- The puri-rank of a consistent family is nondecreasing in the length. -/
 theorem leastBond_mono (P : ∀ n, Distribution (Word A n))
     (hP : ∀ n, dropLast (P (n+1)) = P n) {n m : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) :
     leastBond hn (P n).mass (P n).nonnegative ≤

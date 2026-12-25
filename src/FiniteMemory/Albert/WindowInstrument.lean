@@ -133,7 +133,8 @@ private theorem window_matrix_effect_sum {m : ℕ} (F : Fin m → UnsharpSetting
     hermJordan_square, show (↑(1 : Hermitian3) : ComplexMatrix3) = 1 from rfl] using h
 
 /-- One CP realization of dimension three for a whole set of unsharp settings in a unital
-subalgebra isomorphic to `Herm_3(ℂ)`. The initial state is given by a fixed linear projection
+subalgebra isomorphic to `Herm_3(ℂ)`. The initial density matrix is given by a fixed linear
+projection
 onto that subalgebra, for every start. -/
 theorem common_window_conditional_cp_model {m : ℕ} (F : Fin m → UnsharpSetting) (W : ComplexWindow)
     (hW : ∀ j (o : (F j).Outcome), W.Contains ((F j).atom o)) :
@@ -256,7 +257,7 @@ theorem weight_conditional_device {m d : ℕ} (F : Fin m → UnsharpSetting)
   change (∑ j, π j * (∑ o : (F j).Outcome, matrixTrace (T ⟨j,o⟩ X))) = matrixTrace X
   simp only [hnorm, ← Finset.sum_mul, hπsum, one_mul]
 
-/-- The selected labels can also be recorded with any positive iid setting weights. -/
+/-- The selected labels can also be recorded with any positive iid setting probabilities. -/
 theorem common_window_recorded_cp_model {m : ℕ} (F : Fin m → UnsharpSetting) (W : ComplexWindow)
     (hW : ∀ j (o : (F j).Outcome), W.Contains ((F j).atom o))
     (π : Fin m → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) :
@@ -285,11 +286,11 @@ theorem twoFrameMenu_common_window (F G : NativeJordanFrame) (η : Fin 2 → ℝ
   · exact hF o
   · exact hG o
 
-/-- For two complete frames with strictly unsharp settings and positive setting
+/-- For two complete frames with unsharp settings and positive setting
 probabilities summing to one, both functions on words have CP realizations of dimension three.
 The conditional realization is normalized at each setting and the recorded one is jointly
 normalized. The letter maps are fixed across starts, and the initial density matrix is the
-projection of the starting state. -/
+projection of the start state. -/
 theorem two_frames_unsharp_qutrit (F G : NativeJordanFrame) (η : Fin 2 → ℝ)
     (hη₀ : ∀ j, 0 < η j) (hη₁ : ∀ j, η j < 1)
     (π : Fin 2 → ℝ) (hπ : ∀ j, 0 < π j) (hπsum : ∑ j, π j = 1) :

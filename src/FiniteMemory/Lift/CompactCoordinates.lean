@@ -15,7 +15,7 @@ namespace FiniteMemory.Lift
 open AlbertSequential AlbertSequential.NativeAnalysis FiniteMemory.Jordan
 open scoped Matrix BigOperators
 
-/-- Orthogonal related triples with the first upper-slot action rotating
+/-- Orthogonal related triples whose action on the first upper off-diagonal entry rotates
 the plane spanned by one and the distinguished octonion I. -/
 structure PlaneTriality where
   related : Glennie.OctRelatedTriple
@@ -62,7 +62,7 @@ theorem slot_product (g : PlaneTriality) (x y : Octonion) :
     octonionMul (g.slot12 x) (g.slot23 y) = g.slot13 (octonionMul x y) :=
   g.related.product x y
 
-/-- First apply h and then g in each octonion slot. -/
+/-- First apply h and then g in each upper off-diagonal entry. -/
 def comp (g h : PlaneTriality) : PlaneTriality where
   related := g.related.comp h.related
   realPart := g.realPart * h.realPart - g.imagPart * h.imagPart
@@ -94,7 +94,8 @@ def comp (g h : PlaneTriality) : PlaneTriality where
 end PlaneTriality
 
 /-- This is the related-triple automorphism of the `albert-sequential-measurements`
-dependency, on the same three upper slots as the real-pivot dyads. -/
+dependency, on the same three upper off-diagonal entries as the rank-one elements `xx*` with the
+last coordinate of `x` real (real pivot). -/
 def planeTrialityNative (g : PlaneTriality) : NativeAlbertAutomorphism where
   linearEquiv := Native.coordinateEquiv.trans (g.related.albertEquiv.trans Native.coordinateEquiv.symm)
   preserves_product x y := by
@@ -207,7 +208,8 @@ private theorem complexRowTransformReal_I (g : PlaneTriality) (z : Fin 4 → ℂ
   simp only [LinearEquiv.symm_apply_apply, planeTriality_C_commutes_octI]
   exact rowC_mul_octI (g.related.C x)
 
-/-- The orthogonal output slot action descends to complex linear row coordinates. -/
+/-- The orthogonal action on the upper off-diagonal entry (1,3) descends to complex linear row
+coordinates. -/
 def complexRowTransform (g : PlaneTriality) : (Fin 4 → ℂ) →ₗ[ℂ] (Fin 4 → ℂ) where
   toFun := complexRowTransformReal g
   map_add' := (complexRowTransformReal g).map_add

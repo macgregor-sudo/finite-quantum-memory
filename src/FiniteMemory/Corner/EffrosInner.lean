@@ -14,7 +14,7 @@ open scoped ComplexOrder Matrix.Norms.L2Operator
 
 variable {d : ℕ} (P : UnitalCPProjection d)
 
-/-- The ambient trace applied to the projected product `xᴴ ⋆ y`. -/
+/-- The ambient trace applied to the Choi–Effros product `xᴴ ⋆ y`. -/
 def traceForm (x y : P.Range) : ℂ := Matrix.trace ((star x * y : P.Range) : ComplexMatrix d)
 
 theorem traceForm_conj (x y : P.Range) : star (P.traceForm y x) = P.traceForm x y := by
@@ -46,7 +46,7 @@ theorem traceForm_mul_left (a x y : P.Range) :
   unfold traceForm
   rw [star_mul, mul_assoc]
 
-/-- The projected trace form pulled back along an injective linear map. -/
+/-- The form `traceForm` pulled back along an injective linear map. -/
 @[instance_reducible] def traceInnerCore {W : Type*} [AddCommGroup W] [Module ℂ W]
     (j : W →ₗ[ℂ] P.Range) (hj : Function.Injective j) : InnerProductSpace.Core ℂ W where
   inner v w := P.traceForm (j v) (j w)

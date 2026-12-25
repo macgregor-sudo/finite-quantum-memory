@@ -3,7 +3,9 @@ module
 public import FiniteMemory.Twelve.CodimensionTwo.TangentSpaces
 
 /-!
-A rich good point, for step 7 of the proof of Theorem 6.9.
+A rich good point, for step 7 of the proof of Theorem 6.9. A good point is a point of the incidence
+where the annihilator has least dimension; it is rich when some `ev v` has `ev v ξ ≠ 0`
+and rank `≥ 2` on `R_n`.
 
 * `pencil`: if a space `K` of column tuples has dimension `≥ 2` and two of its columns are
   independent, then for some column functional `v` the map `ev v` has rank `≥ 2` on `K`

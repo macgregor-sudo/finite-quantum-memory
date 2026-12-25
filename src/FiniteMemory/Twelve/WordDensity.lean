@@ -7,9 +7,9 @@ public import FiniteMemoryTargets.RecordBridge
 Lemma 6.8: the normalized prefix states `W_u(e/3)/rec(u)` of the nine-letter process are
 states and are dense in the state space of the Albert algebra (`wordDensity`).
 
-The normalized prefix states are the normalized images of the unit under letter words of the
-normalized letter group; that orbit is dense in the trace-one part of the cone
-(`FiniteMemory.Twelve.Psi.mem_closure_of_cone`, module `WordDensity.GroupClosure`).
+The normalized prefix states are the images, scaled to trace one, of the identity element `e` under
+words in the letters rescaled to determinant one; that orbit is dense in the trace-one part of the
+cone (`FiniteMemory.Twelve.Psi.mem_closure_of_cone`, module `WordDensity.GroupClosure`).
 -/
 
 @[expose] public section
@@ -39,7 +39,8 @@ theorem unit_apply_ne_zero (g : AlbertEndˣ) {v : Glennie.Albert} (hv : v ≠ 0)
     one_apply_eq_self] at this
   exact hv this
 
-/-- Letter words in the Albert coordinates of the dependency are normalized letter words on the Hilbert carrier. -/
+/-- Letter words in the Albert coordinates of the dependency are positive multiples of words in the
+letters rescaled to determinant one, on the Albert algebra with its trace inner product. -/
 theorem coordinateEquiv_wordMap (u : List NineLetter) (x : Albert) :
     Native.coordinateEquiv (FiniteMemory.wordMap nineLetterMap u x) =
       nineLetterExponentScalar ^ u.length •
@@ -90,7 +91,7 @@ theorem record_pos (w : List FiniteMemoryTargets.Letter) : 0 < FiniteMemoryTarge
   apply trace_pos_of_cone _ (coordinateEquiv_word_ne_zero w)
   exact (Native.mem_cone_iff _).mpr (nineLetterWord_positive w _ tracialStart_density.1)
 
-/-- The prefix state is the normalized orbit point of the reversed word. -/
+/-- The prefix state is the orbit point of the reversed word, scaled to trace one. -/
 theorem coordinateEquiv_prefixState (u : List FiniteMemoryTargets.Letter) :
     Native.coordinateEquiv (prefixState u) = wordState u.reverse := by
   have h : prefixState u = (FiniteMemoryTargets.record u)⁻¹ •

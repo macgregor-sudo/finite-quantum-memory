@@ -10,7 +10,8 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 public import TauCeti.Algebra.Lie.Weights.Dimension
 public import Mathlib.Algebra.Lie.Weights.IsSimple
 
-/-! The ordinary Cartan type and compact marking for the rank-six, 72-root case. -/
+/-! The absolute Cartan type (that of the complexified Lie algebra, not of the restricted roots)
+and compact marking for the rank-six, 72-root case. -/
 
 @[expose] public section
 
@@ -152,7 +153,7 @@ theorem rank_six_marked_cartan (b : P.Base) (hr : b.support.card = 6) (hn : Nat.
 
 private def d4ArmIndices : Fin 3 ↪ Fin 4 := ⟨![0, 2, 3], by decide⟩
 
-/-- The standard induced compact `D₄` consists of exactly the four black nodes of `EIV`,
+/-- The standard induced compact `D₄` consists of exactly the four black nodes of the E IV diagram,
 and its central root is Bourbaki node four. -/
 theorem rank_six_compact_D4_cartan (b : P.Base) (hr : b.support.card = 6) (hn : Nat.card ι = 72)
     (D : Fin 4 ↪ b.support)
@@ -209,7 +210,7 @@ theorem root_counts_of_finrank (b : (IsKilling.rootSystem H).Base)
   omega
 
 /-- In the 78-dimensional simple algebra, a marked induced `D₄` in any base of a
-six-dimensional splitting Cartan gives the marked ordinary `E₆` diagram. -/
+six-dimensional splitting Cartan gives the marked absolute `E₆` diagram. -/
 theorem compact_D4_cartan_of_finrank [IsSimple K L] (b : (IsKilling.rootSystem H).Base)
     (hL : finrank K L = 78) (hH : finrank K H = 6) (D : Fin 4 ↪ b.support)
     (hD : ∀ i j, b.cartanMatrix (D i) (D j) = CartanMatrix.D 4 i j) :

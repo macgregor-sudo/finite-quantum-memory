@@ -47,8 +47,9 @@ theorem low_fork_dominant_half (n : ℕ) (hn : n = 2 ∨ n = 3)
   · have := (Finset.mem_filter.mp hj).2; omega
   · rw [ha,h]; split_ifs <;> norm_num
 
-/-- On both exterior highest vectors the ordinary simple-coroot
-coordinates are the last and penultimate unit vectors, including D₂ and D₃. -/
+/-- On both exterior highest vectors the absolute simple-coroot
+coordinates are the last and penultimate unit vectors, including D₂ and D₃.
+Here "absolute" means of the complexified Lie algebra, not restricted. -/
 theorem low_fork_extremal_labels (n : ℕ) (hn : n = 2 ∨ n = 3) (i : Fin n) :
     let j : Fin n := ⟨n-1,by omega⟩
     let k : Fin n := ⟨n-2,by omega⟩

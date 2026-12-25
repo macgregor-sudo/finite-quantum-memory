@@ -25,7 +25,8 @@ theorem prefixBlockAmplification {L k : ℕ} (P Q : Distribution (Word A L))
   exact hb.trans (totalVariation_prefix_le _ _ _)
 
 open Filter Topology in
-/-- The finite-horizon lower bound tends to one, including the case of a unit block gap. -/
+/-- The lower bound at length `L` tends to one as `L` grows, including the case of a unit block
+gap. -/
 theorem blockLowerBound_tendsto_one {k : ℕ} (hk : 0 < k) {δ : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     Tendsto (fun L : ℕ => 1 - (1 - δ^2) ^ (((L/k : ℕ) : ℝ) / 2)) atTop (𝓝 1) := by
@@ -53,7 +54,7 @@ variable {S : Type*} [TopologicalSpace S] [CompactSpace S] [Nonempty S]
 
 /-- For compact, prefix-consistent classes of finite marginals, pointwise exact
 exclusion and closure under conditioning give one attained block gap for every start.
-The endpoint permits a different LPS at each horizon. -/
+The endpoint permits a different LPS at each length. -/
 theorem uniformVariationOfExclusion
     (P : ∀ n, S → Distribution (Word A n)) (Q : ∀ n, Set (Distribution (Word A n)))
     (hP : ∀ n, Continuous fun s => (P n s).mass)

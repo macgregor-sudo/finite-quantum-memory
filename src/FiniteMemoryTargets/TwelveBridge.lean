@@ -3,8 +3,8 @@ module
 public import FiniteMemoryTargets.RecordBridge
 public import FiniteMemory.Twelve.Main
 
-/-! Translate the Challenge statements on Albert cone lifts, Hankel-block ranks, Lemma 6.7 and
-Lemma 6.8 to the statements proved in `FiniteMemory.Twelve.Main`. -/
+/-! Translate the statement interface (Albert cone lifts, Hankel-block ranks, Lemma 6.7 and
+Lemma 6.8) to the statements proved in `FiniteMemory.Twelve.Main`. -/
 @[expose] public section
 noncomputable section
 namespace FiniteMemoryTargets

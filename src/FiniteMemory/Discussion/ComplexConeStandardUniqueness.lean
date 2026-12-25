@@ -22,7 +22,7 @@ local notation "T" => specialLinearDiagonalCartan (r+1) ℂ
 local notation "M" => Matrix I I ℂ
 local notation "N" => I → ℂ
 
-/-- Project onto the trace-zero Lie algebra by removing the scalar component. -/
+/-- Project onto the traceless Lie algebra by removing the scalar component. -/
 def generalLinearToSpecial : M →ₗ⁅ℂ⁆ SL where
   toFun A := ⟨A - (A.trace / (r+2 : ℂ)) • 1, by
     have hn : (r+2 : ℂ) ≠ 0 := by exact_mod_cast (show r+2 ≠ 0 by omega)

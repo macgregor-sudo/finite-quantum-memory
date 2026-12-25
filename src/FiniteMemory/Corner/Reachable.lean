@@ -33,7 +33,7 @@ theorem letter_mem_reachable (C : LinearModel p W) (a : A) {x : W} (hx : x ∈ C
     exact C.word_state_mem_reachable _
   exact hspan hx
 
-/-- A linear realization surjects onto the minimal realization from its reachable subspace. -/
+/-- A quasi-realization surjects onto the minimal quasi-realization from its reachable subspace. -/
 theorem exists_reachable_quotient (C : LinearModel p W) (L : LinearModel p V) (hL : L.Minimal) :
     ∃ q : C.reachable →ₗ[ℝ] V, Function.Surjective q ∧
       (∀ w, q ⟨C.wordMap w C.start, C.word_state_mem_reachable w⟩ = L.wordMap w L.start) ∧

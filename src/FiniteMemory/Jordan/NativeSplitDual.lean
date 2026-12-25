@@ -6,7 +6,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Algebra.Lie.Weights.InvariantForm
 public import TauCeti.Algebra.Lie.Killing.BaseChange
 
-/-! The split-plane dual is the Killing-orthogonal complement of the black root span. -/
+/-! Let the split plane be the span of the `H_a`. Its dual is the Killing-orthogonal complement of
+the span of the simple roots vanishing on it (black in the Satake diagram). -/
 
 @[expose] public section
 noncomputable section
@@ -45,7 +46,7 @@ local instance : IsKilling ℂ 𝔤C := by
   let : LieAlgebra.HasTrivialRadical ℝ data.reducedStructureLie := hasTrivialRadical_reducedStructureLie
   exact (TauCeti.isKilling_baseChange_iff ℝ ℂ data.reducedStructureLie).mpr inferInstance
 
-/-- The split frame plane viewed inside a containing complex Cartan. -/
+/-- The split plane viewed inside a containing complex Cartan. -/
 def splitPlaneInCartan (H : LieSubalgebra ℂ 𝔤C) : Submodule ℂ H :=
   (𝔞C).toSubmodule.comap H.toSubmodule.subtype
 
@@ -75,7 +76,8 @@ theorem dual_mem_annihilator_splitPlane_iff (H : LieSubalgebra ℂ 𝔤C) (hs : 
       exact (one_tmul_realPart_add_I_tmul_imaginaryPart _ x.val).symm
     rw [he, map_add, map_smul, h, h, smul_zero, add_zero]
 
-/-- Four independent absolute roots vanishing on the split plane span its annihilator. -/
+/-- Four linearly independent functionals on `H` vanishing on the split plane span its
+annihilator. -/
 theorem blackSpan_eq_splitPlane_annihilator (H : LieSubalgebra ℂ 𝔤C) (hs : 𝔞C ≤ H) (h6 : finrank ℂ H = 6)
     (β : Fin 4 → Dual ℂ H) (hi : LinearIndependent ℂ β)
     (hb : ∀ i a, β i (complexCartanSplitInclusion H hs a) = 0) :
@@ -89,7 +91,7 @@ theorem blackSpan_eq_splitPlane_annihilator (H : LieSubalgebra ℂ 𝔤C) (hs : 
     rw [finrank_span_eq_card hi, Fintype.card_fin]
     omega
 
-/-- The Killing image of the split plane is the orthogonal complement of the black simple roots. -/
+/-- The Killing image of the split plane is the orthogonal complement of the span of the `β i`. -/
 theorem splitDual_eq_orthogonal_blackSpan (H : LieSubalgebra ℂ 𝔤C) [H.IsCartanSubalgebra]
     (hs : 𝔞C ≤ H) (h6 : finrank ℂ H = 6) (β : Fin 4 → Dual ℂ H) (hi : LinearIndependent ℂ β)
     (hb : ∀ i a, β i (complexCartanSplitInclusion H hs a) = 0) :
@@ -200,7 +202,8 @@ def splitKillingDualRestrictEquiv (H : LieSubalgebra ℂ 𝔤C) [H.IsCartanSubal
   change finrank ℂ (S.map (cartanEquivDual H).toLinearMap) = finrank ℂ (Dual ℂ S)
   exact ((cartanEquivDual H).finrank_map_eq S).trans Subspace.dual_finrank_eq.symm
 
-/-- Restriction identifies the orthogonal complement of the black root span with the split dual. -/
+/-- Restriction identifies the orthogonal complement of the span of the `β i` with the dual of the
+split plane. -/
 def orthogonalBlackSpanRestrictEquiv (H : LieSubalgebra ℂ 𝔤C) [H.IsCartanSubalgebra]
     (hs : 𝔞C ≤ H) (h6 : finrank ℂ H = 6) (β : Fin 4 → Dual ℂ H) (hi : LinearIndependent ℂ β)
     (hb : ∀ i a, β i (complexCartanSplitInclusion H hs a) = 0) :

@@ -77,7 +77,8 @@ theorem isAlbertCone_interiorCone_iff (J : EuclideanJordanData E) :
       rw [EuclideanJordanData.interiorCone, EuclideanJordanData.interiorCone, H.preimage_interior, hC]
     exact ⟨f, fun x => Set.ext_iff.mp hInt x⟩
 
-/-- A geometric cone presented by a simple Euclidean Jordan product on its carrier. -/
+/-- A presentation of `Ω` as the interior of the cone of squares of a simple Euclidean Jordan
+product of rank at least two. -/
 structure ConePresentation (Ω : Set E) where
   jordan : EuclideanJordanData E
   same_interior : jordan.interiorCone = Ω

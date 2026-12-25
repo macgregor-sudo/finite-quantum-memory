@@ -59,8 +59,8 @@ theorem congruencePair_mul {R : Submodule ℝ A} {Q : A →ₗ[ℝ] V}
   rw [congruenceLinear_mul, mul_apply_eq_comp, ← (hw x hx).2]
   exact h
 
-/-- The model operator of a pair of an invertible congruence matrix and an invertible
-model operator. -/
+/-- The second member of a pair of an invertible congruence matrix and an invertible operator on
+`V`, the space of the quasi-realization. -/
 def congruenceGraphProjection : (A × (V →L[ℝ] V))ˣ →* (V →L[ℝ] V)ˣ :=
   Units.map (RingHom.snd A (V →L[ℝ] V)).toMonoidHom
 
@@ -162,7 +162,7 @@ theorem hasDerivAt_exp_congruence (a x : A) :
     (hA.mul_const x).mul hS
 
 /-- Differentiating the genuine exponential-line intertwining gives the block congruence
-generator on the reachable subspace and its model quotient. -/
+generator on the reachable subspace and the operator it induces on `V`. -/
 theorem congruenceTangent_intertwines (R : Submodule ℝ A) (Q : A →ₗ[ℝ] V)
     (a : A) (B : V →L[ℝ] V)
     (h : ∀ t : ℝ, congruencePair R Q (exp (t • a), exp (t • B))) :

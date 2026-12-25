@@ -17,8 +17,8 @@ private theorem prefixDistribution_cast {N : ℕ} {D : Bonds N}
   subst n
   rfl
 
-/-- Every allowed next-block conditional of a dimension-bounded comparison
-function is a comparison function at the block length with the same bound. -/
+/-- If an LPS of bond dimension at most `d` reproduces a distribution on words, then one with the
+same bound reproduces each distribution of the next block given a prefix of positive probability. -/
 theorem stableNextBlock_chainComparators {d : ℕ} (hd : 0 < d) :
     StableNextBlock (fun n => chainComparators A n d) := by
   intro L k P hP _ j u hp
@@ -64,7 +64,8 @@ section
 variable {S : Type*} [TopologicalSpace S] [CompactSpace S] [Nonempty S] [Nonempty A]
 
 /-- The class of normalized LPS in CP form of bounded bond dimension admits the uniform
-bound on the whole process, given exact exclusion and block conditioning for the target family. -/
+bound on the whole process, given that for every start there is a length at which no such
+LPS reproduces the marginal, and that the marginals are closed under conditioning on a block. -/
 theorem uniformVariationOf_chainExclusion (P : ∀ n, S → Distribution (Word A n))
     {d : ℕ} (hd : 0 < d) (hP : ∀ n, Continuous fun s => (P n s).mass)
     (hPdrop : ∀ n s, dropLast (P (n+1) s) = P n s)

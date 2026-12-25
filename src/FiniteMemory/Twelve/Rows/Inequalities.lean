@@ -5,22 +5,29 @@ public import FiniteMemory.Twelve.Rows.RealPoint
 public import FiniteMemory.Twelve.Rows.HessianColumns
 
 /-!
-Inequalities (I1)–(I3) of step 6 of the proof of Theorem 6.9, and their real analogues in
-Proposition 7.1, in a pointwise linear form.
+Inequalities (I1)–(I3) for step 6 of the proof of Theorem 6.9, and their real analogues for
+Proposition 7.1, in a pointwise linear form. The labels (I1)–(I4) and the letter `μ` are names used
+in this package, not in the paper.
 
 Objects, for `H : HessianData` and a half-spin model `M`:
 * `R = Rsp H ⊆ (ℂ¹⁶)^j`, the span of the row forms `ξ_y` (`ξ_y` has `s`-th column
   `k ↦ ∑_a y_a D(e_k)_{a s}`), `ϱ = dim R ≤ m`;
 * `K_n ξ = (n · ξ_s)_s` and `R_n = ker (K_n|_R)`;
-* `α` = least `dim R_n` over nonzero null `n` (maximal rank of `K_n|_R` on the cone);
+* `α` = least `dim R_n` over nonzero null `n` (maximal rank of `K_n|_R` on the null quadric);
 * `Inc n ξ`: `n` nonzero null with `dim R_n = α`, `0 ≠ ξ ∈ R_n`;
 * `μ` = greatest column rank of `ξ` over `Inc`, `ν` = least `dim Ann ξ` over `Inc`.
 
-The printed proof uses generic values on an irreducible incidence variety; these extremal values
-replace them. Proved here: (1) `9 + α ≤ ϱ + ν` (tangent form), (2) `4 ≤ α μ` (`8` for real data)
-from (♠) at a real point of maximal rank, (3) `μ ≤ 2^(4-ν)` from fact (iv), and `1 ≤ ν ≤ 5`,
-`μ ≤ j`, `ϱ ≤ m`. `rowsBound_of_spinorFacts` takes (I4) of step 7 as the hypothesis
-`CodimTwo`, proved in `FiniteMemory.Twelve.CodimensionTwo`.
+In the paper `α` is the constant `dim R_n` on a nonempty Zariski-open set of null directions, and
+`ν` is the least `dim Ann ξ` on `Y`, the closure in `ℙ(R)` of the image of the pairs `([n], [ξ])`
+over that set. These are the same numbers as the extremal values here. The paper gets (I1) by
+counting the pairs by direction and by row. It uses (I2) and (I3) without naming them: at a real
+point the `α` rows of a basis of `R_n` together supply four independent values by (♠), and fact
+(iv) bounds the rank of each row.
+
+Proved here: (I1) `9 + α ≤ ϱ + ν` (tangent form), (I2) `4 ≤ α μ` (`8` for real data) from (♠) at a
+real point of maximal rank, (I3) `μ ≤ 2^(4-ν)` from fact (iv), and `1 ≤ ν ≤ 5`, `μ ≤ j`, `ϱ ≤ m`.
+`rowsBound_of_spinorFacts` takes (I4) for step 7 as the hypothesis `CodimTwo`, proved in
+`FiniteMemory.Twelve.CodimensionTwo`.
 -/
 
 @[expose] public section
@@ -74,7 +81,7 @@ def NullNZ (n : SpinVec) : Prop := n ≠ 0 ∧ qform n = 0
 /-- `dim R_n`. -/
 def kerdim (n : SpinVec) : ℕ := finrank ℂ (LinearMap.ker (Kfam H M n))
 
-/-- `α`: the least `dim R_n` on the punctured cone. -/
+/-- `α`: the least `dim R_n` over nonzero null `n`. -/
 def alpha : ℕ := sInf {d | ∃ n, NullNZ n ∧ kerdim H M n = d}
 
 /-- The incidence: `n` of maximal rank, `0 ≠ ξ ∈ R_n`. -/
@@ -99,9 +106,9 @@ def nu : ℕ := sInf (nuSet H M)
 
 end defs
 
-/-- Step 7, (I4), as an explicit hypothesis: when `α, ν ≥ 2`, the incidence has
-codimension at least two in the tangent count, `11 + α ≤ ϱ + ν`.  (The paper's `α, ν` are the
-generic values on the incidence variety, which are the extremal values `alpha`, `nu` used here.) -/
+/-- (I4), for step 7, as an explicit hypothesis: `11 + α ≤ ϱ + ν` when `α, ν ≥ 2`. The paper proves
+`dim Y ≤ ϱ − 3` in this case, for the closure `Y` in `ℙ(R)` of the image of the incidence; together
+with its count `8 + α − ν ≤ dim Y` this is the same inequality. -/
 def CodimTwo : Prop :=
   ∀ (H : HessianData) (M : HalfSpinModel), M.MatchesGamma → M.FactI → M.FactII → M.FactIII →
     M.FactIV → 2 ≤ H.j → 2 ≤ alpha H M → 2 ≤ nu H M → 11 + alpha H M ≤ rho H + nu H M
@@ -165,7 +172,7 @@ theorem hmax {n : SpinVec} (hk : kerdim H M n = alpha H M) :
     have h3 := rank_add_kerdim H M n'
     omega
 
-/-- A real unit point `(1, t, m)` of maximal rank. -/
+/-- A real point `(1, t, m)`, `t² + |m|² = 1`, of maximal rank. -/
 theorem exists_real_max :
     ∃ t : ℝ, ∃ m : Octonion, t ^ 2 + octNormSq m = 1 ∧ kerdim H M (realVec t m) = alpha H M := by
   obtain ⟨n, hn, hk⟩ := alpha_spec H M
@@ -244,7 +251,8 @@ theorem colspan_bound {n : SpinVec} (hn : NullNZ n) (hk : kerdim H M n = alpha H
   have h4 : finrank ℂ Kn * mu H M = alpha H M * mu H M := by rw [hKn]
   exact h1.trans (h3.trans h4.le)
 
-/-- Inequality (I2) from (♠): `c ≤ α μ` whenever every real unit point gives `c ≤ dim span c_{is}`. -/
+/-- Inequality (I2) from (♠): `c ≤ α μ` whenever every real point `(1, 𝐧)`, `𝐧 ∈ S⁸`, gives
+`c ≤ dim span c_{is}`. -/
 theorem ineq_two (hM : M.MatchesGamma) (c : ℕ)
     (hc : ∀ t m, t ^ 2 + octNormSq m = 1 →
       c ≤ finrank ℂ (Submodule.span ℂ (Set.range (cvec H t m)))) :

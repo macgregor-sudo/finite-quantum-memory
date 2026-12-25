@@ -87,8 +87,9 @@ theorem complexifiedAmplitudes_irreducible (hJ : J.IsSimple) (W : Submodule ℂ 
     have h := hW (1 ⊗ₜ[ℝ] Z)
     rwa [(C.complexifiedAmplitudes_tmul hJ 1 Z).2, one_smul] at h
 
-/-- The first coordinate vector realizes both ordinary highest labels in the
-same positive system and with the same restricted half-weight. -/
+/-- The first coordinate vector realizes both absolute highest weights in the
+same positive system and with the same restricted half-weight. Absolute weights are those of the
+complexified Lie algebra, not the restricted ones. -/
 theorem complexCone_highestVector_witnesses (hJ : J.IsSimple) :
     let G := C.complexConeLieComplexification hJ (by omega)
     let s := C.standardComplexifiedAmplitude hJ

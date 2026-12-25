@@ -15,7 +15,7 @@ The averaged letter operators carry atoms off every extreme ray. Two successive 
 then carry each state into the interior of the Albert cone, so the polytope criterion
 `classicalFamily_of_twoStepInterior` applies, as in `hidden_generating_classical` for binary
 settings. The argument uses two facts proved from the exact rational frame coordinates. The
-three atoms with a given outcome have pairwise overlaps different from `0` and `1`, and
+three atoms with a given outcome have pairwise trace products different from `0` and `1`, and
 no atom is orthogonal to all three.
 -/
 
@@ -30,7 +30,7 @@ open Chains AlbertSequential AlbertSequential.NativeAnalysis AlbertSequential.Fi
 open FiniteMemory.Albert FiniteMemory.Jordan
 
 /-- With the setting unrecorded, each outcome operator sums the three letter operators
-that already carry the setting weight `1/3`. -/
+that already carry the setting probability `1/3`. -/
 def erasedNineLetterMap (o : Fin 3) : Module.End ℝ Albert :=
   albertOutcomeLetter nineLetterMap (Prod.snd : NineLetter → Fin 3) o
 
@@ -216,7 +216,7 @@ theorem quadraticMap_unit_add_atom (c x : Albert) (hc : IsAtom c) :
   rw [h, NativeAnalysis.quadraticMap_atom c x hc]
   norm_num
 
-/-- If finitely many atoms have pairwise nonzero overlaps, are pairwise distinct and have no common
+/-- If three atoms have pairwise nonzero trace products, are pairwise distinct and have no common
 orthogonal atom, then `x ↦ ∑ Q_{e+c_s} x` sends no atom onto an extreme ray. -/
 theorem sum_quadratic_atom_not_ray (c : Fin 3 → Albert) (hc : ∀ s, IsAtom (c s))
     (hOverlap : ∀ s t, s ≠ t → tracePairing (c s) (c t) ≠ 0)

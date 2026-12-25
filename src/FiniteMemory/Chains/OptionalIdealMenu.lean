@@ -77,8 +77,8 @@ def mixedRecordedLetter {m n : ℕ} (F : Fin m → UnsharpSetting) (G : Fin n �
   | .inl a => recordedMenuLetter F γ a
   | .inr a => θ a.1 • (G a.1).update a.2
 
-/-- A set of settings keeps both strict and optional ideal outcomes with their original
-setting weights, and has exactly the random-setting update. -/
+/-- A set of settings keeps both unsharp and optional ideal outcomes with their original
+setting probabilities, and has exactly the random-setting update. -/
 def mixedRecordedAlbertLetterSystem {m n : ℕ}
     (F : Fin m → UnsharpSetting) (G : Fin n → IdealSetting)
     (γ : Fin m → ℝ) (θ : Fin n → ℝ) (hγ : ∀ j, 0 < γ j) (hθ : ∀ j, 0 < θ j)
@@ -149,7 +149,7 @@ theorem distribution_dropLast (M : AlbertLetterSystem A) (ρ : AlbertDensity) (L
 
 end AlbertLetterSystem
 
-/-- The setting weight attached to each recorded letter. -/
+/-- The setting coefficient attached to each recorded letter. -/
 def mixedMenuWeight {m n : ℕ} {F : Fin m → UnsharpSetting} {G : Fin n → IdealSetting}
     (γ : Fin m → ℝ) (θ : Fin n → ℝ) : MixedMenuLetter F G → ℝ
   | .inl a => γ a.1
@@ -182,7 +182,8 @@ private theorem wordMap_scaled_ofFn {A : Type*} (T : A → Module.End ℝ Albert
     simp only [List.ofFn_succ, wordMap_cons, ih, smul_mul_smul, Fin.prod_univ_succ]
     rw [mul_comm]
 
-/-- Feeding the marginal for a prescribed sequence of settings independent positive setting weights gives exactly
+/-- Feeding the marginal for a prescribed sequence of settings independent positive setting
+probabilities gives exactly
 its recorded random-setting marginal, including optional ideal outcomes. -/
 theorem mixedRecorded_distribution_eq_weighted {m n : ℕ} (F : Fin m → UnsharpSetting)
     (G : Fin n → IdealSetting) (γ : Fin m → ℝ) (θ : Fin n → ℝ)

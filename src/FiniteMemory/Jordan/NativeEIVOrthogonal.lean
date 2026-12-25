@@ -3,7 +3,8 @@ module
 public import FiniteMemory.Jordan.NativeSplitDual
 public import FiniteMemory.Jordan.NativeEIV
 
-/-! The split dual for the numbered ordinary EIV diagram. -/
+/-! The dual of the split plane for the numbered absolute E IV diagram. The split plane is the span
+of the `H_a`; the absolute diagram is that of the complexified Lie algebra. -/
 
 @[expose] public section
 noncomputable section
@@ -52,7 +53,7 @@ theorem blackEIVRoots_linearIndependent {H : LieSubalgebra ℂ 𝔤C} [H.IsCarta
     LinearIndependent ℂ (blackEIVRoots b label) :=
   b.linearIndepOn_root.comp _ (label.symm.injective.comp blackEIVIndex.injective)
 
-/-- In a labelled EIV basis of the complex algebra, restriction sends the orthogonal
+/-- In a labelled E IV basis of the complex algebra, restriction sends the orthogonal
 complement of the four black simple roots isomorphically to the dual of the split plane. -/
 def eivOrthogonalRestriction {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra]
     (hH : finrank ℂ H = 6) (hs : complexifySubalgebra standardFrame.splitCartan ≤ H)
@@ -67,8 +68,9 @@ def eivOrthogonalRestriction {H : LieSubalgebra ℂ 𝔤C} [H.IsCartanSubalgebra
   rw [hR, label.apply_symm_apply, ite_eq_right (blackEIVIndex_ne_zero i), ite_eq_right (blackEIVIndex_ne_five i)]
 
 set_option maxHeartbeats 1000000 in
-/-- In the EIV diagram, the two white simple roots restrict to the two simple
-restricted roots, and the orthogonal complement of the four black roots is the split dual. -/
+/-- In the E IV diagram, the two white simple roots restrict to the two simple
+restricted roots, and the orthogonal complement of the four black roots is the dual of
+the split plane. -/
 theorem exists_native_eiv_with_orthogonal_split_dual :
     ∃ (H : LieSubalgebra ℂ 𝔤C) (_c : H.IsCartanSubalgebra)
       (hs : complexifySubalgebra standardFrame.splitCartan ≤ H), finrank ℂ H = 6 ∧

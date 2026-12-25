@@ -55,7 +55,8 @@ theorem futureEffect_nil [Fintype A] (R : TwoSidedChoiData A d)
   rw [RectCPMap.trace_duality]
   rfl
 
-/-- Future effects compose with the earlier branch adjoint in chronological order. -/
+/-- The future effect of `u ++ v` is the adjoint of the map of the word `u` applied to the future
+effect of `v` at the later position. -/
 theorem futureEffect_append [Fintype A] (R : TwoSidedChoiData A d)
     (hR : IsNormalizedFiniteCPModel R) (s : ℤ) (u v : List A) :
     futureEffect R hR s (u++v) =

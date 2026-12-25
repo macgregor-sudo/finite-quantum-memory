@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] (J : EuclideanJordanData E)
 local notation "L" => J.product.product
 
-/-- A linear subspace invariant under the reduced group `G` is a Jordan ideal. -/
+/-- A linear subspace invariant under the group `G` is a Jordan ideal. -/
 theorem invariantSubmodule_isIdeal (hJ : J.IsSimple) (W : Submodule ℝ E)
     (hW : ∀ g ∈ J.coneGroup, Set.MapsTo (g : End ℝ E) W W) :
     J.product.IsJordanIdeal W := by
@@ -45,7 +45,7 @@ theorem invariantSubmodule_isIdeal (hJ : J.IsSimple) (W : Submodule ℝ E)
 
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] {p : WordLaw A}
 
-/-- Zariski-dense units in the reduced group `G` force both word spans to be
+/-- Zariski-dense units in the group `G` force both word spans to be
 full. -/
 theorem wordModel_minimal_of_dense (hJ : J.IsSimple) (b : Basis ι ℝ E)
     (M : LinearModel p E) (hdense : M.DenseWordUnitsIn b J.coneGroup) : M.Minimal := by

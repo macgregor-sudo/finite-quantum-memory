@@ -107,7 +107,8 @@ theorem exists_chainFits {L : ℕ} (hL : 1 ≤ L) (p : Word A L → ℝ) (hp : �
     exact ⟨(prefixBonds A L).maxDim, _, prefixRecordingChain p hp, le_rfl,
       prefixRecordingChain_reproduces p hp⟩
 
-/-- The least upper bound on bond dimensions attained by an LPS in CP form reproducing the marginal. -/
+/-- The puri-rank of a nonnegative function `p` on words of length `L`: the least `d` such that an
+LPS in CP form with bond dimensions at most `d` reproduces `p`. -/
 noncomputable def leastBond {L : ℕ} (hL : 1 ≤ L) (p : Word A L → ℝ) (hp : ∀ w, 0 ≤ p w) : ℕ := by
   classical
   exact Nat.find (exists_chainFits hL p hp)

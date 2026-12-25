@@ -14,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {J : EuclideanJordanData E} {r : ℕ} (F : J.Frame r)
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
-/-- Native Peirce sl₂ triples make each coroot diagonalizable with integral spectrum,
+/-- The Peirce sl₂ triples make each coroot diagonalizable with integral spectrum,
 even when the given Lie action is only real-linear. -/
 theorem difference_spectrum (hJ : J.IsSimple) (s : J.reducedStructureLie →ₗ⁅ℝ⁆ End ℂ V)
     (i j : Fin r) :

@@ -12,7 +12,7 @@ Step 2 of the proof of Theorem 6.9, part 1: a semialgebraic psd section of a lif
 atom chart, analytic on a nonempty open set of chart parameters.
 
 The set of pairs `(t, X)` (chart parameter `t ∈ ℝ¹⁶`, `X` psd in the slice with `χ X` the atom
-`atomChart t`) is semialgebraic. Semialgebraic selection gives a section, and generic analyticity
+`atomChart t`) is semialgebraic. Semialgebraic choice gives a section, and generic analyticity
 of semialgebraic functions gives a nonempty open set where it is analytic. Both results are taken
 from the included PaperLib files under `FiniteMemory/Twelve/Vendor/`.
 -/
@@ -79,7 +79,7 @@ end IsPolyFun
 variable {E F G : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
   [AddCommGroup G] [Module ℝ G]
 
-/-- A vector-valued function whose every linear functional is polynomial. -/
+/-- A vector-valued function whose composition with every linear functional is polynomial. -/
 def IsPolyMap (h : (ι → ℝ) → E) : Prop := ∀ ℓ : E →ₗ[ℝ] ℝ, IsPolyFun (fun x => ℓ (h x))
 
 namespace IsPolyMap

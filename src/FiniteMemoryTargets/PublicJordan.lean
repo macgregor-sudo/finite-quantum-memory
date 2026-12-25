@@ -3,7 +3,8 @@ module
 public import FiniteMemoryTargets.JordanCoordinates
 public import FiniteMemory.Jordan.Speciality
 
-/-! The finite coordinate algebra of the Challenge on its Euclidean Hilbert carrier. -/
+/-! The coordinate algebra of the statement interface, on Euclidean space with the standard inner
+product. -/
 
 @[expose] public section
 noncomputable section

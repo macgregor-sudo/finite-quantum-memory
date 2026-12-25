@@ -3,12 +3,15 @@ module
 public import FiniteMemory.Twelve.CodimensionTwo.RichPoint
 
 /-!
-Step 7 of the proof of Theorem 6.9 (codimension two): (I4), `11 + α ≤ ϱ + ν` when
-`α, ν ≥ 2`, as `Codim.codimTwo : Rows.CodimTwo`.
+Step 7 of the proof of Theorem 6.9 (codimension at least two): `11 + α ≤ ϱ + ν` when `α, ν ≥ 2`,
+called (I4) in this package, as `Codim.codimTwo : Rows.CodimTwo`.
 
-The printed proof bounds the dimension of the image `Y` of an incidence variety and uses a degree
-argument for a hypersurface. The proof here works with polynomial curves, tangent spaces and fact
-(iii). Assume `ϱ + ν ≤ 10 + α`. By `glue`, `Bs` maps `Hsp × Hsp` into a line `ℂ N`. Take the rich
+The printed proof bounds the dimension of `Y`, the closure in `ℙ(R)` of the image of the pairs
+`([n], [ξ])`, by a count of the values `ξ(v)` and a degree argument for a hypersurface. The proof
+here works with polynomial curves, tangent spaces and fact (iii). Notation of `Rows.Inequalities`
+and `TangentSpaces`; a good point is a point of the incidence where the annihilator has least
+dimension.
+Assume `ϱ + ν ≤ 10 + α`. By `glue`, `Bs` maps `Hsp × Hsp` into a line `ℂ N`. Take the rich
 good point `(n, ξ)` of `rich`, `s = ev ξ ≠ 0`.
 
 * `caseZero` (`g = 0` on `Hsp`): `L = ev(Hsp)` consists of pure spinors and `0`, so `dim L ≤ 5`
@@ -201,7 +204,7 @@ theorem caseLine (hθ1 : ∀ s, M.act (Bθ s s) s = 0) (hc : rho H + nu H M ≤ 
 
 end cases
 
-/-- Step 7, (I4): `11 + α ≤ ϱ + ν` when `α, ν ≥ 2`. -/
+/-- (I4), for step 7: `11 + α ≤ ϱ + ν` when `α, ν ≥ 2`. -/
 theorem codimTwo : CodimTwo := by
   intro H M hM hI hII hIII _hIV _hj hα hν
   obtain ⟨Bθ, hθ1, hθ2⟩ := hII

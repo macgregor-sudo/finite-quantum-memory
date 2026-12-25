@@ -4,9 +4,9 @@ public import FiniteMemory.Jordan.NativeSlots
 public import FiniteMemory.Jordan.RepresentationCandidate
 public import AlbertExceptionality
 
-/-! The associated map of a Lie algebra homomorphism, on the real trace carrier, can be tested
-against Albert's theorem as proved in the `albert-sequential-measurements` dependency on that
-dependency's own Albert coordinates. -/
+/-! The associated map of a Lie algebra homomorphism, on the Albert algebra with its trace inner
+product, can be tested against Albert's theorem as proved in the `albert-sequential-measurements`
+dependency on that dependency's own Albert coordinates. -/
 
 @[expose] public section
 noncomputable section

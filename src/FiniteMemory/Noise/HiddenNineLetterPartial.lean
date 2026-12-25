@@ -53,7 +53,7 @@ theorem disclose_zero_hidden_eq_relabel {A B : Type*} [Fintype A] [Fintype B] {L
   intro t _
   simp [relabelKernel]
 
-/-- At any state and horizon `L`, with independent recording probabilities
+/-- At any state and length `L`, with independent recording probabilities
 `β t ∈ [0,1]`, total variation from the process with no settings recorded is
 `1 - ∏ (1 - β t)`, at most `∑ β t`. The latter process is supported on words without
 setting labels, where it equals the outcome marginal. -/

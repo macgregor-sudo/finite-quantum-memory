@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (iota : ∀ a : Fin n → ℝ, (∑ i, a i = 0) → H)
   (hn : 0 < n)
 
-/-- A finite irreducible complex representation with highest restricted weight `t₁`.
-The complex inner product supplies a carrier and may be arbitrary. -/
+/-- A finite-dimensional irreducible complex representation whose highest weight takes `H_a` to
+`a₁`. The complex inner product supplies a carrier and may be arbitrary. -/
 structure HalfWeightAmplitude (d : ℕ) where
   carrier : Type
   [normed : NormedAddCommGroup carrier]
@@ -43,8 +43,9 @@ include hiota hchamber
 
 set_option maxHeartbeats 700000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- An arbitrary faithful matrix embedding of size `d` supplies a half-weight
-irreducible of size at most `d`, without a function on words or a realization hypothesis. -/
+/-- An arbitrary Jordan representation (faithful and unital, by Hermitian matrices) of size `d`
+supplies a half-weight irreducible of size at most `d`, without a function on words or a CP
+realization. -/
 theorem exists_halfWeightAmplitude_of_embedding (hJ : J.IsSimple) {d : ℕ}
     (j : FaithfulHermitianJordanEmbedding J.product d) :
     ∃ m ≤ d, Nonempty (HalfWeightAmplitude base iota hn m) := by
@@ -76,7 +77,7 @@ theorem exists_halfWeightAmplitude_of_embedding (hJ : J.IsSimple) {d : ℕ}
 
 variable {base iota hn} in
 set_option backward.isDefEq.respectTransparency false in
-/-- The faithful embedding obtained from a half-weight irreducible has exactly its dimension. -/
+/-- The Jordan representation obtained from a half-weight irreducible has exactly its dimension. -/
 theorem HalfWeightAmplitude.embedding {d : ℕ} (A : HalfWeightAmplitude base iota hn d)
     (hr : 2 ≤ n) (hJ : J.IsSimple) : Nonempty (FaithfulHermitianJordanEmbedding J.product d) := by
   let : NormedAddCommGroup A.carrier := A.normed
@@ -85,8 +86,8 @@ theorem HalfWeightAmplitude.embedding {d : ℕ} (A : HalfWeightAmplitude base io
   exact A.dimension ▸ F.faithfulEmbedding_of_firstHighest A.action base iota hr hJ hiota hchamber
     A.firstHighest
 
-/-- A half-weight irreducible exists precisely when the algebra has a faithful
-unital Hermitian matrix embedding. -/
+/-- A half-weight irreducible exists precisely when the algebra has a
+Jordan representation. -/
 theorem exists_halfWeightAmplitude_iff_faithfulEmbedding (hr : 2 ≤ n) (hJ : J.IsSimple) :
     (∃ d, Nonempty (HalfWeightAmplitude base iota hn d)) ↔
       ∃ d, Nonempty (FaithfulHermitianJordanEmbedding J.product d) := by
@@ -115,7 +116,7 @@ theorem inf_halfWeightAmplitude_eq_inf_faithfulEmbedding (hr : 2 ≤ n) (hJ : J.
 
 set_option maxHeartbeats 650000 in
 /-- A finite size minimizes irreducible half-weight dimensions exactly when it minimizes
-faithful Hermitian embedding sizes. -/
+the sizes of Jordan representations. -/
 theorem isLeast_halfWeightAmplitude_iff_isLeast_faithfulEmbedding (hr : 2 ≤ n) (hJ : J.IsSimple) (d : ℕ) :
     IsLeast {m | Nonempty (HalfWeightAmplitude base iota hn m)} d ↔
       IsLeast {m | Nonempty (FaithfulHermitianJordanEmbedding J.product m)} d := by

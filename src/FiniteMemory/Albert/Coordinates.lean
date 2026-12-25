@@ -5,7 +5,8 @@ public import AcceptedRootAtomAdapter
 public import NativeHankelRank
 public import NativeAtomSpanning
 
-/-! Cyclic and lexicographic upper-slot coordinates for the Albert algebra from `albert-sequential-measurements`. -/
+/-! Cyclic and lexicographic coordinates of the upper off-diagonal entries for the Albert algebra
+from `albert-sequential-measurements`. -/
 
 @[expose] public section
 noncomputable section

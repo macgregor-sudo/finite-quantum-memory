@@ -7,9 +7,10 @@ Step 9 of the proof of Theorem 6.9 (Hankel blocks): `cuts_of_lowerBound`, Theore
 bound of Theorem 6.9(1).
 
 Every Hankel block has a psd factorization of size twelve (`FiniteMemoryTargets.record_cut`).
-Conversely, psd factorizations pass to Hankel blocks with shorter word lengths (sum the first letter
-of the prefix out by stationarity, the last letter of the suffix by normalization), and if every
-square Hankel block had one of size `d` the Albert cone would have a projected complex psd lift of
+The rows of a block are indexed by the prefix (the past word), its columns by the suffix (the future
+word). Conversely, psd factorizations pass to Hankel blocks with shorter word lengths (sum the
+first letter of the prefix out by stationarity, the last letter of the suffix by normalization), and
+if every square Hankel block had one of size `d` the Albert cone would have a complex psd lift of
 size `d` (`CutsAux.lift_of_cuts`). So each `d < 12` fails at some square Hankel block, hence at
 every Hankel block with longer prefixes and suffixes.
 -/

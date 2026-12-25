@@ -92,7 +92,7 @@ private theorem integral_orbit_val (i : Fin 3) :
     (∫ p : AlbertAtomSpace, p.val ∂albertDiagonalAtomOrbit i) = ∫ g, (g • nativeDiagonalAtom i).val ∂albertAutomorphismHaar :=
   integral_map (measurable_orbit i).aemeasurable continuous_subtype_val.aestronglyMeasurable
 
-/-- The invariant pure-state ensemble has the tracial state as its barycenter. -/
+/-- The invariant pure-state ensemble has the maximally mixed state `e/3` as its barycenter. -/
 theorem invariantAlbertPureMeasure_barycenter :
     (∫ p : AlbertAtomSpace, p.val ∂invariantAlbertPureMeasure) = tracialStart := by
   let m := ∫ p : AlbertAtomSpace, p.val ∂invariantAlbertPureMeasure
@@ -146,7 +146,7 @@ theorem nineLetter_pureTrajectories_emission_normalized (p : AlbertAtomSpace) :
   ⟨fun a => (nineLetter_pureStep a p.val p.property).1,
     (nineLetterMap_trace_sum p.val).trans p.property.2⟩
 
-/-- The tracial nine-letter process is the average of the pure-state trajectory processes. -/
+/-- The nine-letter process from `e/3` is the average of the pure-state trajectory processes. -/
 theorem nineLetterLaw_eq_invariantPureTrajectories (w : List NineLetter) :
     nineLetterLaw w = ∫ p : AlbertAtomSpace, pureTrajectoryWord nineLetterMap w p.val
       ∂invariantAlbertPureMeasure := by

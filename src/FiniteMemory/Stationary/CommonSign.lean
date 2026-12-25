@@ -158,8 +158,8 @@ theorem exists_common_interior_sign (hJ : J.IsSimple) (b : Basis ι ℝ E)
     exact J.smul_mem_interiorCone hzint hsc
   exact ⟨s, u, hs, hstart, hu, fun y => (hf_apply y).symm.trans (huEval y).symm⟩
 
-/-- A faithful unital Hermitian Jordan embedding gives a normalized stationary finite
-CP realization of the same function on words in the dimension of the embedding. -/
+/-- A Jordan representation (faithful and unital, by Hermitian matrices) gives a normalized
+stationary CP realization of the same function on words, of dimension equal to its size. -/
 theorem exists_normalized_stationary_of_dense_embedding {d : ℕ}
     (j : FaithfulHermitianJordanEmbedding J.product d) (hJ : J.IsSimple) (b : Basis ι ℝ E)
     (hdense : L.DenseWordUnitsIn b J.coneGroup)

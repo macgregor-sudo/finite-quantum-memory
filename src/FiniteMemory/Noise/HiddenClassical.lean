@@ -103,7 +103,9 @@ theorem classicalFamily_of_invariantHull {A V : Type*}
     rw [← eval_trace, eval_word, hπ]
     rfl
 
-/-- A common two-step strict region for all outcomes is sufficient for a nonnegative realization. -/
+/-- If each letter keeps `τ` positive on a compact set of starts and the letters together preserve
+`τ`, it suffices for a nonnegative realization that every two letters carry this set into one open
+set whose elements, normalized by `τ`, lie in the compact set. -/
 theorem classicalFamily_of_twoStepInterior {A V : Type*}
     [Fintype A] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (τ : V →L[ℝ] ℝ) (H : A → V →L[ℝ] V)

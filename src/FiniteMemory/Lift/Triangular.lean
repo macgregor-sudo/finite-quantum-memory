@@ -2,7 +2,7 @@ module
 
 public import FiniteMemory.Lift.SlicePolarization
 
-/-! The upper triangular octonionic shear on the literal lift blocks. -/
+/-! The upper triangular octonionic shear on the lift blocks. -/
 
 @[expose] public section
 noncomputable section
@@ -31,8 +31,8 @@ theorem blockA_smul (t : ℝ) (x : Octonion) (j : Fin 7) (k : Fin 4) :
     blockA (t • x) j k = (t : ℂ) * blockA x j k := by
   simp only [blockA, octonionMul_smul_right, rowC_smul]
 
-/-- The shear is the chronological update of the two octonion
-coordinates in the real-pivot Gram factor. -/
+/-- The shear changes the two octonion coordinates `w`, `v` of the Gram factor
+`rankOneX w v t`. The last coordinate `t` is real (the real pivot). -/
 theorem triangularShear_mul_rankOneX (u z y w v : Octonion) (t : ℝ) :
     triangularShear u z y * rankOneX w v t =
       rankOneX (w + octonionMul u v + t • z) (v + t • y) t := by
@@ -64,7 +64,8 @@ theorem triangularShear_mul_rankOneX (u z y w v : Octonion) (t : ℝ) :
       simp [Ne.symm hc]
     · simp
 
-/-- Congruence lifts every elementary row shear on the generating dyads. -/
+/-- Congruence lifts every elementary row shear on the generators, which represent rank-one
+elements `xx*`. -/
 theorem triangularShear_rankOneR (u z y w v : Octonion) (t : ℝ) :
     triangularShear u z y * rankOneR w v t * (triangularShear u z y)ᴴ =
       rankOneR (w + octonionMul u v + t • z) (v + t • y) t := by
@@ -88,7 +89,8 @@ theorem rowB_smul (t : ℝ) (u : Octonion) (j : Fin 7) :
     rowB (t • u) j = (t : ℂ) * rowB u j := by
   fin_cases j <;> apply Complex.ext <;> simp [rowB, mul_neg]
 
-/-- The dual real-pivot family is closed under the same action on its row factors. -/
+/-- The dual family, with real first coordinate, is closed under the same action on its row
+factors. -/
 theorem rankOneYAdjoint_mul_triangularShear (u z y w v : Octonion) (a : ℝ) :
     rankOneYAdjoint a w v * triangularShear u z y =
       rankOneYAdjoint a (w + a • octonionConj u)
@@ -221,7 +223,7 @@ private theorem triangularShear_dual_effect (u z y : Octonion) (c : ColumnParame
   simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
 
 /-- The shear preserves the 21-dimensional projection kernel because
-its contragredient action preserves every real-pivot dual test. -/
+its contragredient action preserves the family of dual factors with real first coordinate. -/
 theorem triangularSliceAction_preserves_kernel (u z y : Octonion) :
     LinearMap.ker blockProjection ≤ LinearMap.ker (blockProjection.comp
       (triangularSliceAction u z y)) :=
@@ -276,7 +278,7 @@ def triangularShearUnit (u z y : Octonion) : NativeLiftMatrixˣ where
     simp [triangularShear_zero]
 
 /-- The induced shear acts by the corresponding octonionic
-row transformation in the real pivot chart. -/
+row transformation on rank-one elements `xx*` with the last coordinate of `x` real. -/
 theorem nativeTriangularAction_rowDyad (u z y w v : Octonion) (t : ℝ) :
     nativeTriangularAction u z y (rowDyad (w,v,t)) =
       rowDyad (w + octonionMul u v + t • z,v + t • y,t) := by

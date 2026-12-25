@@ -4,7 +4,8 @@ module
 public import FiniteMemory.Jordan.AbsoluteRootSurjection
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-/-! The split restrictions require at least two nonzero ordinary simple roots. -/
+/-! At least two absolute simple roots have nonzero restriction to the split plane, the span of the
+`H_a`. Absolute roots are those of the complexified Lie algebra, not the restricted ones. -/
 
 @[expose] public section
 
@@ -155,7 +156,7 @@ theorem heightFunctional_eq_zero_iff_on_split (α : H.root) :
   · rw [heightFunctional_apply, IsKilling.rootSystem_root_apply, hz heightDiagonal, Complex.zero_re]
 
 include hι in
-/-- The two independent simple restrictions force at least two nonzero ordinary simple
+/-- The two independent simple restrictions force at least two nonzero absolute simple
 values at the height diagonal. -/
 theorem two_le_card_nonzero_simple_at_heightDiagonal (b : (IsKilling.rootSystem H).Base) :
     2 ≤ (Finset.univ.filter (fun j : b.support =>

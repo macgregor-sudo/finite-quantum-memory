@@ -5,7 +5,7 @@ public import FiniteMemory.Jordan.SimpleTraceForm
 public import FiniteMemory.Jordan.StructureDimensions
 public import FiniteMemory.Capacity.EmbeddingBound
 
-/-! The sharp Clifford lower bound on rank-two Euclidean Jordan
+/-! The Clifford lower bound for the least size on rank-two Euclidean Jordan
 algebras, derived from their trace-free multiplication. -/
 
 @[expose] public section

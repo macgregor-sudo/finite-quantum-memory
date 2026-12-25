@@ -124,8 +124,8 @@ def jordanData : EuclideanJordanData E where
     change inner ℝ ((star (D.multiplication y)) x) z = _ at h
     rwa [D.multiplication_star] at h
 
-/-- If the supplied Cartan generators preserve the open cone, the resulting square cone is
-exactly the supplied cone by self-duality in the original Hilbert space. -/
+/-- If the supplied Cartan generators preserve the open cone, the resulting cone of squares
+is exactly the supplied cone by self-duality in the original Hilbert space. -/
 theorem jordanData_cone_eq {C : Set E} (hC : IsClosed C) (he : e ∈ interior C)
     (hDual : ∀ x, x ∈ C ↔ ∀ y ∈ C, 0 ≤ inner ℝ x y)
     (hExp : ∀ X ∈ g, Set.MapsTo (expEnd X) (interior C) (interior C)) : D.jordanData.cone = C := by
